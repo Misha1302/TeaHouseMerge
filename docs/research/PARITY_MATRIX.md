@@ -12,8 +12,8 @@
 | O11 none | Генераторы и RNG | FR-06 | O11/UNKNOWN | Product PLANNED; spike PARTIAL | R02,R03,R05,R06; NOT_RUN; synthetic or absent, difference unapproved |
 | O09 S09,S10,S12, O11 none | Цепочки и special items | FR-07 | O09/O11/UNKNOWN | Product PLANNED; spike PLANNED | R03,R04,R06, R02,R03,R05,R06; NOT_RUN; synthetic or absent, difference unapproved |
 | O09 S09,S10,S12, O11 none | Инвентарь, удаление и переполнение | FR-08 | O09/O11/UNKNOWN | Product PLANNED; spike PLANNED | R03,R04,R06, R02,R03,R05,R06; NOT_RUN; synthetic or absent, difference unapproved |
-| O01 S01,S13, O02 S05, O15 S16 | Заказы: представление и eligibility | FR-09 | O01/O02/SOURCE_BASED + O15/OBSERVED (video only) | Product PLANNED; spike PARTIAL | R02,R05, R02,R08; NOT_RUN; synthetic or absent, difference unapproved |
-| O01 S01,S13 | Выдача заказа | FR-10 | O01/SOURCE_BASED | Product PLANNED; spike PARTIAL | R02,R05; NOT_RUN; synthetic or absent, difference unapproved |
+| O01 S01,S13, O02 S05, O15/O16 S16 | Заказы: представление и eligibility | FR-09 | O01/O02/SOURCE_BASED + O15/O16/OBSERVED (video only; rules unknown) | Product PLANNED; spike PARTIAL | R02,R05, R02,R08; NOT_RUN; synthetic or absent, difference unapproved |
+| O01 S01,S13, O16 S16 | Выдача заказа | FR-10 | O01/SOURCE_BASED + O16/OBSERVED (video feedback only) | Product PLANNED; spike PARTIAL | R02,R05; NOT_RUN; synthetic or absent, difference unapproved |
 | O11 none | Обновление и выбор заказов | FR-11 | O11/UNKNOWN | Product PLANNED; spike PLANNED | R02,R03,R05,R06; NOT_RUN; synthetic or absent, difference unapproved |
 | O02 S05, O09 S09,S10,S12 | Энергия, заряд и дедлайны | FR-12 | O02/O09/OBSERVED+UNKNOWN | Product PLANNED; spike PARTIAL | R02,R08, R03,R04,R06; NOT_RUN; synthetic or absent, difference unapproved |
 | O01 S01,S13, O02 S05 | Валюты и баланс | FR-13 | O02/O01/OBSERVED+SOURCE_BASED | Product PLANNED; spike PARTIAL | R02,R05, R02,R08; NOT_RUN; synthetic or absent, difference unapproved |

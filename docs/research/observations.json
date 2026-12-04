@@ -148,5 +148,15 @@
     "verification": "R02,R03,R05,R08",
     "scope": "2026-12-05 decoded timestamps 121.394 and 360.309 s; third-party video published 2026-01-14; package linked; build/region unknown",
     "conflict": "recorded states not controlled actions; exact mechanics, geometry and current balance remain unknown"
+  },
+  {
+    "id": "O16",
+    "source": "S16",
+    "status": "OBSERVED",
+    "confidence": "medium",
+    "observation": "Uninterrupted playback at approximately 02:00–02:07: visible board item and order-card readiness change, followed by completion feedback, coin animation, renovation guidance and room/quest screen; no independent input or accounting evidence.",
+    "verification": "R02,R05,R07,R08",
+    "scope": "2026-12-05 ordinary public player, continuous playback without seeks in interval; decoded video 288x640; sampled times and limits in REFERENCE.md; third-party recording, build/region unknown",
+    "conflict": "no verified gesture, rule, repeatability, reward amount, threshold or cost; controlled reference tests remain NOT_RUN"
   }
 ]
