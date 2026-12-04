@@ -23,3 +23,27 @@ def buildRenderer = tasks.register('buildRenderer', Exec) {
     commandLine 'npm', 'run', 'build'
 }
 tasks.named('preBuild').configure { dependsOn buildRenderer }
+
+// Bind the installed package to the source revision. A dirty build is useful for
+// local smoke only, and is explicitly labelled so it cannot be physical evidence.
+def generatedRevisionAssets = layout.buildDirectory.dir('generated/revisionAssets')
+android.sourceSets.main.assets.srcDir(generatedRevisionAssets)
+def stampRendererRevision = tasks.register('stampRendererRevision') {
+    outputs.dir(generatedRevisionAssets)
+    outputs.upToDateWhen { false }
+    doLast {
+        def revision = providers.exec {
+            workingDir webRoot
+            commandLine 'git', 'rev-parse', 'HEAD'
+        }.standardOutput.asText.get().trim()
+        def status = providers.exec {
+            workingDir webRoot
+            commandLine 'git', 'status', '--porcelain', '--untracked-files=all'
+        }.standardOutput.asText.get().trim()
+        def destination = generatedRevisionAssets.get().asFile
+        destination.mkdirs()
+        new File(destination, 'renderer-revision.txt').text = revision + '\n'
+        new File(destination, 'renderer-source-state.txt').text = (status.isEmpty() ? 'clean' : 'dirty') + '\n'
+    }
+}
+tasks.named('preBuild').configure { dependsOn stampRendererRevision }

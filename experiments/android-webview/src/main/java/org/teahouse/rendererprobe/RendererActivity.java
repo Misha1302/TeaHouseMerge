@@ -14,6 +14,8 @@ import androidx.webkit.WebViewAssetLoader;
 
 import java.io.ByteArrayInputStream;
 import java.util.Arrays;
+import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 
 public final class RendererActivity extends Activity {
     private WebView page;
@@ -24,13 +26,19 @@ public final class RendererActivity extends Activity {
         String requested = getIntent().getStringExtra("renderer");
         String renderer = Arrays.asList("dom", "phaser", "pixi").contains(requested) ? requested : "dom";
         String mode = "room".equals(getIntent().getStringExtra("mode")) ? "room" : "board";
-        // Separate HTTPS origins give each adapter its own persistent IndexedDB.
-        String domain = renderer + ".renderer.invalid";
+        // Ordinary launcher mode keeps each renderer's persistent save. Benchmark trials
+        // receive an isolated HTTPS origin and start without touching IndexedDB.
+        String trial = getIntent().getStringExtra("trial");
+        boolean debug = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        if (trial != null && (!debug || !trial.matches("[0-9a-f]{32}")
+                || !renderer.equals(requested))) {
+            throw new IllegalArgumentException("Invalid debug benchmark renderer/trial");
+        }
+        String domain = renderer + (trial == null ? "" : "-" + trial) + ".renderer.invalid";
         WebViewAssetLoader assets = new WebViewAssetLoader.Builder()
                 .setDomain(domain)
                 .addPathHandler("/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
-        boolean debug = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
         WebView.setWebContentsDebuggingEnabled(debug);
         page = new WebView(this);
         page.getSettings().setJavaScriptEnabled(true);
@@ -40,7 +48,15 @@ public final class RendererActivity extends Activity {
         page.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                WebResourceResponse local = assets.shouldInterceptRequest(request.getUrl());
+                Uri url = request.getUrl();
+                if (trial != null && "https".equals(url.getScheme()) && domain.equals(url.getAuthority())
+                        && "/benchmark-ready.html".equals(url.getPath())) {
+                    byte[] blank = "<!doctype html><html><head><title>Renderer benchmark ready</title></head><body></body></html>"
+                            .getBytes(StandardCharsets.UTF_8);
+                    return new WebResourceResponse("text/html", "UTF-8", 200, "OK",
+                            Collections.singletonMap("Cache-Control", "no-store"), new ByteArrayInputStream(blank));
+                }
+                WebResourceResponse local = assets.shouldInterceptRequest(url);
                 return local != null ? local : new WebResourceResponse("text/plain", "UTF-8", 404,
                         "Not Found", null, new ByteArrayInputStream(new byte[0]));
             }
@@ -52,13 +68,19 @@ public final class RendererActivity extends Activity {
             }
         });
         setContentView(page);
-        page.loadUrl("https://" + domain + "/renderer.html?renderer=" + renderer + "&mode=" + mode);
+        page.loadUrl("https://" + domain + (trial == null
+                ? "/renderer.html?renderer=" + renderer + "&mode=" + mode
+                : "/benchmark-ready.html"));
     }
 
     @Override
     protected void onDestroy() {
-        ((ViewGroup) page.getParent()).removeView(page);
-        page.destroy();
+        if (page != null) {
+            if (page.getParent() instanceof ViewGroup) {
+                ((ViewGroup) page.getParent()).removeView(page);
+            }
+            page.destroy();
+        }
         super.onDestroy();
     }
 }
