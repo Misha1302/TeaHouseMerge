@@ -4,9 +4,9 @@
 
 | Этап | Зависимости и результат | Gate |
 |---|---|---|
-| P0a foundation | identity, reference map, docs, deterministic reducer, SavePort, CI, minimal fixture | A1–A8; текущий PARTIAL: registry/browser blockers |
+| P0a foundation | identity, reference map, docs, deterministic reducer, SavePort, CI, minimal fixture | A1–A8; текущий PARTIAL: см. SHA и результаты в ADR-001; устройства и референс остаются открыты |
 | P0b reference capture | R01/R02/R03/R05/R08 параллельно при доступе к игре, версия/регион; R04 real timers | evidence: full initial state transition set, first progression slice; no invented economy |
-| P0c renderer decision | восстановить npm registry, pin versions, сравнить Phaser/Pixi/React/DOM одинаковым сценарием и device workload | ADR-001 accepted only after measurements; browser E2E, real device, no visual regression |
+| P0c renderer decision | сравнить зафиксированные версии Phaser/Pixi/React/DOM одинаковым сценарием и device workload | ADR-001 accepted only after measurements; browser E2E, real device, no visual regression |
 | P1 core cycle | board states, all confirmed generator/item/merge rules, orders, energy/currency, save migration/recovery, onboarding, accessible controls | deterministic contract tests + actual E2E; replay/negative; verified early cycle |
 | P2 quality + content pipeline | original art sample chains/room, asset rights, localization, atlases, scene adapter, animation/interaction budget, content CLI | owner approved look & feel; data-only content addition, profile on target devices |
 | P3 progression and teahouse | complete discovered chains, inventory/collections, XP/unlocks, renovation, decoration variants, story/checkpoints; discovery of late game | R06/R07 catalog, complete configured graph, room and chapter flow, economy measured |
@@ -19,6 +19,6 @@ Parallelism: research and pure core independent when fixtures remain explicitly 
 ## Next dependency-safe action for Codex
 
 1. Read `AGENTS.md`, `README.md`, `docs/01_TZ_PRODUCT_RU.md`, ADRs, `docs/07_RISKS_AND_UNKNOWNS.md`, `docs/research/REFERENCE.md`. Verify git status/HEAD. Do not alter acceptance to green.
-2. In an authorized environment run the full `npm run test:e2e` using Chromium; open actual screenshots and fix issues, repeat. Then pin/install Phaser+React+Vite and Pixi+React in a disposable comparison branch or harness; run the same domain/SavePort test and mobile workload. No engine-specific domain types.
+2. Reproduce the full `npm run test:e2e` using Chromium; open actual screenshots and fix issues, repeat. Run the checked-in comparison harness on the same physical mobile device for each renderer; retain WebView, device and thermal conditions. No engine-specific domain types.
 3. Obtain lawful reference recordings/installed game, R01/R02 and expand observation catalog with frame locators. R03/R05 for first chains/orders. Do not claim parity until evidence. Keep separate commits; update evidence and register after each tested SHA.
 4. Continue first unmet P1 requirement only after P0 evidence gates. User authorization required for remote namespace, publication, paid services and commercial operations.

@@ -1,41 +1,38 @@
 # TeaHouseMerge / «Чайный сад»
 
-Independent code-first 2D game project, targeted behavioral equivalence to Merge Teahouse using original content. This iteration is an architectural foundation, not a finished game, not a clone of its original art, not commercially released. No Unity. Production candidate Phaser + React + Vite; executable fallback TypeScript + DOM due to inaccessible npm registry. No server needed for the game; local dev HTTP only.
+Independent code-first 2D game project, targeted behavioral equivalence to Merge Teahouse using original content. This iteration is an architectural foundation, not a finished game, not a clone of its original art, not commercially released. No Unity. Phaser + React, PixiJS + React and DOM share the synthetic fixture, reducer, Session and IndexedDB SavePort. The renderer experiment has its own entry point. Production selection remains open until the physical-device gate.
 
-## Run (fallback)
+## Run locally
 
-Observed Linux, Node 22.16.0, npm 10.9.2, global TypeScript 5.8.3. Python 3 + Playwright 1.57.0 optional for browser tests. `npm ci` has zero external JS dependencies; compiler is an explicit separately pinned tool, not in lockfile; no claim that npm-only install is self-contained. On an authorized internet-connected machine:
+Use Node 22.16.0 (see `.nvmrc`). TypeScript and renderer dependencies are pinned in the npm lockfile.
 
 ```sh
-nvm use 22.16.0 # or install exact Node separately
-npm install -g typescript@5.8.3
 npm ci
-npm run lint
 npm run typecheck
-npm run test
-npm run build
+npm run lint
+npm test
 npm run dev
 ```
 
-Open http://127.0.0.1:4173/ in an authorized browser. Drag leaf to other leaf, generate, complete order. Test parameters are synthetic. Reload should preserve progress using IndexedDB; browser E2E not yet verified. No full offline app shell. Local dev server binds loopback and is not production-ready.
+Open http://127.0.0.1:4173/ for the playable fixture. Drag a leaf onto the other leaf, generate, complete the order and reload. Open `/renderer.html?renderer=phaser`, switch the parameter to `pixi` or `dom`, and add `&mode=room` for the room workload. The static server binds loopback.
 
-Browser QA:
+## Browser verification
 
 ```sh
 python3 -m pip install playwright==1.57.0
 python3 -m playwright install chromium
 npm run test:e2e
-# or CHROMIUM_PATH=/path/to/authorized/chromium npm run test:e2e
+python3 scripts/renderer_benchmark.py --seconds 120 --repetitions 1
 ```
 
-Do not change administrator browser policy. The sandbox browser rejected localhost with `ERR_BLOCKED_BY_ADMINISTRATOR`; move to an authorized environment. Inspect `evidence/*.png` after successful run. CI file defined but no remote CI run. `npm run lint` is architecture fitness guard, not a substitute for full lint; `npm run check:content` and `npm run report` separate.
+Use Python 3.11+ for the benchmark. Set `CHROMIUM_PATH` to select a system Chromium explicitly. The E2E suite exercises keyboard, pointer, touch, IndexedDB recovery and concurrent tabs. The benchmark compares the same board actions at four viewport sizes and measures the 200-sprite room for two minutes per renderer. Run on an idle host. A mobile viewport in desktop Chromium provides desktop evidence. Device results and reference recordings have separate gates.
 
 ## Documents
 - [ТЗ](docs/01_TZ_PRODUCT_RU.md), [architecture](docs/02_ARCHITECTURE.md), [invariants](docs/03_INVARIANTS.md), [UI/UX](docs/04_UI_UX_SPEC.md).
 - [Roadmap](docs/05_ROADMAP.md), [acceptance](docs/06_ACCEPTANCE_MATRIX.md), [risks](docs/07_RISKS_AND_UNKNOWNS.md), [tests](docs/08_TEST_STRATEGY.md).
 - [Reference](docs/research/REFERENCE.md), [parity](docs/research/PARITY_MATRIX.md), [requirements](docs/requirements.json), [ADRs](docs/adr/), [methodology](docs/METHODOLOGY.md).
 
-Continue P0 in authorized browser/network, then capture reference; see roadmap. Repository local only, branch `main`; no remote authorized. A Git bundle is provided separately (clone with `git clone TeaHouseMerge.bundle TeaHouseMerge`); source ZIP contains tracked source only. For publication later, explicitly choose private namespace/remote, inspect status, `git remote add origin <approved-url>`, `git push -u origin main`, verify actual remote SHA. No force push.
+The public repository was restored from a complete Git bundle at `8979a121f0a5070e0d94a8fb8c87b2f3b2b5708e`. See the roadmap and ADR-001 for the next gates.
 
 ## Revision-bound evidence
 

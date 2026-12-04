@@ -1,3 +1,22 @@
-import {execFileSync} from 'node:child_process';
-import {rmSync,mkdirSync,copyFileSync} from 'node:fs';
-const version=execFileSync('tsc',['--version'],{encoding:'utf8'}).trim();console.log(version);if(version!=='Version 5.8.3')throw Error('Use TypeScript 5.8.3');rmSync('dist',{recursive:true,force:true});mkdirSync('dist');execFileSync('tsc',[],{stdio:'inherit'});for(const file of ['index.html','style.css'])copyFileSync(file,`dist/${file}`);
+import { execFileSync } from 'node:child_process';
+import { rmSync, mkdirSync, copyFileSync } from 'node:fs';
+import { build } from 'vite';
+
+const version = execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '--version'], { encoding: 'utf8' }).trim();
+console.log(version);
+if (version !== 'Version 5.8.3') throw Error('Use TypeScript 5.8.3');
+
+rmSync('dist', { recursive: true, force: true });
+mkdirSync('dist');
+execFileSync(process.execPath, ['node_modules/typescript/bin/tsc'], { stdio: 'inherit' });
+
+await build({
+    publicDir: false,
+    build: {
+        emptyOutDir: false,
+        rollupOptions: { input: 'renderer.html' },
+        chunkSizeWarningLimit: 1600,
+    },
+});
+
+for (const file of ['index.html', 'style.css']) copyFileSync(file, `dist/${file}`);

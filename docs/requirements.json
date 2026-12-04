@@ -16,7 +16,7 @@
       "product_status": "PLANNED",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -58,7 +58,7 @@
       "product_status": "PLANNED",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -77,7 +77,7 @@
       "product_status": "PLANNED",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -97,7 +97,7 @@
       "product_status": "PLANNED",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -116,7 +116,7 @@
       "product_status": "PLANNED",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -176,7 +176,7 @@
       "product_status": "PLANNED",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -195,7 +195,7 @@
       "product_status": "PLANNED",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -234,7 +234,7 @@
       "product_status": "PLANNED",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -254,7 +254,7 @@
       "product_status": "PLANNED",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -474,7 +474,7 @@
       "product_status": "PLANNED",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -512,7 +512,7 @@
       "product_status": "PLANNED",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -629,7 +629,7 @@
       "product_status": "PLANNED",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -649,7 +649,7 @@
       "product_status": "PLANNED",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -950,8 +950,8 @@
       "deliverable": "Synthetic generator/order/timer and HUD",
       "acceptance": "Synthetic generator/order/timer and HUD",
       "verification": "npm run test; npm run test:e2e",
-      "status": "PARTIAL",
-      "blocker": "browser HTTP policy",
+      "status": "IMPLEMENTED",
+      "blocker": null,
       "evidence_locator": "external evidence receipt; resolve by Git SHA",
       "tested_revision": null
     },
@@ -968,8 +968,8 @@
       "deliverable": "SavePort + IDB + reload and race tests",
       "acceptance": "SavePort + IDB + reload and race tests",
       "verification": "npm run test; npm run test:e2e",
-      "status": "PARTIAL",
-      "blocker": "real browser not run",
+      "status": "IMPLEMENTED",
+      "blocker": null,
       "evidence_locator": "external evidence receipt; resolve by Git SHA",
       "tested_revision": null
     },
@@ -987,8 +987,8 @@
       "deliverable": "4 viewports, keyboard/touch, actual screenshot inspection",
       "acceptance": "4 viewports, keyboard/touch, actual screenshot inspection",
       "verification": "npm run test:e2e",
-      "status": "BLOCKED",
-      "blocker": "ERR_BLOCKED_BY_ADMINISTRATOR",
+      "status": "IMPLEMENTED",
+      "blocker": null,
       "evidence_locator": "external evidence receipt; resolve by Git SHA",
       "tested_revision": null
     },
@@ -1005,8 +1005,8 @@
       "deliverable": "Renderer experiment and mobile comparison",
       "acceptance": "Renderer experiment and mobile comparison",
       "verification": "ADR-001 common workload",
-      "status": "BLOCKED",
-      "blocker": "npm registry EAI_AGAIN, devices unavailable",
+      "status": "PARTIAL",
+      "blocker": "target mobile hardware and WebView measurements pending",
       "evidence_locator": "external evidence receipt; resolve by Git SHA",
       "tested_revision": null
     },
@@ -1056,7 +1056,7 @@
       "acceptance": "Given валидное сохранение и пропущенный дедлайн, when reload/resume, then тот же board/order/balance с разрешённым восстановлением; при ошибке показывается recovery без overwrite.",
       "verification": "npm run test; npm run test:e2e",
       "status": "PLANNED",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": null,
       "tested_revision": null
     },
@@ -1096,7 +1096,7 @@
       "acceptance": "Given фиксированная конфигурация, when загрузить, then все клетки/предметы совпадают с projection; locked/overflow не меняют баланс или IDs.",
       "verification": "npm run test; npm run test:e2e",
       "status": "PLANNED",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": null,
       "tested_revision": null
     },
@@ -1114,7 +1114,7 @@
       "acceptance": "Given два одинаковых не-max и другая пара, when drop, then valid создаёт один next, invalid ничего не меняет; replay одной revision не дублирует.",
       "verification": "npm run test; npm run test:e2e",
       "status": "PLANNED",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": null,
       "tested_revision": null
     },
@@ -1133,7 +1133,7 @@
       "acceptance": "Given occupied/empty/locked/max and stale gesture, when move/cancel, then соблюдается таблица переходов R02, нет потерянных items.",
       "verification": "npm run test; npm run test:e2e",
       "status": "PLANNED",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": null,
       "tested_revision": null
     },
@@ -1151,7 +1151,7 @@
       "acceptance": "Given charge and free cell, when generate, then ровно один валидный item, точные расходы; при full/zero/cooldown состояние unchanged; replay по seed/clock равен.",
       "verification": "npm run test; npm run test:e2e",
       "status": "PLANNED",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": null,
       "tested_revision": null
     },
@@ -1208,7 +1208,7 @@
       "acceptance": "Given разные количества требуемых предметов, when board меняется, then готовность соответствует multiset, без учёта одного item дважды.",
       "verification": "npm run test; npm run test:e2e",
       "status": "PLANNED",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": null,
       "tested_revision": null
     },
@@ -1226,7 +1226,7 @@
       "acceptance": "Given ready/not ready и stale повтор, when complete, then exact item/coin/XP delta один раз или unchanged; после reload заказ завершён.",
       "verification": "npm run test; npm run test:e2e",
       "status": "PLANNED",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": null,
       "tested_revision": null
     },
@@ -1263,7 +1263,7 @@
       "acceptance": "Given exact boundary, foreground/background/rollback, when time advances or command, then не превышен cap, начислено ровно разрешённое, ноль расходов при failure.",
       "verification": "npm run test; npm run test:e2e",
       "status": "PLANNED",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": null,
       "tested_revision": null
     },
@@ -1282,7 +1282,7 @@
       "acceptance": "Given источник/расход и insufficient balance, when transact, then exact delta, неотрицательный баланс, атомарность, replay не удваивает.",
       "verification": "npm run test; npm run test:e2e",
       "status": "PLANNED",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": null,
       "tested_revision": null
     },
@@ -1491,7 +1491,7 @@
       "acceptance": "Given existing save, stale writer, corruption or quota, when write/reload, then committed state preserved, rejected changes not published, explicit recovery.",
       "verification": "npm run test; npm run test:e2e",
       "status": "PLANNED",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": null,
       "tested_revision": null
     },
@@ -1527,7 +1527,7 @@
       "acceptance": "Given long labels, muted/reduced motion and keyboard, when operate/resume, then feedback remains understandable, settings preserved, no clipped text.",
       "verification": "npm run test; npm run test:e2e",
       "status": "PLANNED",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": null,
       "tested_revision": null
     },
@@ -1638,7 +1638,7 @@
       "acceptance": "Given fixed game scene, when merge/drag/cancel/change room/reduced motion, then animation feedback within approved budgets, same domain deltas, art rights complete.",
       "verification": "npm run test; npm run test:e2e",
       "status": "PLANNED",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": null,
       "tested_revision": null
     },
@@ -1657,7 +1657,7 @@
       "acceptance": "Given new chain and room variant, when add via config+assets, then validation/preview/build/tests succeed with no reducer edits; generated files not hand edited.",
       "verification": "npm run test; npm run test:e2e",
       "status": "PLANNED",
-      "blocker": "browser/engine unavailable; reference parameters unknown",
+      "blocker": "reference parameters and production implementation pending",
       "evidence_locator": null,
       "tested_revision": null
     },

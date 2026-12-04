@@ -1,11 +1,11 @@
+import { errors } from './messages.js';
+import { art } from './art.js';
 import { initial, ready, type Command } from '../core/model.js';
 import { fixture as d } from '../content/fixture.js';
 import { openSave } from '../platform/storage.js';
 import { Session } from '../platform/session.js';
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const grid = el('board'), message = el('message'), gen = el<HTMLButtonElement>('generate'), order = el<HTMLButtonElement>('order');
-const errors: Record<string, string> = { PAIR: 'Соединяются только одинаковые предметы с продолжением.', CELL: 'Эта клетка недоступна.', FULL: 'Освободите место на поле.', ENERGY: 'Энергия восстанавливается. Попробуйте позже.', ORDER: 'Сначала подготовьте чашку чая.', STALE: 'Поле изменилось. Повторите действие.', BUSY: 'Сохранение…', SAVE: 'Не удалось сохранить. Прогресс не изменён. Перезагрузите страницу.' };
-const art: Record<string, string> = { leaf: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 49 Q5 14 53 9 Q58 49 10 49" fill="#78a66a" stroke="#305b41" stroke-width="3"/><path d="M10 51 46 18M26 35 23 22M33 29 44 31" fill="none" stroke="#305b41" stroke-width="2.5"/></svg>', cup: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="50" rx="25" ry="6" fill="#bf9670"/><path d="M12 24Q13 49 33 49Q51 49 52 24" fill="#a8d7ce" stroke="#356b64" stroke-width="3"/><ellipse cx="32" cy="24" rx="20" ry="7" fill="#d5a25e" stroke="#356b64" stroke-width="3"/><path d="M52 29Q65 26 58 40L49 42" fill="none" stroke="#356b64" stroke-width="3"/></svg>', pot: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 29Q-1 20 4 38L17 44M49 25Q65 17 61 39L49 43" fill="none" stroke="#94613f" stroke-width="5"/><ellipse cx="33" cy="37" rx="21" ry="17" fill="#e2a76e" stroke="#94613f" stroke-width="3"/><path d="M15 22Q33 10 51 22Z" fill="#c5834f" stroke="#94613f" stroke-width="3"/><circle cx="33" cy="13" r="4" fill="#94613f"/></svg>' };
 let session: Session;
 let recovery = false;
 let timer: number | undefined;
@@ -59,6 +59,12 @@ else if (result.reason !== 'NO_CHANGE') {
 } if (input.type === 'tick' && !result.ok)
     schedule(); }
 function cellAt(x: number, y: number) { const b = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-cell]'); return b && grid.contains(b) ? Number(b.dataset.cell) : null; }
+function clearSelection() {
+    if (selected === null)
+        return;
+    selected = null;
+    render();
+}
 function choose(i: number) { if (selected === null) {
     if (session.snapshot.board[i]) {
         selected = { cell: i, revision: session.snapshot.revision };
@@ -67,8 +73,7 @@ function choose(i: number) { if (selected === null) {
 }
 else {
     const { cell: from, revision } = selected;
-    selected = null;
-    render();
+    clearSelection();
     if (i !== from)
         void dispatch({ type: 'move', from, to: i }, revision);
 } }
@@ -78,13 +83,23 @@ grid.addEventListener('pointerdown', e => { if (e.button !== 0 || gesture || ses
 grid.addEventListener('pointerup', e => { const g = gesture; if (!g || g.id !== e.pointerId)
     return; gesture = null; const to = cellAt(e.clientX, e.clientY); if (to === null)
     return; if (Math.hypot(g.x - e.clientX, g.y - e.clientY) > 8 || g.from !== to) {
-    selected = null;
+    clearSelection();
     void dispatch({ type: 'move', from: g.from, to }, g.revision);
 }
 else
     choose(to); });
-grid.addEventListener('pointercancel', () => { gesture = null; });
-grid.addEventListener('lostpointercapture', () => { gesture = null; });
+function cancelGesture(e: PointerEvent) {
+    if (gesture?.id === e.pointerId)
+        gesture = null;
+}
+grid.addEventListener('pointercancel', cancelGesture);
+grid.addEventListener('lostpointercapture', cancelGesture);
+grid.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        gesture = null;
+        clearSelection();
+    }
+});
 grid.addEventListener('click', e => { if (e.detail !== 0)
     return; const b = (e.target as HTMLElement).closest<HTMLElement>('[data-cell]'); if (b)
     choose(Number(b.dataset.cell)); });

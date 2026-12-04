@@ -9,10 +9,10 @@
 | I05 | nonnegative safe integer energy/coins; energy ≤ cap | validateState + checked candidate | overflow, zero energy; unit |
 | I06 | deterministic same inputs/seed/clock; no core IO | pure reducer, seed persisted; fitness | replay produces different state; unit differential |
 | I07 | rejection returns unchanged snapshot; immutable snapshot | core freeze; no mutation before commit | invalid merge/failed save; unit |
-| I08 | publication follows successful transaction; one save owner | Session + SavePort, IndexedDB CAS | 2 tabs overwrite; session mock unit; browser CAS NOT_RUN |
-| I09 | deadlines absolute; no clock rollback accrual; cap long jumps | reducer + nearest timeout in presentation | exact boundary, rollback, huge forward jump; unit; UI resume NOT_RUN |
-| I10 | unknown/corrupt save cannot silently reset | decode + storage transaction | unsupported schema or duplicate IDs; unit decode; real storage NOT_RUN |
-| I11 | UI read-only domain; gesture revision binds to start | readonly/freeze; dispatch only; fitness | stale gesture after tick, animation awards again; core stale check, UI NOT_RUN |
+| I08 | publication follows successful transaction; one save owner | Session + SavePort, IndexedDB CAS | 2 tabs overwrite; session mock unit; real two-tab CAS in tests/e2e.py |
+| I09 | deadlines absolute; no clock rollback accrual; cap long jumps | reducer + nearest timeout in presentation | exact boundary, rollback, huge forward jump; unit; browser deadline and overdue reload; native resume pending |
+| I10 | unknown/corrupt save cannot silently reset | decode + storage transaction | unsupported schema or duplicate IDs; unit decode; browser v0 migration and corrupt IDB protection |
+| I11 | UI read-only domain; gesture revision binds to start | readonly/freeze; dispatch only; fitness | stale gesture after tick, animation awards again; core stale check; keyboard cancel/invalid drag in E2E |
 | I12 | content refs, weights and chain cycles validated | validateDefinition | missing item, 0 weight, cycle; content tests |
 | I13 | commercial assets rights known; no reference binaries | asset registry, review/scan | copied character sprite; release gate PLANNED |
 | I14 | production payment/entitlement only from authorized server | future server transaction idempotency | tamper local coins; NOT_RUN, commercial gate |

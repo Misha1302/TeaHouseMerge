@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -14,11 +14,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: npm install -g typescript@5.8.3
       - run: npm ci
       - run: npm run lint && npm run typecheck && npm run check:content && npm run test && npm run build
       - run: python -m pip install playwright==1.57.0 && python -m playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - run: |
+          mkdir -p evidence
+          npm run test:e2e 2>&1 | tee evidence/browser.log
+        shell: bash
+      - name: Renderer smoke (diagnostic timing)
+        run: |
+          python3 scripts/renderer_benchmark.py --seconds 2 --warmup 1 2>&1 | tee evidence/renderer-smoke.log
+        shell: bash
       - uses: actions/upload-artifact@v4
         if: always()
         with:
