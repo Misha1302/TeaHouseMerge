@@ -23,9 +23,11 @@ jobs:
         shell: bash
       - name: Renderer smoke (diagnostic timing)
         run: |
-          python3 scripts/renderer_benchmark.py --seconds 2 --warmup 1 2>&1 | tee evidence/renderer-smoke.log
+          python3 scripts/renderer_benchmark.py --seconds 2 --warmup 1 --input-actions 60 2>&1 | tee evidence/renderer-smoke.log
           python3 scripts/renderer_benchmark.py --verify evidence/renderer/*/receipt.json
         shell: bash
+      - name: Renderer gesture cancellation and ownership
+        run: python3 tests/renderer_gestures.py
       - name: Renderer WebGL recovery
         run: python3 tests/renderer_recovery.py 2>&1 | tee evidence/renderer-recovery.log
         shell: bash

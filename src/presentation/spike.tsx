@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore, type MouseEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type PointerEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { initial, ready, type Command, type State } from '../core/model.js';
@@ -44,6 +44,7 @@ function Header() {
 
 function Board({ session, interactive }: { session: Session; interactive: boolean }) {
     const snapshot = useSyncExternalStore(listener => session.subscribe(listener), () => session.snapshot);
+    const gesture = useRef<{ from: number; id: number; revision: number; x: number; y: number } | null>(null);
     const [selected, setSelected] = useState<{ cell: number; revision: number } | null>(null);
     const [message, setMessage] = useState('');
     const [recovery, setRecovery] = useState(false);
@@ -55,7 +56,12 @@ function Board({ session, interactive }: { session: Session; interactive: boolea
             setMessage(errors[reason]!);
             setRecovery(true);
         });
-        return () => stopClock();
+        const clearTransient = () => { gesture.current = null; setSelected(null); };
+        document.addEventListener('visibilitychange', clearTransient);
+        return () => {
+            document.removeEventListener('visibilitychange', clearTransient);
+            stopClock();
+        };
     }, [interactive, session]);
 
     async function dispatch(input: Input, revision = session.snapshot.revision) {
@@ -101,25 +107,39 @@ function Board({ session, interactive }: { session: Session; interactive: boolea
     }
 
     function pointerDown(event: PointerEvent<HTMLDivElement>) {
-        if (event.button !== 0 || gesture || session.busy) return;
+        if (event.button !== 0 || gesture.current || session.busy) return;
         const from = cellAt(event);
         if (from === null || (fixture.blocked as readonly number[]).includes(from)) return;
-        gesture = { from, id: event.pointerId, revision: session.snapshot.revision, x: event.clientX, y: event.clientY };
+        gesture.current = { from, id: event.pointerId, revision: session.snapshot.revision, x: event.clientX, y: event.clientY };
         event.currentTarget.setPointerCapture(event.pointerId);
     }
 
     function pointerUp(event: PointerEvent<HTMLDivElement>) {
-        const previous = gesture;
+        const previous = gesture.current;
         if (previous?.id !== event.pointerId) return;
-        gesture = null;
+        gesture.current = null;
         const to = cellAt(event);
-        if (to === null) return;
+        if (to === null) {
+            setSelected(null);
+            return;
+        }
+        if (previous.revision !== session.snapshot.revision) {
+            setSelected(null);
+            setMessage(errors.STALE!);
+            return;
+        }
         if (previous.from !== to || Math.hypot(previous.x - event.clientX, previous.y - event.clientY) > 8) {
             setSelected(null);
             if (previous.from !== to) void dispatch({ type: 'move', from: previous.from, to }, previous.revision);
         } else {
             choose(to);
         }
+    }
+
+    function clearGesture(event: PointerEvent<HTMLDivElement>) {
+        if (gesture.current?.id !== event.pointerId) return;
+        gesture.current = null;
+        setSelected(null);
     }
 
     function keyboardClick(event: MouseEvent<HTMLDivElement>) {
@@ -132,7 +152,12 @@ function Board({ session, interactive }: { session: Session; interactive: boolea
 
     return <>
         <Header />
-        <div id="app" inert={!interactive} aria-busy={!interactive}>
+        <div id="app" inert={!interactive} aria-busy={!interactive} onKeyDown={event => {
+            if (event.key === 'Escape') {
+                gesture.current = null;
+                setSelected(null);
+            }
+        }}>
             <div className="hud">
                 <div><span>Энергия</span><strong id="energy">{snapshot.energy}</strong></div>
                 <div><span>Монеты</span><strong id="coins">{snapshot.coins}</strong></div>
@@ -166,8 +191,6 @@ function Board({ session, interactive }: { session: Session; interactive: boolea
     </>;
 }
 
-let gesture: { from: number; id: number; revision: number; x: number; y: number } | null = null;
-function clearGesture() { gesture = null; }
 function cellAt(event: PointerEvent<HTMLDivElement>) {
     const button = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLButtonElement>('[data-cell]');
     return button && event.currentTarget.contains(button) ? Number(button.dataset.cell) : null;

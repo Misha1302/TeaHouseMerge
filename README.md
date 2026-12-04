@@ -29,6 +29,8 @@ Use Python 3.11+ for the benchmark. Set `CHROMIUM_PATH` to select a system Chrom
 
 Android Chrome can run the same room workload over a USB connection. The runner serves the build through ADB and exports timing samples from the device. [Android instructions](docs/mobile-renderer.md).
 
+Use `--input-actions 60` with either benchmark to measure the same committed touch moves on each renderer. Artifacts include individual samples, persisted states, screenshot evidence and percentile summaries. Run `python3 tests/renderer_gestures.py` against a build for multi-touch ownership, cancellation and stale gestures.
+
 After building, run `python3 tests/renderer_recovery.py` to exercise WebGL context loss and restoration in the board. To audit a desktop benchmark run, use `python3 scripts/renderer_benchmark.py --verify path/to/receipt.json`. It checks the board and room matrices, required artifacts, and the reported frame times against the raw samples.
 
 ## Documents

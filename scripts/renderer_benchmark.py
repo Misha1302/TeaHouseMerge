@@ -384,6 +384,9 @@ def verify_artifacts(receipt):
         required.update(f"{renderer}-{width}-{stage}.png" for stage in ("initial", "completed"))
 
     required.update(verified_room_artifacts(report, receipt.parent))
+    if "inputActions" in report["method"] or "input" in report:
+        from renderer_input import verified_input_artifacts
+        required.update(verified_input_artifacts(report, receipt.parent, RENDERERS))
     missing = required.difference(report["artifacts"])
     if missing:
         raise ValueError(f"Missing artifact hashes: {sorted(missing)}")
@@ -397,9 +400,13 @@ def main():
     parser.add_argument("--seconds", type=float, default=120)
     parser.add_argument("--warmup", type=float, default=5)
     parser.add_argument("--repetitions", type=int, default=1)
+    parser.add_argument("--input-actions", type=int, default=0,
+                        help="also measure this many committed touch moves per renderer (minimum 50)")
     parser.add_argument("--verify", type=Path, help="verify artifact hashes from an existing receipt")
     parser.add_argument("--out", type=Path, default=ROOT / "evidence" / "renderer")
     args = parser.parse_args()
+    if args.input_actions and args.input_actions < 50:
+        parser.error("--input-actions must be zero or at least 50")
     if args.verify:
         return verify_artifacts(args.verify)
     if not (math.isfinite(args.seconds) and args.seconds > 0 and math.isfinite(args.warmup)
@@ -427,6 +434,11 @@ def main():
         },
         "board": [], "room": [], "failures": [],
     }
+    if args.input_actions:
+        from renderer_input import INPUT_METRIC
+        report["method"]["repeatedTouchMetric"] = INPUT_METRIC
+        report["method"]["inputActions"] = args.input_actions
+        report["input"] = []
     server = None
     staging = TemporaryDirectory(prefix="teahouse-renderer-")
     staging_path = Path(staging.name)
@@ -490,6 +502,14 @@ def main():
                             except Exception:
                                 report["failures"].append({"case": label, "error": traceback.format_exc()})
                                 print(f"FAIL {label}", flush=True)
+                    if args.input_actions:
+                        from renderer_input import collect_input_matrix
+                        context = browser.new_context(viewport={"width": 390, "height": 844},
+                                                      device_scale_factor=1, has_touch=True, is_mobile=True)
+                        try:
+                            collect_input_matrix(report, context, base, RENDERERS, out)
+                        finally:
+                            context.close()
                 finally:
                     browser.close()
         assert len(report["board"]) == len(RENDERERS) * len(VIEWPORTS), "Board matrix incomplete"

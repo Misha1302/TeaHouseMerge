@@ -77,6 +77,9 @@ def verify_mobile(receipt):
         if row["interrupted"] or row["workload"] != WORKLOAD:
             raise ValueError("Room sampling invalid")
     required = {"build.log", "server.log"} | verified_room_artifacts(report, receipt.parent)
+    if "inputActions" in report["method"] or "input" in report:
+        from renderer_input import verified_input_artifacts
+        required.update(verified_input_artifacts(report, receipt.parent, RENDERERS))
     missing = required.difference(report["artifacts"])
     if missing:
         raise ValueError(f"Missing artifact hashes: {sorted(missing)}")
@@ -92,9 +95,13 @@ def main():
     parser.add_argument("--physical", action="store_true", help="Operator confirms this is physical hardware, not an emulator")
     parser.add_argument("--repetitions", type=int, default=1)
     parser.add_argument("--out", type=Path, default=ROOT / "evidence" / "renderer-mobile")
+    parser.add_argument("--input-actions", type=int, default=0,
+                        help="also measure this many committed touch moves per renderer (minimum 50)")
     parser.add_argument("--verify", type=Path)
     parser.add_argument("--desktop-cdp-smoke", help="Existing local desktop CDP endpoint, explicitly NOT_RUN target device")
     args = parser.parse_args()
+    if args.input_actions and args.input_actions < 50:
+        parser.error("--input-actions must be zero or at least 50")
     if args.verify:
         return verify_mobile(args.verify)
     if args.repetitions < 1:
@@ -125,7 +132,7 @@ def main():
             "viewportEmulation": False, "roomSecondsPerRun": seconds, "roomWarmupSeconds": warmup,
             "roomRepetitionsPerRenderer": args.repetitions, "roomWorkload": WORKLOAD,
             "roomMetric": "Main-thread requestAnimationFrame interval, no compositor present timestamps",
-            "scope": "room only; no board input, WebView or production gate",
+            "scope": "room and optional CDP touch samples; target WebView pending",
         },
         "buildCommand": ["npm", "run", "build"],
         "environment": {"operatorConditions": args.conditions, "nativeContexts": True,
@@ -133,6 +140,11 @@ def main():
                         "playwright": version("playwright")},
         "room": [], "failures": [],
     }
+    if args.input_actions:
+        from renderer_input import INPUT_METRIC
+        report["method"]["repeatedTouchMetric"] = INPUT_METRIC
+        report["method"]["inputActions"] = args.input_actions
+        report["input"] = []
     server = None
     reverse = forward = None
     adb = None
@@ -208,6 +220,9 @@ def main():
                             finally:
                                 if page:
                                     page.close()
+                    if args.input_actions:
+                        from renderer_input import collect_input_matrix
+                        collect_input_matrix(report, context, base, RENDERERS, out)
                     # Do not close the user's browser or other pre-existing tabs.
         except Exception:
             report["failures"].append({"case": "runner", "error": traceback.format_exc()})
