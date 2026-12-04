@@ -118,5 +118,35 @@
     "verification": "R08",
     "scope": "source snapshot 2026-12-04; version/region/locator in REFERENCE.md; no installed app observation",
     "conflict": "none resolved; live comparison pending"
+  },
+  {
+    "id": "O13",
+    "source": "S15",
+    "status": "OBSERVED",
+    "confidence": "medium",
+    "observation": "third-party playback at 00:30: portrait dialogue screen, character illustration and lower text area; 05:00 and 10:00: dialogue overlay with room background",
+    "verification": "R01,R07,R08",
+    "scope": "2026-12-05 actual decoded video frame; video published 2026-03-05; app package linked in description; build/region/cohort unknown; no installed app observation; decoded times 30, 300.222 and 600.209 seconds",
+    "conflict": "no dialogue rules, timings, or geometry inferred; live comparison pending"
+  },
+  {
+    "id": "O14",
+    "source": "S15",
+    "status": "OBSERVED",
+    "confidence": "medium",
+    "observation": "11:20 room decor with three color options; 12:30 room view with HUD, character, furnishings and progress indicator",
+    "verification": "R07,R08",
+    "scope": "2026-12-05 decoded timestamps 680.140 and 750.264 s; third-party video published 2026-03-05; package linked; build/region unknown",
+    "conflict": "no selection action, costs, camera geometry or current-client rules verified"
+  },
+  {
+    "id": "O15",
+    "source": "S16",
+    "status": "OBSERVED",
+    "confidence": "medium",
+    "observation": "02:01 and 06:00 show open and closed cells and items, an order readiness marker and selected item detail; 06:00 also shows two order cards and resource indicators",
+    "verification": "R02,R03,R05,R08",
+    "scope": "2026-12-05 decoded timestamps 121.394 and 360.309 s; third-party video published 2026-01-14; package linked; build/region unknown",
+    "conflict": "recorded states not controlled actions; exact mechanics, geometry and current balance remain unknown"
   }
 ]
