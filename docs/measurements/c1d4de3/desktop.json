@@ -1,0 +1,555 @@
+{
+  "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7",
+  "timestamp_utc": "2026-12-04T21:09:18.099228+00:00",
+  "source_sha256": "53c638a897b0a288e407ec601e0d9878ccf86912e1e52e3aa9c6d2eb71bb1261",
+  "machine": {
+    "cpu": "13th Gen Intel Core i9-13900HK",
+    "ram_gib_approx": 16,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+    "chromium": "HeadlessChrome/143.0.7499.4",
+    "platform": "Linux-7.3.6-100.fc43.x86_64-x86_64-with-glibc2.42",
+    "architecture": "x86_64",
+    "node": "v22.22.2",
+    "npm": "11.17.0",
+    "playwright": "1.57.0",
+    "headless": true
+  },
+  "method": {
+    "roomSecondsPerRun": 120,
+    "roomWarmupSeconds": 5,
+    "roomRepetitionsPerRenderer": 1,
+    "roomWorkload": {
+      "sprites": 200,
+      "animated": 20,
+      "overlays": 10
+    },
+    "roomMetric": "Main-thread requestAnimationFrame interval, no compositor present timestamps",
+    "inputMetric": "Single sample per action and viewport; DOM mutation and second rAF are proxies",
+    "targetDevice": "NOT_RUN"
+  },
+  "room": [
+    {
+      "renderer": "dom",
+      "mode": "room",
+      "workload": {
+        "sprites": 200,
+        "animated": 20,
+        "overlays": 10
+      },
+      "backend": "dom",
+      "durationMs": 120011.90000000001,
+      "roomFrames": 6837,
+      "intervals": 6837,
+      "rawIntervals": "dom-room-1-intervals.json",
+      "meanFps": 56.969350539404836,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.80000000000109,
+      "p99Ms": 33.400000000001455,
+      "maxMs": 500,
+      "intervalsAbove25Ms": 156,
+      "run": 1
+    },
+    {
+      "renderer": "phaser",
+      "mode": "room",
+      "workload": {
+        "sprites": 200,
+        "animated": 20,
+        "overlays": 10
+      },
+      "backend": "webgl",
+      "durationMs": 120061.79999999999,
+      "roomFrames": 3098,
+      "intervals": 3098,
+      "rawIntervals": "phaser-room-1-intervals.json",
+      "meanFps": 25.803377927034248,
+      "p50Ms": 33.39999999999418,
+      "p95Ms": 66.69999999999709,
+      "p99Ms": 100,
+      "maxMs": 233.3000000000029,
+      "intervalsAbove25Ms": 2595,
+      "run": 1
+    },
+    {
+      "renderer": "pixi",
+      "mode": "room",
+      "workload": {
+        "sprites": 200,
+        "animated": 20,
+        "overlays": 10
+      },
+      "backend": "webgl",
+      "durationMs": 120028.6,
+      "roomFrames": 4029,
+      "intervals": 4029,
+      "rawIntervals": "pixi-room-1-intervals.json",
+      "meanFps": 33.566999865032166,
+      "p50Ms": 33.29999999999927,
+      "p95Ms": 50.099999999998545,
+      "p99Ms": 66.70000000000437,
+      "maxMs": 133.20000000000073,
+      "intervalsAbove25Ms": 2402,
+      "run": 1
+    }
+  ],
+  "raw_intervals": {
+    "file": "room-intervals-ms.json.gz",
+    "sha256": "25e663a64041c9d86fb8654d017a5f32ad6a63055b0a600eb5980b8482953606",
+    "keys": "renderer names; each array contains successive rAF intervals in milliseconds"
+  },
+  "board": [
+    {
+      "renderer": "dom",
+      "backend": "dom",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "input": "mouse",
+      "invalidDrag": {
+        "pointerUpToDomFeedbackMs": 3,
+        "pointerUpToSecondRafMs": 25,
+        "animationMarkerObserved": false
+      },
+      "mergeDrag": {
+        "pointerUpToDomFeedbackMs": 23,
+        "pointerUpToSecondRafMs": 50,
+        "animationMarkerObserved": true
+      }
+    },
+    {
+      "renderer": "dom",
+      "backend": "dom",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "input": "cdp_touch",
+      "invalidDrag": {
+        "pointerUpToDomFeedbackMs": 3,
+        "pointerUpToSecondRafMs": 31,
+        "animationMarkerObserved": false
+      },
+      "mergeDrag": {
+        "pointerUpToDomFeedbackMs": 12,
+        "pointerUpToSecondRafMs": 42,
+        "animationMarkerObserved": true
+      }
+    },
+    {
+      "renderer": "dom",
+      "backend": "dom",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "input": "mouse",
+      "invalidDrag": {
+        "pointerUpToDomFeedbackMs": 3,
+        "pointerUpToSecondRafMs": 22,
+        "animationMarkerObserved": false
+      },
+      "mergeDrag": {
+        "pointerUpToDomFeedbackMs": 17,
+        "pointerUpToSecondRafMs": 46,
+        "animationMarkerObserved": true
+      }
+    },
+    {
+      "renderer": "dom",
+      "backend": "dom",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "input": "mouse",
+      "invalidDrag": {
+        "pointerUpToDomFeedbackMs": 4,
+        "pointerUpToSecondRafMs": 36,
+        "animationMarkerObserved": false
+      },
+      "mergeDrag": {
+        "pointerUpToDomFeedbackMs": 18,
+        "pointerUpToSecondRafMs": 42,
+        "animationMarkerObserved": true
+      }
+    },
+    {
+      "renderer": "phaser",
+      "backend": "webgl",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "input": "mouse",
+      "invalidDrag": {
+        "pointerUpToDomFeedbackMs": 2,
+        "pointerUpToSecondRafMs": 33,
+        "animationMarkerObserved": false
+      },
+      "mergeDrag": {
+        "pointerUpToDomFeedbackMs": 23,
+        "pointerUpToSecondRafMs": 52,
+        "animationMarkerObserved": true
+      }
+    },
+    {
+      "renderer": "phaser",
+      "backend": "webgl",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "input": "cdp_touch",
+      "invalidDrag": {
+        "pointerUpToDomFeedbackMs": 4,
+        "pointerUpToSecondRafMs": 33,
+        "animationMarkerObserved": false
+      },
+      "mergeDrag": {
+        "pointerUpToDomFeedbackMs": 29,
+        "pointerUpToSecondRafMs": 58,
+        "animationMarkerObserved": true
+      }
+    },
+    {
+      "renderer": "phaser",
+      "backend": "webgl",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "input": "mouse",
+      "invalidDrag": {
+        "pointerUpToDomFeedbackMs": 4,
+        "pointerUpToSecondRafMs": 34,
+        "animationMarkerObserved": false
+      },
+      "mergeDrag": {
+        "pointerUpToDomFeedbackMs": 20,
+        "pointerUpToSecondRafMs": 48,
+        "animationMarkerObserved": true
+      }
+    },
+    {
+      "renderer": "phaser",
+      "backend": "webgl",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "input": "mouse",
+      "invalidDrag": {
+        "pointerUpToDomFeedbackMs": 4,
+        "pointerUpToSecondRafMs": 32,
+        "animationMarkerObserved": false
+      },
+      "mergeDrag": {
+        "pointerUpToDomFeedbackMs": 21,
+        "pointerUpToSecondRafMs": 57,
+        "animationMarkerObserved": true
+      }
+    },
+    {
+      "renderer": "pixi",
+      "backend": "webgl",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "input": "mouse",
+      "invalidDrag": {
+        "pointerUpToDomFeedbackMs": 4,
+        "pointerUpToSecondRafMs": 25,
+        "animationMarkerObserved": false
+      },
+      "mergeDrag": {
+        "pointerUpToDomFeedbackMs": 99,
+        "pointerUpToSecondRafMs": 143,
+        "animationMarkerObserved": true
+      }
+    },
+    {
+      "renderer": "pixi",
+      "backend": "webgl",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "input": "cdp_touch",
+      "invalidDrag": {
+        "pointerUpToDomFeedbackMs": 5,
+        "pointerUpToSecondRafMs": 32,
+        "animationMarkerObserved": false
+      },
+      "mergeDrag": {
+        "pointerUpToDomFeedbackMs": 14,
+        "pointerUpToSecondRafMs": 44,
+        "animationMarkerObserved": true
+      }
+    },
+    {
+      "renderer": "pixi",
+      "backend": "webgl",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "input": "mouse",
+      "invalidDrag": {
+        "pointerUpToDomFeedbackMs": 3,
+        "pointerUpToSecondRafMs": 34,
+        "animationMarkerObserved": false
+      },
+      "mergeDrag": {
+        "pointerUpToDomFeedbackMs": 19,
+        "pointerUpToSecondRafMs": 54,
+        "animationMarkerObserved": true
+      }
+    },
+    {
+      "renderer": "pixi",
+      "backend": "webgl",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "input": "mouse",
+      "invalidDrag": {
+        "pointerUpToDomFeedbackMs": 2,
+        "pointerUpToSecondRafMs": 23,
+        "animationMarkerObserved": false
+      },
+      "mergeDrag": {
+        "pointerUpToDomFeedbackMs": 18,
+        "pointerUpToSecondRafMs": 58,
+        "animationMarkerObserved": true
+      }
+    }
+  ],
+  "common_snapshots": {
+    "initial": {
+      "schema": 1,
+      "content": "spike-1",
+      "revision": 0,
+      "board": [
+        {
+          "id": 1,
+          "kind": "leaf"
+        },
+        {
+          "id": 2,
+          "kind": "leaf"
+        },
+        {
+          "id": 3,
+          "kind": "pot"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "nextId": 4,
+      "energy": 8,
+      "coins": 0,
+      "orderDone": false,
+      "rng": 123,
+      "clock": 1767225600000,
+      "deadline": null
+    },
+    "merged": {
+      "schema": 1,
+      "content": "spike-1",
+      "revision": 1,
+      "board": [
+        null,
+        {
+          "id": 4,
+          "kind": "cup"
+        },
+        {
+          "id": 3,
+          "kind": "pot"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "nextId": 5,
+      "energy": 8,
+      "coins": 0,
+      "orderDone": false,
+      "rng": 123,
+      "clock": 1767225600000,
+      "deadline": null
+    },
+    "reloaded": {
+      "schema": 1,
+      "content": "spike-1",
+      "revision": 3,
+      "board": [
+        {
+          "id": 5,
+          "kind": "leaf"
+        },
+        null,
+        {
+          "id": 3,
+          "kind": "pot"
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "nextId": 6,
+      "energy": 7,
+      "coins": 12,
+      "orderDone": true,
+      "rng": 1218640798,
+      "clock": 1767225600000,
+      "deadline": 1767225630000
+    }
+  },
+  "checks": [
+    {
+      "id": "install",
+      "observed": "PASS",
+      "exit_code": 0,
+      "sha256": "b434c653f3e88ac4941864975daefc809d59d47fd402e922e33d2aab581107ee"
+    },
+    {
+      "id": "typecheck",
+      "observed": "PASS",
+      "exit_code": 0,
+      "sha256": "a232511a244416f38ad0605abef6f1f4bf2d9a4c5b62a440a105cfe18f8469ce"
+    },
+    {
+      "id": "fitness",
+      "observed": "PASS",
+      "exit_code": 0,
+      "sha256": "3a5b31e8f04cd76750a6c4b705d2ee2ffe882529c38ae666f3058e630c9fc6ee"
+    },
+    {
+      "id": "content",
+      "observed": "PASS",
+      "exit_code": 0,
+      "sha256": "7be2f693ad394d1884196e387b05aff7cf7ef29fc2821b08772872ad5dc86a6b"
+    },
+    {
+      "id": "unit",
+      "observed": "PASS",
+      "exit_code": 0,
+      "sha256": "d9b520c07b2c2993b48acd60553b29bfd3d07888d71466e51ca496ba198b7bf0"
+    },
+    {
+      "id": "mutation",
+      "observed": "PASS",
+      "exit_code": 0,
+      "sha256": "adab342d6d81e6f00ec977ead9b6b314fd998e39c6c39f59f1426d0122e369ea"
+    },
+    {
+      "id": "build",
+      "observed": "PASS",
+      "exit_code": 0,
+      "sha256": "1adb09440d7491fcc64c2054393df47f7a32a5652b1ff5df5454c07e78332b11"
+    },
+    {
+      "id": "trace",
+      "observed": "PASS",
+      "exit_code": 0,
+      "sha256": "1862e3434703ba43e381deee1079f0d5139aa3acb4a5b3a96ead84290499c4a8"
+    },
+    {
+      "id": "http-smoke",
+      "observed": "PASS",
+      "exit_code": 0,
+      "sha256": "209b7dc29f01534d4359ae20ef0dec52f6b99c55ac60a0598cf54cb84741b885"
+    },
+    {
+      "id": "browser",
+      "observed": "PASS",
+      "exit_code": 0,
+      "sha256": "b1eee58e1a665ee8d905b5a9864719c6dcbaa6a412f5bc9e4a06f8ba99f28c06"
+    },
+    {
+      "id": "git-clean",
+      "observed": "PASS",
+      "exit_code": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "artifacts": {
+    "build.log": "bfc79fce8b5ca8b64a8c1325bf2b51e2aacab2fdf1e34917765d4884ef6d9340",
+    "dom-360-completed.png": "08102c78456be09cf8fa9bf958fb797f5be4ded450e46c2f49019d4bfec311ee",
+    "dom-360-initial.png": "b775a212cd6265327ca69cd7f7ab9c771b41c92c7ebd18a3213d5327ef3e2f7c",
+    "dom-390-completed.png": "a16eee9eea9a1dea53759a656b9dfd8fa49bb53838ffc059006c06d0a41ddabe",
+    "dom-390-initial.png": "55c50ccf096eb74d490d8cb5bedde2701d092243114252b90a3d2073ba53459e",
+    "dom-430-completed.png": "43e886bc931531266c82ec1dd419687889936af4cbebc1d4013cae54e96f5516",
+    "dom-430-initial.png": "6de8631fb3d754bf376aa58f63419a0c1c516517092aabfd522f3d25c3d3fc16",
+    "dom-768-completed.png": "17eb4c0db4ec290f0a5b31788ad08996d52987855a7515df1f6d4939f79869c6",
+    "dom-768-initial.png": "b81421a501f0fa1ef74a7d313fa6753921cd08d6a5029af1b1872dc46cb68a80",
+    "dom-room-1-end.png": "512e05bd383cf63b365e61231c2e2d057a25b81c8a3331e82b8e80d612292437",
+    "dom-room-1-intervals.json": "af11f1050b5228a9aca0753fc0a0ddd299c613884ad067b233b4490c5af61c2f",
+    "dom-room-1-start.png": "627511daf3115ec2928421256ddccf24273882930d47efa42414e83893f415a1",
+    "phaser-360-completed.png": "db68ee56d153460cc22b3dbce757ebc7ba7506981682c62257c4a6329d5e8cca",
+    "phaser-360-initial.png": "a77f31b9dc10604fe0e7304c8f825490355ce16b34eebc42791ce804761b5495",
+    "phaser-390-completed.png": "8037214c07520b35f177ee70f7d10ff5834e13536c63bbf3a5d4381f2b1e1829",
+    "phaser-390-initial.png": "525fe1978cafaa0af74bd0386fa25a969c8898eae16b117d6fd5a5a209790dac",
+    "phaser-430-completed.png": "52552e7971260f78b9dd6278b29e1b2e6b792eccdcab314927ea42c6711509fa",
+    "phaser-430-initial.png": "c5b2d96f56cd4469afc7d9d13e189e1d23aa2d61579db4010e67fe3f6856cb6d",
+    "phaser-768-completed.png": "396f5ffc1031d1b850e0455391b6b175cff4c1299a5df8836d0c821110bcba30",
+    "phaser-768-initial.png": "58beded3bd5cd4bc42f784a13ae7adf1d67434e3f61cb9d4bc12dc840640fa5e",
+    "phaser-room-1-end.png": "1916630de6564c09410af284fb8c3c7422f228ff76a5d7c28eefa5dead76b349",
+    "phaser-room-1-intervals.json": "4855ae0e4ac665f07545fd14d1951e25cab7576478bb04f109e37ce45f11a7d0",
+    "phaser-room-1-start.png": "67b1189edcf0f2c4e2769cd3f561e73effd39f0cf85447113d833096f06bcea4",
+    "pixi-360-completed.png": "db68ee56d153460cc22b3dbce757ebc7ba7506981682c62257c4a6329d5e8cca",
+    "pixi-360-initial.png": "a77f31b9dc10604fe0e7304c8f825490355ce16b34eebc42791ce804761b5495",
+    "pixi-390-completed.png": "8037214c07520b35f177ee70f7d10ff5834e13536c63bbf3a5d4381f2b1e1829",
+    "pixi-390-initial.png": "525fe1978cafaa0af74bd0386fa25a969c8898eae16b117d6fd5a5a209790dac",
+    "pixi-430-completed.png": "52552e7971260f78b9dd6278b29e1b2e6b792eccdcab314927ea42c6711509fa",
+    "pixi-430-initial.png": "c5b2d96f56cd4469afc7d9d13e189e1d23aa2d61579db4010e67fe3f6856cb6d",
+    "pixi-768-completed.png": "396f5ffc1031d1b850e0455391b6b175cff4c1299a5df8836d0c821110bcba30",
+    "pixi-768-initial.png": "58beded3bd5cd4bc42f784a13ae7adf1d67434e3f61cb9d4bc12dc840640fa5e",
+    "pixi-room-1-end.png": "72ec9f62aeb859f0a99e58b0e44b0ced864bb48f0200fd3cf5e364a01b13ebf9",
+    "pixi-room-1-intervals.json": "71a39041c243443d98a29bf028c7873b70cdbfafedc60fb3341df5f4df59eed5",
+    "pixi-room-1-start.png": "10bfe49d5b526d18a13854060384eff74a572e69ff3e4334e78033d536f172a7",
+    "server.log": "e31fce2b05339c00f2e41636937a3242f1a0c330de4e13eca1fc2969f5530e2e"
+  },
+  "full_receipt_sha256": "54bb0291d4f9195993562ab3c0363f37ff61cc69cd322e187a53d09b9ed714c6",
+  "verification_receipt_sha256": "4e4f27b124b135e7f104483bac82701c2b8a14d209a3bc5a475c73c0f3843b15",
+  "archive_tests": {
+    "zip_sha256": "ff0c44f8449035cf7da249f39cd7f2de26e701fdce875c4584073c709f822302",
+    "bundle_sha256": "8e6c4d76b99d865b2d0d1507cb8f687b47729b8bb957c8ea9b95994e8501a880",
+    "node_tests": 13
+  }
+}

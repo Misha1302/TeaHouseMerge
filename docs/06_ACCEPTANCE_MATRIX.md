@@ -2,16 +2,18 @@
 
 **Product acceptance NOT_RUN.** Реестр `requirements.json` — stable ID and task owner/dependencies/criteria. Tested revision and actual evidence are stored in external evidence receipt after commit (no self-referential SHA). `IMPLEMENTED` ≠ validated. `PARTIAL` has explicit scope; current local tests cannot validate full FR.
 
+Результаты A1–A8 ниже относятся к `c1d4de391ccb254e8a2026702a17dd0353d5afe7`. Проверены 13 unit/content tests, mutation probe, браузерные действия, 8 снимков исходного интерфейса и 30 снимков сравнительного стенда. Для A8 чистый клон bundle прошёл fsck; все 52 файла ZIP совпали с ревизией, в распакованном ZIP прошли npm ci и 13 тестов. [Локальные измерения](measurements/c1d4de3/desktop.json) · [CI и браузерные артефакты](https://github.com/Misha1302/TeaHouseMerge/actions/runs/47425502901).
+
 | Task | FR/NFR | Observable deliverable | Status at commit | Check / blocker |
 |---|---|---|---|---|
-| T-A1 | NFR-01, NFR-09, FR-33 | Build, typecheck, fitness, content checks | IMPLEMENTED | npm ci; npm run typecheck; npm run lint; npm run check:content; npm run build; see evidence receipt |
-| T-A2 | FR-03, FR-04, FR-05, FR-06, NFR-02 | Deterministic core, negative actions, oracle and mutation probe | IMPLEMENTED | npm run test; python3 scripts/mutation.py; see evidence receipt |
-| T-A3 | FR-09, FR-10, FR-12, FR-13 | Synthetic generator/order/timer and HUD | IMPLEMENTED | npm run test:e2e; revision-bound receipt and screenshots |
-| T-A4 | FR-01, FR-24, NFR-07 | SavePort + IDB + reload and race tests | IMPLEMENTED | npm run test:e2e; revision-bound receipt and screenshots |
-| T-A5 | FR-04, FR-26, FR-32, NFR-06 | 4 viewports, keyboard/touch, actual screenshot inspection | IMPLEMENTED | npm run test:e2e; revision-bound receipt and screenshots |
+| T-A1 | NFR-01, NFR-09, FR-33 | Build, typecheck, fitness, content checks | VALIDATED | npm ci; npm run typecheck; npm run lint; npm run check:content; npm run build; see evidence receipt |
+| T-A2 | FR-03, FR-04, FR-05, FR-06, NFR-02 | Deterministic core, negative actions, oracle and mutation probe | VALIDATED | npm run test; python3 scripts/mutation.py; see evidence receipt |
+| T-A3 | FR-09, FR-10, FR-12, FR-13 | Synthetic generator/order/timer and HUD | VALIDATED | npm run test:e2e; revision-bound receipt and screenshots |
+| T-A4 | FR-01, FR-24, NFR-07 | SavePort + IDB + reload and race tests | VALIDATED | npm run test:e2e; revision-bound receipt and screenshots |
+| T-A5 | FR-04, FR-26, FR-32, NFR-06 | 4 viewports, keyboard/touch, actual screenshot inspection | VALIDATED | npm run test:e2e; revision-bound receipt and screenshots |
 | T-A6 | NFR-03, NFR-04, FR-34 | Renderer experiment and mobile comparison | PARTIAL | ADR-001 desktop workload; physical mobile pending |
 | T-A7 | NFR-11 | Reference/TZ/trace integrity | PARTIAL | npm run report; R01–R08; reference not installed |
-| T-A8 | NFR-09 | Local git + clean bundle/source archive | IMPLEMENTED | git status; git bundle verify; clean extract tests; see evidence receipt |
+| T-A8 | NFR-09 | Local git + clean bundle/source archive | VALIDATED | git status; git bundle verify; clean extract tests; see evidence receipt |
 | T-FR-01 | FR-01 | Запуск и возобновление | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-02 | FR-02 | Обучение первому циклу | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-03 | FR-03 | Поле и состояние клеток | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |

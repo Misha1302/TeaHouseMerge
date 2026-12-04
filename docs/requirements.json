@@ -911,10 +911,10 @@
       "deliverable": "Build, typecheck, fitness, content checks",
       "acceptance": "Build, typecheck, fitness, content checks",
       "verification": "npm ci; npm run typecheck; npm run lint; npm run check:content; npm run build",
-      "status": "IMPLEMENTED",
+      "status": "VALIDATED",
       "blocker": null,
-      "evidence_locator": "external evidence receipt; resolve by Git SHA",
-      "tested_revision": null
+      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
     },
     {
       "id": "T-A2",
@@ -931,10 +931,10 @@
       "deliverable": "Deterministic core, negative actions, oracle and mutation probe",
       "acceptance": "Deterministic core, negative actions, oracle and mutation probe",
       "verification": "npm run test; python3 scripts/mutation.py",
-      "status": "IMPLEMENTED",
+      "status": "VALIDATED",
       "blocker": null,
-      "evidence_locator": "external evidence receipt; resolve by Git SHA",
-      "tested_revision": null
+      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
     },
     {
       "id": "T-A3",
@@ -950,10 +950,10 @@
       "deliverable": "Synthetic generator/order/timer and HUD",
       "acceptance": "Synthetic generator/order/timer and HUD",
       "verification": "npm run test; npm run test:e2e",
-      "status": "IMPLEMENTED",
+      "status": "VALIDATED",
       "blocker": null,
-      "evidence_locator": "external evidence receipt; resolve by Git SHA",
-      "tested_revision": null
+      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
     },
     {
       "id": "T-A4",
@@ -968,10 +968,10 @@
       "deliverable": "SavePort + IDB + reload and race tests",
       "acceptance": "SavePort + IDB + reload and race tests",
       "verification": "npm run test; npm run test:e2e",
-      "status": "IMPLEMENTED",
+      "status": "VALIDATED",
       "blocker": null,
-      "evidence_locator": "external evidence receipt; resolve by Git SHA",
-      "tested_revision": null
+      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
     },
     {
       "id": "T-A5",
@@ -987,10 +987,10 @@
       "deliverable": "4 viewports, keyboard/touch, actual screenshot inspection",
       "acceptance": "4 viewports, keyboard/touch, actual screenshot inspection",
       "verification": "npm run test:e2e",
-      "status": "IMPLEMENTED",
+      "status": "VALIDATED",
       "blocker": null,
-      "evidence_locator": "external evidence receipt; resolve by Git SHA",
-      "tested_revision": null
+      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
     },
     {
       "id": "T-A6",
@@ -1007,8 +1007,8 @@
       "verification": "ADR-001 common workload",
       "status": "PARTIAL",
       "blocker": "target mobile hardware and WebView measurements pending",
-      "evidence_locator": "external evidence receipt; resolve by Git SHA",
-      "tested_revision": null
+      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
     },
     {
       "id": "T-A7",
@@ -1023,8 +1023,8 @@
       "verification": "npm run report; R01–R08",
       "status": "PARTIAL",
       "blocker": "reference not installed",
-      "evidence_locator": "external evidence receipt; resolve by Git SHA",
-      "tested_revision": null
+      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
     },
     {
       "id": "T-A8",
@@ -1037,10 +1037,10 @@
       "deliverable": "Local git + clean bundle/source archive",
       "acceptance": "Local git + clean bundle/source archive",
       "verification": "git status; git bundle verify; clean extract tests",
-      "status": "IMPLEMENTED",
+      "status": "VALIDATED",
       "blocker": null,
-      "evidence_locator": "external evidence receipt; resolve by Git SHA",
-      "tested_revision": null
+      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
     },
     {
       "id": "T-FR-01",
