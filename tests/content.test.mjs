@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validateDefinition} from '../dist/core/model.js';import {fixture as d} from '../dist/content/fixture.js';
+test('fixture content valid',()=>assert.doesNotThrow(()=>validateDefinition(d)));
+test('reject cycles, missing links, wrong weights and blocked occupied cells',()=>{for(const bad of [{...d,items:{...d.items,pot:{title:'pot',next:'leaf'}}},{...d,items:{...d.items,pot:{title:'pot',next:'missing'}}},{...d,generator:{...d.generator,outputs:[{kind:'leaf',weight:0}]}},{...d,blocked:[0]}])assert.throws(()=>validateDefinition(bad));});

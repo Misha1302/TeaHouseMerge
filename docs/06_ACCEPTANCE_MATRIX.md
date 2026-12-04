@@ -1,0 +1,63 @@
+# Acceptance matrix
+
+**Product acceptance NOT_RUN.** Реестр `requirements.json` — stable ID and task owner/dependencies/criteria. Tested revision and actual evidence are stored in external evidence receipt after commit (no self-referential SHA). `IMPLEMENTED` ≠ validated. `PARTIAL` has explicit scope; current local tests cannot validate full FR.
+
+| Task | FR/NFR | Observable deliverable | Status at commit | Check / blocker |
+|---|---|---|---|---|
+| T-A1 | NFR-01, NFR-09, FR-33 | Build, typecheck, fitness, content checks | IMPLEMENTED | npm ci; npm run typecheck; npm run lint; npm run check:content; npm run build; see evidence receipt |
+| T-A2 | FR-03, FR-04, FR-05, FR-06, NFR-02 | Deterministic core, negative actions, oracle and mutation probe | IMPLEMENTED | npm run test; python3 scripts/mutation.py; see evidence receipt |
+| T-A3 | FR-09, FR-10, FR-12, FR-13 | Synthetic generator/order/timer and HUD | PARTIAL | npm run test; npm run test:e2e; browser HTTP policy |
+| T-A4 | FR-01, FR-24, NFR-07 | SavePort + IDB + reload and race tests | PARTIAL | npm run test; npm run test:e2e; real browser not run |
+| T-A5 | FR-04, FR-26, FR-32, NFR-06 | 4 viewports, keyboard/touch, actual screenshot inspection | BLOCKED | npm run test:e2e; ERR_BLOCKED_BY_ADMINISTRATOR |
+| T-A6 | NFR-03, NFR-04, FR-34 | Renderer experiment and mobile comparison | BLOCKED | ADR-001 common workload; npm registry EAI_AGAIN, devices unavailable |
+| T-A7 | NFR-11 | Reference/TZ/trace integrity | PARTIAL | npm run report; R01–R08; reference not installed |
+| T-A8 | NFR-09 | Local git + clean bundle/source archive | IMPLEMENTED | git status; git bundle verify; clean extract tests; see evidence receipt |
+| T-FR-01 | FR-01 | Запуск и возобновление | PLANNED | npm run test; npm run test:e2e; browser/engine unavailable; reference parameters unknown |
+| T-FR-02 | FR-02 | Обучение первому циклу | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-03 | FR-03 | Поле и состояние клеток | PLANNED | npm run test; npm run test:e2e; browser/engine unavailable; reference parameters unknown |
+| T-FR-04 | FR-04 | Объединение предметов | PLANNED | npm run test; npm run test:e2e; browser/engine unavailable; reference parameters unknown |
+| T-FR-05 | FR-05 | Перенос, отмена и lock/unlock | PLANNED | npm run test; npm run test:e2e; browser/engine unavailable; reference parameters unknown |
+| T-FR-06 | FR-06 | Генераторы и RNG | PLANNED | npm run test; npm run test:e2e; browser/engine unavailable; reference parameters unknown |
+| T-FR-07 | FR-07 | Цепочки и special items | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-08 | FR-08 | Инвентарь, удаление и переполнение | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-09 | FR-09 | Заказы: представление и eligibility | PLANNED | npm run test; npm run test:e2e; browser/engine unavailable; reference parameters unknown |
+| T-FR-10 | FR-10 | Выдача заказа | PLANNED | npm run test; npm run test:e2e; browser/engine unavailable; reference parameters unknown |
+| T-FR-11 | FR-11 | Обновление и выбор заказов | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-12 | FR-12 | Энергия, заряд и дедлайны | PLANNED | npm run test; npm run test:e2e; browser/engine unavailable; reference parameters unknown |
+| T-FR-13 | FR-13 | Валюты и баланс | PLANNED | npm run test; npm run test:e2e; browser/engine unavailable; reference parameters unknown |
+| T-FR-14 | FR-14 | Коллекции и discovery | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-15 | FR-15 | Уровни, XP и unlocks | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-16 | FR-16 | Темп прогрессии и цели | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-17 | FR-17 | Восстановление чайной | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-18 | FR-18 | Декорации и камера | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-19 | FR-19 | Сюжетные главы и диалоги | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-20 | FR-20 | Персонажи, отношения и выбор | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-21 | FR-21 | События: отдельное поле | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-22 | FR-22 | События: очки, обмен, карты | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-23 | FR-23 | События: календарь и ежедневные/соревновательные механики | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-24 | FR-24 | Сохранение, reload, восстановление | PLANNED | npm run test; npm run test:e2e; browser/engine unavailable; reference parameters unknown |
+| T-FR-25 | FR-25 | Офлайн и прерывания | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-26 | FR-26 | Настройки, звук, доступность | PLANNED | npm run test; npm run test:e2e; browser/engine unavailable; reference parameters unknown |
+| T-FR-27 | FR-27 | Поддержка и приватность | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-28 | FR-28 | Аккаунт и синхронизация (условно) | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-29 | FR-29 | Магазин и покупки (условно) | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-30 | FR-30 | Реклама и награды (условно) | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-31 | FR-31 | Локализация и контентные версии | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-32 | FR-32 | Арт, анимация и аудио | PLANNED | npm run test; npm run test:e2e; browser/engine unavailable; reference parameters unknown |
+| T-FR-33 | FR-33 | Инструменты контентного производства | PLANNED | npm run test; npm run test:e2e; browser/engine unavailable; reference parameters unknown |
+| T-FR-34 | FR-34 | Мобильная упаковка | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-NFR-01 | NFR-01 | Единый владелец состояния | PLANNED | npm run lint; npm run test; npm run test:e2e; full product/device/browser/reference validation outstanding |
+| T-NFR-02 | NFR-02 | Детерминизм и атомарность | PLANNED | npm run lint; npm run test; npm run test:e2e; full product/device/browser/reference validation outstanding |
+| T-NFR-03 | NFR-03 | Производительность кадра | PLANNED | PLANNED: native profiling p95 and dropped frames, fixed build/scene; full product/device/browser/reference validation outstanding |
+| T-NFR-04 | NFR-04 | Отзывчивость ввода | PLANNED | PLANNED: high-speed capture/performance markers, touch/mouse; full product/device/browser/reference validation outstanding |
+| T-NFR-05 | NFR-05 | Запуск и память | PLANNED | PLANNED: actual Android/iOS traces, offline and resource-load cases; revise budgets with owner; full product/device/browser/reference validation outstanding |
+| T-NFR-06 | NFR-06 | Адаптация экрана и доступность | PLANNED | PLANNED: Playwright geometry/screenshots + real device, keyboard/accessibility audit; full product/device/browser/reference validation outstanding |
+| T-NFR-07 | NFR-07 | Сохранность данных | PLANNED | npm run lint; npm run test; npm run test:e2e; full product/device/browser/reference validation outstanding |
+| T-NFR-08 | NFR-08 | Безопасность и приватность | PLANNED | PLANNED: secret/dependency scan, security review, sandbox replay, data-flow audit; full product/device/browser/reference validation outstanding |
+| T-NFR-09 | NFR-09 | Воспроизводимость разработки | PLANNED | npm run lint; npm run test; npm run test:e2e; full product/device/browser/reference validation outstanding |
+| T-NFR-10 | NFR-10 | Качество контента и права | PLANNED | PLANNED: validator + manifest review + approved art samples; full product/device/browser/reference validation outstanding |
+| T-NFR-11 | NFR-11 | Измеримый паритет | PLANNED | PLANNED: R01–R08, parity matrix, independently approved criteria, human QA; full product/device/browser/reference validation outstanding |
+| T-NFR-12 | NFR-12 | Простота UX | PLANNED | PLANNED: 10+ target users, task protocol and recordings with consent; owner acceptance; full product/device/browser/reference validation outstanding |
+| T-NFR-13 | NFR-13 | Энергопотребление и стабильность | PLANNED | PLANNED: native power/frame instrumentation; background resume, WebView context loss; full product/device/browser/reference validation outstanding |
+
+Owner acceptance separate NOT_RUN for each task. See `08_TEST_STRATEGY.md` for fixed A1–A8 criteria; no signed external release receipt.

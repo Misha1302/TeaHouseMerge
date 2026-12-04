@@ -1,0 +1,2 @@
+# ADR-003 — Explicit time and RNG (core VALIDATED locally)
+Time and seed belong to state/commands, not render loop. Nearest deadline scheduler and resume; cap and monotonic high-water mark. Alternatives per-entity polling and wall-clock-only UI rejected because drift/duplicate timers and offline replay. Fixed fixtures test exact boundaries and rollback. Browser wake/scheduling unverified; server time required before commercial economy. If many entities, benchmark one priority queue; no background infrastructure now.

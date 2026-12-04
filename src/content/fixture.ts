@@ -1,0 +1,3 @@
+import type { Definition } from '../core/model.js';
+// Synthetic data only. No reference parameters inferred.
+export const fixture = { version: 'spike-1', cols: 4, rows: 4, blocked: [15], items: { leaf: { title: 'Чайный лист', next: 'cup' }, cup: { title: 'Чашка чая', next: 'pot' }, pot: { title: 'Чайник', next: null } }, generator: { cost: 1, outputs: [{ kind: 'leaf', weight: 3 }, { kind: 'cup', weight: 1 }] }, economy: { cap: 8, interval: 30000 }, order: { id: 'welcome', needs: ['cup'], reward: 12 }, initial: ['leaf', 'leaf', 'pot', null, null, null, null, null, null, null, null, null, null, null, null, null] } as const satisfies Definition;

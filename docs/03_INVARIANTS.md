@@ -1,0 +1,21 @@
+# Реестр инвариантов
+
+| ID | Объект/состояние → invariant | Владелец и enforcement | Контрпример / проверка |
+|---|---|---|---|
+| I01 | Board: одна клетка ≤1 item, unique ID, blocked пуст | core validateState; blocked command precondition | merge в locked, duplicate ID; `core.test.mjs` |
+| I02 | move identity, merge consumes exactly 2 produces 1, no other changes | reducer; new ID monotonic | swap mismatched, ghost, max tier; differential oracle 256 pairs |
+| I03 | generate atomic: spawn + charge + RNG/deadline or no changes | reducer; full/energy guards | full board consumes energy; stale retry; unit |
+| I04 | order multiset distinct, reward once, consumption+reward same transition | reducer ready, orderDone, revision; future unique order IDs | double reward, same cup twice; unit |
+| I05 | nonnegative safe integer energy/coins; energy ≤ cap | validateState + checked candidate | overflow, zero energy; unit |
+| I06 | deterministic same inputs/seed/clock; no core IO | pure reducer, seed persisted; fitness | replay produces different state; unit differential |
+| I07 | rejection returns unchanged snapshot; immutable snapshot | core freeze; no mutation before commit | invalid merge/failed save; unit |
+| I08 | publication follows successful transaction; one save owner | Session + SavePort, IndexedDB CAS | 2 tabs overwrite; session mock unit; browser CAS NOT_RUN |
+| I09 | deadlines absolute; no clock rollback accrual; cap long jumps | reducer + nearest timeout in presentation | exact boundary, rollback, huge forward jump; unit; UI resume NOT_RUN |
+| I10 | unknown/corrupt save cannot silently reset | decode + storage transaction | unsupported schema or duplicate IDs; unit decode; real storage NOT_RUN |
+| I11 | UI read-only domain; gesture revision binds to start | readonly/freeze; dispatch only; fitness | stale gesture after tick, animation awards again; core stale check, UI NOT_RUN |
+| I12 | content refs, weights and chain cycles validated | validateDefinition | missing item, 0 weight, cycle; content tests |
+| I13 | commercial assets rights known; no reference binaries | asset registry, review/scan | copied character sprite; release gate PLANNED |
+| I14 | production payment/entitlement only from authorized server | future server transaction idempotency | tamper local coins; NOT_RUN, commercial gate |
+| I15 | event close/return: no duplicated claims or leaked temporary state | future event policy, explicit reward IDs | claim at deadline twice; PLANNED |
+
+UI observers may fail after commit; cannot report failure of a committed mutation. The session isolates observer exceptions. Production recovery for inaccessible storage and concurrent tabs must not require player to understand revision numbers. Full model invariant coverage is incomplete; fixtures cannot prove unknown original behavior.

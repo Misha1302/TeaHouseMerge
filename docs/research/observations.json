@@ -1,0 +1,122 @@
+[
+  {
+    "id": "O01",
+    "source": "S01,S13",
+    "status": "SOURCE_BASED",
+    "confidence": "high",
+    "observation": "merge → order → restore; coins reported",
+    "verification": "R02,R05",
+    "scope": "source snapshot 2026-12-04; version/region/locator in REFERENCE.md; no installed app observation",
+    "conflict": "none resolved; live comparison pending"
+  },
+  {
+    "id": "O02",
+    "source": "S05",
+    "status": "OBSERVED",
+    "confidence": "medium",
+    "observation": "promo HUD, guests/orders, grid; not live geometry",
+    "verification": "R02,R08",
+    "scope": "source snapshot 2026-12-04; version/region/locator in REFERENCE.md; no installed app observation",
+    "conflict": "promotional/source version may differ; exact live behavior unknown"
+  },
+  {
+    "id": "O03",
+    "source": "S01,S06",
+    "status": "SOURCE_BASED+OBSERVED",
+    "confidence": "high",
+    "observation": "restoration three variants; isometric composition",
+    "verification": "R07,R08",
+    "scope": "source snapshot 2026-12-04; version/region/locator in REFERENCE.md; no installed app observation",
+    "conflict": "promotional/source version may differ; exact live behavior unknown"
+  },
+  {
+    "id": "O04",
+    "source": "S01,S02",
+    "status": "SOURCE_BASED",
+    "confidence": "high",
+    "observation": "story and announced chapters",
+    "verification": "R07",
+    "scope": "source snapshot 2026-12-04; version/region/locator in REFERENCE.md; no installed app observation",
+    "conflict": "none resolved; live comparison pending"
+  },
+  {
+    "id": "O05",
+    "source": "S03",
+    "status": "SOURCE_BASED",
+    "confidence": "high",
+    "observation": "event pieces, merge, bonus, collections, progress",
+    "verification": "R06,R07",
+    "scope": "source snapshot 2026-12-04; version/region/locator in REFERENCE.md; no installed app observation",
+    "conflict": "none resolved; live comparison pending"
+  },
+  {
+    "id": "O06",
+    "source": "S04",
+    "status": "SOURCE_BASED",
+    "confidence": "high",
+    "observation": "event points, decor exchange, nine phases, long press",
+    "verification": "R06,R07",
+    "scope": "source snapshot 2026-12-04; version/region/locator in REFERENCE.md; no installed app observation",
+    "conflict": "none resolved; live comparison pending"
+  },
+  {
+    "id": "O07",
+    "source": "S02,S11",
+    "status": "SOURCE_BASED",
+    "confidence": "medium",
+    "observation": "card collection and other events names",
+    "verification": "R06,R07",
+    "scope": "source snapshot 2026-12-04; version/region/locator in REFERENCE.md; no installed app observation",
+    "conflict": "none resolved; live comparison pending"
+  },
+  {
+    "id": "O08",
+    "source": "S01,S02",
+    "status": "SOURCE_BASED",
+    "confidence": "high",
+    "observation": "ads/IAP declarations; account/storage unknown",
+    "verification": "R01,R08",
+    "scope": "source snapshot 2026-12-04; version/region/locator in REFERENCE.md; no installed app observation",
+    "conflict": "none resolved; live comparison pending"
+  },
+  {
+    "id": "O09",
+    "source": "S09,S10,S12",
+    "status": "INFERRED",
+    "confidence": "low",
+    "observation": "warehouse, locks, ice, relationships, energy progression user reports",
+    "verification": "R03,R04,R06",
+    "scope": "source snapshot 2026-12-04; version/region/locator in REFERENCE.md; no installed app observation",
+    "conflict": "promotional/source version may differ; exact live behavior unknown"
+  },
+  {
+    "id": "O10",
+    "source": "S01,S02,S05,S06",
+    "status": "OBSERVED+SOURCE_BASED",
+    "confidence": "medium",
+    "observation": "stylized visuals and audio claims; timing unknown",
+    "verification": "R08",
+    "scope": "source snapshot 2026-12-04; version/region/locator in REFERENCE.md; no installed app observation",
+    "conflict": "none resolved; live comparison pending"
+  },
+  {
+    "id": "O11",
+    "source": "none",
+    "status": "UNKNOWN",
+    "confidence": "none",
+    "observation": "board dimensions, chains, generator/order exact policies",
+    "verification": "R02,R03,R05,R06",
+    "scope": "source snapshot 2026-12-04; version/region/locator in REFERENCE.md; no installed app observation",
+    "conflict": "promotional/source version may differ; exact live behavior unknown"
+  },
+  {
+    "id": "O12",
+    "source": "S02,S09",
+    "status": "SOURCE_BASED",
+    "confidence": "medium",
+    "observation": "locales; translation quality anecdote",
+    "verification": "R08",
+    "scope": "source snapshot 2026-12-04; version/region/locator in REFERENCE.md; no installed app observation",
+    "conflict": "none resolved; live comparison pending"
+  }
+]
