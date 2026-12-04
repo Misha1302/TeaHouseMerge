@@ -142,7 +142,7 @@ def aggregate(samples):
             for metric in METRICS}
 
 
-def run_input_case(page, base, renderer, out, actions=DEFAULT_ACTIONS):
+def run_input_case(page, base, renderer, out, actions=DEFAULT_ACTIONS, capture_board=None):
     """Run on a fresh touch-enabled page; caller isolates its storage origin/context."""
     assert type(actions) is int and actions >= MIN_ACTIONS
     errors = []
@@ -174,7 +174,13 @@ def run_input_case(page, base, renderer, out, actions=DEFAULT_ACTIONS):
     assert initial == read_progress(page) == FIXTURE
     prefix = f"{renderer}-input"
     out = Path(out)
-    page.screenshot(scale="device", path=out / f"{prefix}-initial.png")
+    def capture(stage, state):
+        if capture_board:
+            capture_board(page, out / f"{prefix}-{stage}.png", state)
+        else:
+            page.screenshot(scale="device", path=out / f"{prefix}-{stage}.png")
+
+    capture("initial", initial)
     samples = []
     previous = initial
     for index in range(actions):
@@ -191,20 +197,20 @@ def run_input_case(page, base, renderer, out, actions=DEFAULT_ACTIONS):
         samples.append(sample)
         previous = observed
         if index == 0:
-            page.screenshot(scale="device", path=out / f"{prefix}-first-move.png")
+            capture("first-move", observed)
 
     page.reload()
     page.wait_for_function("() => !!window.rendererSpike")
     reloaded = snapshot(page)
     assert reloaded == read_progress(page) == previous
-    page.screenshot(scale="device", path=out / f"{prefix}-reloaded.png")
+    capture("reloaded", reloaded)
     assert not errors, errors
     raw = f"{prefix}-samples.json"
     write_json(out / raw, samples)
     row = {**info, "input": "cdp_touch", "pageEnvironment": environment,
-           "screenshotScale": "device", "actions": actions, "initial": initial, "final": previous, "reloaded": reloaded,
+           "screenshotScale": "display" if capture_board else "device", "actions": actions, "initial": initial, "final": previous, "reloaded": reloaded,
            "rawSamples": raw, "metrics": aggregate(samples)}
-    verify_input_case(row, out)
+    verify_input_case(row, out, allow_display=capture_board is not None)
     return row
 
 
@@ -236,7 +242,7 @@ def verify_sample(sample, index, previous):
             raise ValueError(f"Inconsistent latency: {metric}")
 
 
-def verify_input_case(row, directory):
+def verify_input_case(row, directory, *, allow_display=False):
     """Recompute aggregates and deterministic state sequence from raw evidence."""
     directory = Path(directory)
     renderer = row["renderer"]
@@ -264,7 +270,7 @@ def verify_input_case(row, directory):
     if row["metrics"] != aggregate(samples):
         raise ValueError("Inconsistent input latency percentiles")
     scale = row.get("screenshotScale", "css")
-    if scale not in ("css", "device"):
+    if scale not in ("css", "device") and not (allow_display and scale == "display"):
         raise ValueError("Invalid screenshot scale")
     ratio = env["devicePixelRatio"] if scale == "device" else 1
     expected_size = tuple(round(env["viewport"][axis] * ratio) for axis in ("width", "height"))
@@ -272,7 +278,7 @@ def verify_input_case(row, directory):
     for stage in ("initial", "first-move", "reloaded"):
         name = f"{renderer}-input-{stage}.png"
         with Image.open(directory / name) as image:
-            if image.format != "PNG" or image.size != expected_size:
+            if image.format != "PNG" or (scale != "display" and image.size != expected_size):
                 raise ValueError(f"Invalid screenshot: {name}")
             image.verify()
         required.add(name)
@@ -298,7 +304,7 @@ def collect_input_matrix(report, context, base, renderers, out):
             page.close()
 
 
-def verified_input_artifacts(report, directory, renderers):
+def verified_input_artifacts(report, directory, renderers, *, allow_display=False):
     actions = report["method"].get("inputActions", 0)
     rows = report.get("input", [])
     if actions == 0 and not rows:
@@ -312,5 +318,5 @@ def verified_input_artifacts(report, directory, renderers):
     for row in rows:
         if row["actions"] != actions:
             raise ValueError("Input sample count does not match the declared protocol")
-        required.update(verify_input_case(row, directory))
+        required.update(verify_input_case(row, directory, allow_display=allow_display))
     return required

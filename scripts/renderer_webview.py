@@ -16,10 +16,13 @@ from urllib.request import urlopen
 from uuid import uuid4
 from zipfile import ZipFile
 
+from PIL import Image
+
 from renderer_benchmark import (ROOT, RENDERERS, WORKLOAD, file_hash, room_case_page,
                                 source_identity, verified_room_artifacts, write_json)
-from renderer_input import INPUT_METRIC, run_input_case, verified_input_artifacts
+from renderer_input import INPUT_METRIC, route_action, run_input_case, verified_input_artifacts
 from renderer_mobile import adb_command, android_display_capture, capture
+from webview_pixels import board_pixels
 
 PACKAGE = "org.teahouse.rendererprobe"
 PHYSICAL = "ANDROID_PHYSICAL_OPERATOR_CONFIRMED"
@@ -83,6 +86,28 @@ def target(adb, renderer):
         adb("forward", "--remove", "tcp:" + port)
 
 
+def moving_leaf(state):
+    return next(i for i, item in enumerate(state["board"]) if item and item["id"] == 1)
+
+
+def capture_board(serial):
+    capture_display = android_display_capture(serial)
+
+    def capture_state(page, path, state):
+        # A committed DOM frame can precede Android composition.
+        deadline = time.monotonic() + 3
+        while True:
+            capture_display(page, path)
+            try:
+                board_pixels(path, moving_leaf(state))
+                return
+            except ValueError:
+                if time.monotonic() >= deadline:
+                    raise
+                time.sleep(.1)
+    return capture_state
+
+
 def required_artifacts(report, directory):
     method = report["method"]
     physical = method["targetDevice"] == PHYSICAL
@@ -102,10 +127,22 @@ def required_artifacts(report, directory):
             raise ValueError("Missing WebView user agent")
     if any(row["interrupted"] or row["workload"] != WORKLOAD for row in report["room"]):
         raise ValueError("Interrupted or different room workload")
+    _, first_target = route_action(0)
+    for row in report["input"]:
+        if row.get("screenshotScale") != "display":
+            raise ValueError("Board evidence must come from the Android display")
+        for stage, position in (("initial", moving_leaf(row["initial"])), ("first-move", first_target),
+                                ("reloaded", moving_leaf(row["reloaded"]))):
+            path = directory / f"{row['renderer']}-input-{stage}.png"
+            board_pixels(path, position)
+            with Image.open(path) as image:
+                size = "%dx%d" % image.size
+                if size != device["displaySize"].splitlines()[-1].split()[-1]:
+                    raise ValueError(f"{path.name}: dimensions differ from the portrait display")
     if method["inputActions"] < 50:
         raise ValueError("Incomplete touch protocol")
     return ({"build.log"} | verified_room_artifacts(report, directory)
-            | verified_input_artifacts(report, directory, RENDERERS))
+            | verified_input_artifacts(report, directory, RENDERERS, allow_display=True))
 
 
 def verify(path):
@@ -150,7 +187,7 @@ def main():
               "roomSecondsPerRun": seconds, "roomWarmupSeconds": warmup, "roomWorkload": WORKLOAD,
               "roomRepetitionsPerRenderer": args.repetitions, "inputActions": args.input_actions,
               "repeatedTouchMetric": INPUT_METRIC, "roomScreenshotSource": "adb exec-out screencap",
-              "inputScreenshotSource": "CDP Page.captureScreenshot"}
+              "inputScreenshotSource": "adb exec-out screencap"}
     env = {"operatorConditions": args.conditions}
     report = {"timestamp_utc": now.isoformat(), "method": method, "source": source, "environment": env,
               "room": [], "input": [], "failures": []}
@@ -176,7 +213,8 @@ def main():
         for renderer in RENDERERS:
             print(f"RUN {renderer} {args.input_actions} touch moves", flush=True)
             with target(adb, renderer) as (page, base):
-                report["input"].append(run_input_case(page, base, renderer, out, args.input_actions))
+                report["input"].append(run_input_case(page, base, renderer, out, args.input_actions,
+                                                    capture_board(args.serial)))
     except Exception:
         report["failures"].append(traceback.format_exc())
     report["sourceAfter"] = source_identity()

@@ -2,13 +2,18 @@ package org.teahouse.rendererprobe;
 
 import android.app.Activity;
 import android.content.pm.ApplicationInfo;
+import android.graphics.Color;
+import android.graphics.Insets;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 
 import androidx.webkit.WebViewAssetLoader;
 
@@ -67,7 +72,24 @@ public final class RendererActivity extends Activity {
                 return !"https".equals(url.getScheme()) || !domain.equals(url.getAuthority());
             }
         });
-        setContentView(page);
+        // Android 15 enforces edge-to-edge for target SDK 35. Keep native bars
+        // outside the WebView so its real viewport matches the visible game.
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.BLACK);
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+            root.setOnApplyWindowInsetsListener((view, insets) -> {
+                Insets safe = insets.getInsets(WindowInsets.Type.systemBars()
+                        | WindowInsets.Type.displayCutout());
+                view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+                return WindowInsets.CONSUMED;
+            });
+        }
+        // On API 26-29 the default decor already excludes system bars.
+        root.addView(page, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+        root.requestApplyInsets();
         page.loadUrl("https://" + domain + (trial == null
                 ? "/renderer.html?renderer=" + renderer + "&mode=" + mode
                 : "/benchmark-ready.html"));
