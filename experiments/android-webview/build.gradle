@@ -1,0 +1,25 @@
+plugins {
+    id 'com.android.application' version '8.13.1'
+}
+
+android {
+    namespace 'org.teahouse.rendererprobe'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'org.teahouse.rendererprobe'
+        minSdk 26
+        targetSdk 35
+    }
+    sourceSets.main.assets.srcDir('../../dist')
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
+
+def webRoot = file('../..')
+def buildRenderer = tasks.register('buildRenderer', Exec) {
+    workingDir webRoot
+    commandLine 'npm', 'run', 'build'
+}
+tasks.named('preBuild').configure { dependsOn buildRenderer }

@@ -28,3 +28,27 @@ Android-снимки берутся с дисплея через ADB: систе
 ## Диагностический запуск без физического телефона
 
 `--serial EMULATOR_SERIAL --emulator-smoke` использует Android emulator для проверки ADB/CDP пути, только 2 секунды вместо 120. `--desktop-cdp-smoke http://127.0.0.1:9222` проверяет измеритель на локальном Chromium с открытым CDP портом. Оба режима явно записывают физический gate NOT_RUN и не дают мобильного performance evidence. Не передавайте этот CDP порт во внешнюю сеть.
+
+## Сцена в Android System WebView
+
+В `experiments/android-webview` находится отдельный Android-хост для P0c. Он упаковывает результат штатной команды `npm run build` и открывает то же поле или комнату из `renderer.html`. Каждый адаптер получает собственный HTTPS-origin и IndexedDB. Ресурсы обслуживаются из APK, разрешение на интернет приложению не требуется.
+
+Из корня репозитория с JDK 17, Gradle 8.13 и Android SDK Platform 35:
+
+```sh
+git rev-parse HEAD
+npm ci
+gradle -p experiments/android-webview assembleDebug
+```
+
+Команды для отдельного тестового устройства:
+
+```sh
+adb -s "$SERIAL" install -r experiments/android-webview/build/outputs/apk/debug/*-debug.apk
+adb -s "$SERIAL" shell am start -S -n org.teahouse.rendererprobe/.RendererActivity --es renderer phaser --es mode room
+adb -s "$SERIAL" shell dumpsys webviewupdate
+```
+
+Допустимые значения `renderer` — `dom`, `phaser`, `pixi`. Режимы — `board` и `room`. Запуск из меню открывает DOM-поле. Повторный запуск через ADB перезапускает процесс хоста и сохраняет IndexedDB. Для сравнения фиксируйте Git SHA сборки, SHA-256 APK и фактическую версию провайдера WebView. В debug-сборке страница доступна через Chrome DevTools по USB.
+
+Статус этого хоста — **реализован, сборка и запуск NOT_RUN**. Существующий автоматический измеритель `renderer_mobile.py` управляет вкладками Chrome. Для сбора той же матрицы в WebView ещё требуется подключение к единственной странице процесса и отдельная квитанция результатов.
