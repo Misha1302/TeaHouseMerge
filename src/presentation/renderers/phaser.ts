@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { makeTextures, sceneSize, type SceneView } from './scene.js';
+import { makeTextures, sceneSize, type SceneView, type Sprite as SceneSprite } from './scene.js';
 
 export async function mount(container: HTMLElement): Promise<SceneView> {
     const art = await makeTextures();
@@ -34,25 +34,47 @@ export async function mount(container: HTMLElement): Promise<SceneView> {
     const nodes: Phaser.GameObjects.Image[] = [];
     let last = performance.now();
 
+    // The engine restores its GL resources, but a static board has no running
+    // render loop to repaint them. Retain the most recently requested scene.
+    let latest: readonly SceneSprite[] = [];
+    let lost = false;
+    const canvas = game.canvas;
+    function onLost(event: Event) {
+        event.preventDefault();
+        lost = true;
+    }
+    function onRestored() {
+        lost = false;
+        draw(latest);
+    }
+    canvas.addEventListener('webglcontextlost', onLost);
+    canvas.addEventListener('webglcontextrestored', onRestored);
+
+    function draw(sprites: readonly SceneSprite[]) {
+        latest = sprites;
+        if (lost) return;
+        for (let index = 0; index < sprites.length; index++) {
+            const sprite = sprites[index]!;
+            let node = nodes[index];
+            if (!node) {
+                node = scene.add.image(sprite.x, sprite.y, sprite.kind);
+                nodes.push(node);
+            }
+            if (node.texture.key !== sprite.kind) node.setTexture(sprite.kind);
+            node.setPosition(sprite.x, sprite.y).setScale(sprite.size / 64);
+        }
+        while (nodes.length > sprites.length) nodes.pop()!.destroy();
+        const now = performance.now();
+        game.step(now, now - last);
+        last = now;
+    }
+
     return {
         backend: 'webgl',
-        draw(sprites) {
-            for (let index = 0; index < sprites.length; index++) {
-                const sprite = sprites[index]!;
-                let node = nodes[index];
-                if (!node) {
-                    node = scene.add.image(sprite.x, sprite.y, sprite.kind);
-                    nodes.push(node);
-                }
-                if (node.texture.key !== sprite.kind) node.setTexture(sprite.kind);
-                node.setPosition(sprite.x, sprite.y).setScale(sprite.size / 64);
-            }
-            while (nodes.length > sprites.length) nodes.pop()!.destroy();
-            const now = performance.now();
-            game.step(now, now - last);
-            last = now;
-        },
+        draw,
         destroy() {
+            canvas.removeEventListener('webglcontextlost', onLost);
+            canvas.removeEventListener('webglcontextrestored', onRestored);
             game.destroy(true);
             game.step(last, 0);
         },

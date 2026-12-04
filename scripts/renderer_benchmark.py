@@ -209,57 +209,109 @@ def room_case(browser, base, renderer, seconds, warmup, index, out):
     context = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1,
                                   has_touch=True, is_mobile=True, reduced_motion="no-preference")
     try:
-        page = context.new_page()
-        errors = []
-        page.on("pageerror", lambda error: errors.append(str(error)))
-        info = navigate(page, base, renderer, "room")
-        assert info["workload"] == WORKLOAD, info
-        page.screenshot(path=out / f"{renderer}-room-{index}-start.png")
-        result = page.evaluate("""async ({ warmup, seconds }) => {
-            await new Promise(resolve => setTimeout(resolve, warmup * 1000));
-            return new Promise((resolve, reject) => {
-                const watchdog = setTimeout(
-                    () => reject(new Error('Room frame sampling stalled')),
-                    (seconds * 2 + 10) * 1000,
-                );
-                const count = () => window.rendererSpike.getRoomFrameCount();
-                const intervalsMs = [];
-                requestAnimationFrame(start => {
-                    let previous = start;
-                    const firstFrameCount = count();
-                    const sample = now => {
-                        intervalsMs.push(now - previous);
-                        previous = now;
-                        if (now - start < seconds * 1000) {
-                            requestAnimationFrame(sample);
-                        } else {
-                            clearTimeout(watchdog);
-                            resolve({
-                                durationMs: now - start,
-                                roomFrames: count() - firstFrameCount,
-                                intervalsMs,
-                            });
-                        }
-                    };
-                    requestAnimationFrame(sample);
-                });
-            });
-        }""", {"warmup": warmup, "seconds": seconds})
-        page.screenshot(path=out / f"{renderer}-room-{index}-end.png")
-        assert not errors, errors
-        assert result["roomFrames"] >= max(2, len(result["intervalsMs"]) - 1), result["roomFrames"]
-        raw = out / f"{renderer}-room-{index}-intervals.json"
-        intervals = result.pop("intervalsMs")
-        write_json(raw, intervals)
-        # Intervals above 1.5 times a 60 Hz refresh period are diagnostic only.
-        slow_intervals = sum(value > ROOM_REFRESH_INTERVAL_MS * 1.5 for value in intervals)
-        return {**info, **result, "intervals": len(intervals), "rawIntervals": raw.name,
-                "meanFps": 1000 * len(intervals) / result["durationMs"],
-                "p50Ms": percentile(intervals, 0.5), "p95Ms": percentile(intervals, 0.95),
-                "p99Ms": percentile(intervals, 0.99), "maxMs": max(intervals),
-                "intervalsAbove25Ms": slow_intervals}
+        return room_case_page(context.new_page(), base, renderer, seconds, warmup, index, out)
     finally:
         context.close()
+
+
+def room_case_page(page, base, renderer, seconds, warmup, index, out):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    info = navigate(page, base, renderer, "room")
+    assert info["workload"] == WORKLOAD, info
+    environment = page.evaluate("""() => ({
+        viewport: {width: innerWidth, height: innerHeight},
+        screen: {width: screen.width, height: screen.height},
+        devicePixelRatio, userAgent: navigator.userAgent, maxTouchPoints: navigator.maxTouchPoints,
+        reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        visibilityState: document.visibilityState,
+    })""")
+    assert environment["visibilityState"] == "visible", environment
+    page.screenshot(path=out / f"{renderer}-room-{index}-start.png")
+    result = page.evaluate("""async ({ warmup, seconds }) => {
+        let interrupted = document.hidden;
+        const visibility = () => { if (document.hidden) interrupted = true; };
+        const geometry = () => { interrupted = true; };
+        document.addEventListener('visibilitychange', visibility);
+        window.addEventListener('resize', geometry);
+        await new Promise(resolve => setTimeout(resolve, warmup * 1000));
+        return new Promise((resolve, reject) => {
+            const watchdog = setTimeout(
+                () => reject(new Error('Room frame sampling stalled')),
+                (seconds * 2 + 10) * 1000,
+            );
+            const count = () => window.rendererSpike.getRoomFrameCount();
+            const intervalsMs = [];
+            requestAnimationFrame(start => {
+                let previous = start;
+                const firstFrameCount = count();
+                const sample = now => {
+                    intervalsMs.push(now - previous);
+                    previous = now;
+                    if (now - start < seconds * 1000) {
+                        requestAnimationFrame(sample);
+                    } else {
+                        clearTimeout(watchdog);
+                        resolve({
+                            durationMs: now - start,
+                            roomFrames: count() - firstFrameCount,
+                            intervalsMs,
+                            interrupted,
+                        });
+                    }
+                };
+                requestAnimationFrame(sample);
+            });
+        });
+    }""", {"warmup": warmup, "seconds": seconds})
+    page.screenshot(path=out / f"{renderer}-room-{index}-end.png")
+    raw = out / f"{renderer}-room-{index}-intervals.json"
+    intervals = result.pop("intervalsMs")
+    write_json(raw, intervals)
+    assert not errors, errors
+    assert result["roomFrames"] >= max(2, len(intervals) - 1), result["roomFrames"]
+    assert not result["interrupted"], "Room sampling interrupted by visibility or viewport change"
+    # Intervals above 1.5 times a 60 Hz refresh period are diagnostic only.
+    slow_intervals = sum(value > ROOM_REFRESH_INTERVAL_MS * 1.5 for value in intervals)
+    return {**info, **result, "pageEnvironment": environment, "intervals": len(intervals), "rawIntervals": raw.name,
+            "meanFps": 1000 * len(intervals) / result["durationMs"],
+            "p50Ms": percentile(intervals, 0.5), "p95Ms": percentile(intervals, 0.95),
+            "p99Ms": percentile(intervals, 0.99), "maxMs": max(intervals),
+            "intervalsAbove25Ms": slow_intervals}
+
+
+def verified_room_artifacts(report, directory):
+    """Recompute room aggregates; return required evidence files."""
+    required = set()
+    repeats = report["method"]["roomRepetitionsPerRenderer"]
+    if not isinstance(repeats, int) or repeats < 1:
+        raise ValueError("Invalid repetition count")
+    room_cases = [(r["renderer"], r["run"]) for r in report["room"]]
+    expected_rooms = [(renderer, i) for renderer in RENDERERS for i in range(1, repeats + 1)]
+    if sorted(room_cases) != sorted(expected_rooms):
+        raise ValueError("Incomplete room matrix")
+    for row in report["room"]:
+        prefix = f"{row['renderer']}-room-{row['run']}"
+        raw = f"{prefix}-intervals.json"
+        required.update((raw, f"{prefix}-start.png", f"{prefix}-end.png"))
+        if row["rawIntervals"] != raw or raw not in report["artifacts"]:
+            raise ValueError(f"Missing interval artifact: {raw}")
+        samples = json.loads((directory / raw).read_text())
+        if not samples or not all(math.isfinite(v) and v >= 0 for v in samples):
+            raise ValueError(f"Invalid frame intervals: {raw}")
+        duration = math.fsum(samples)
+        if duration <= 0 or duration + 1e-6 < 1000 * report["method"]["roomSecondsPerRun"]:
+            raise ValueError(f"Short frame sample: {raw}")
+        measurements = {"durationMs": duration, "intervals": len(samples),
+                        "maxMs": max(samples), "meanFps": 1000 * len(samples) / duration,
+                        "intervalsAbove25Ms": sum(v > 25 for v in samples)}
+        for percent in (50, 95, 99):
+            measurements[f"p{percent}Ms"] = percentile(samples, percent / 100)
+        for key, measured in measurements.items():
+            if not math.isclose(measured, row[key], rel_tol=1e-9, abs_tol=1e-8):
+                raise ValueError(f"{prefix}: inconsistent {key}")
+
+    return required
 
 
 def verify_artifacts(receipt):
@@ -267,8 +319,26 @@ def verify_artifacts(receipt):
     for name, digest in report["artifacts"].items():
         if Path(name).name != name or file_hash(receipt.parent / name) != digest:
             raise ValueError(f"Evidence hash mismatch: {name}")
-    print(f"Verified {len(report['artifacts'])} artifacts for {report['source']['head']}")
-    return int(report["status"] != "PASS")
+    if report["status"] != "PASS":
+        return 1
+    if report["failures"] or report["source"] != report["sourceAfter"]:
+        raise ValueError("PASS receipt contains failures or a changing source tree")
+
+    required = {"build.log", "server.log"}
+    board_cases = [(c["renderer"], c["viewport"]["width"], c["viewport"]["height"])
+                   for c in report["board"]]
+    expected = [(renderer, w, h) for renderer in RENDERERS for w, h, _ in VIEWPORTS]
+    if sorted(board_cases) != sorted(expected):
+        raise ValueError("Incomplete board matrix")
+    for renderer, width, _ in board_cases:
+        required.update(f"{renderer}-{width}-{stage}.png" for stage in ("initial", "completed"))
+
+    required.update(verified_room_artifacts(report, receipt.parent))
+    missing = required.difference(report["artifacts"])
+    if missing:
+        raise ValueError(f"Missing artifact hashes: {sorted(missing)}")
+    print(f"Verified {len(report['artifacts'])} artifacts and frame summaries for {report['source']['head']}")
+    return 0
 
 
 def main():

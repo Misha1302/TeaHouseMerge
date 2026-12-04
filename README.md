@@ -27,6 +27,10 @@ python3 scripts/renderer_benchmark.py --seconds 120 --repetitions 1
 
 Use Python 3.11+ for the benchmark. Set `CHROMIUM_PATH` to select a system Chromium explicitly. The E2E suite exercises keyboard, pointer, touch, IndexedDB recovery and concurrent tabs. The benchmark compares the same board actions at four viewport sizes and measures the 200-sprite room for two minutes per renderer. Run on an idle host. A mobile viewport in desktop Chromium provides desktop evidence. Device results and reference recordings have separate gates.
 
+Android Chrome can run the same room workload over a USB connection. The runner serves the build through ADB and exports timing samples from the device. [Android instructions](docs/mobile-renderer.md).
+
+After building, run `python3 tests/renderer_recovery.py` to exercise WebGL context loss and restoration in the board. To audit a desktop benchmark run, use `python3 scripts/renderer_benchmark.py --verify path/to/receipt.json`. It checks the board and room matrices, required artifacts, and the reported frame times against the raw samples.
+
 ## Documents
 - [ТЗ](docs/01_TZ_PRODUCT_RU.md), [architecture](docs/02_ARCHITECTURE.md), [invariants](docs/03_INVARIANTS.md), [UI/UX](docs/04_UI_UX_SPEC.md).
 - [Roadmap](docs/05_ROADMAP.md), [acceptance](docs/06_ACCEPTANCE_MATRIX.md), [risks](docs/07_RISKS_AND_UNKNOWNS.md), [tests](docs/08_TEST_STRATEGY.md).
