@@ -129,6 +129,7 @@ def main():
             "targetDevice": "NOT_RUN" if smoke or args.emulator_smoke else "ANDROID_PHYSICAL_OPERATOR_CONFIRMED",
             "deviceTransport": "desktop CDP smoke" if smoke else ("Android emulator ADB smoke" if args.emulator_smoke else "ADB USB reverse + Chrome CDP"),
             "screenshotSource": "Playwright page" if smoke else "Android display via adb exec-out screencap",
+            "inputScreenshotSource": "Playwright page at device scale",
             "viewportEmulation": False, "roomSecondsPerRun": seconds, "roomWarmupSeconds": warmup,
             "roomRepetitionsPerRenderer": args.repetitions, "roomWorkload": WORKLOAD,
             "roomMetric": "Main-thread requestAnimationFrame interval, no compositor present timestamps",

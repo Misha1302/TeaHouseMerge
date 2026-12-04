@@ -174,7 +174,7 @@ def run_input_case(page, base, renderer, out, actions=DEFAULT_ACTIONS):
     assert initial == read_progress(page) == FIXTURE
     prefix = f"{renderer}-input"
     out = Path(out)
-    page.screenshot(scale="css", path=out / f"{prefix}-initial.png")
+    page.screenshot(scale="device", path=out / f"{prefix}-initial.png")
     samples = []
     previous = initial
     for index in range(actions):
@@ -191,18 +191,18 @@ def run_input_case(page, base, renderer, out, actions=DEFAULT_ACTIONS):
         samples.append(sample)
         previous = observed
         if index == 0:
-            page.screenshot(scale="css", path=out / f"{prefix}-first-move.png")
+            page.screenshot(scale="device", path=out / f"{prefix}-first-move.png")
 
     page.reload()
     page.wait_for_function("() => !!window.rendererSpike")
     reloaded = snapshot(page)
     assert reloaded == read_progress(page) == previous
-    page.screenshot(scale="css", path=out / f"{prefix}-reloaded.png")
+    page.screenshot(scale="device", path=out / f"{prefix}-reloaded.png")
     assert not errors, errors
     raw = f"{prefix}-samples.json"
     write_json(out / raw, samples)
     row = {**info, "input": "cdp_touch", "pageEnvironment": environment,
-           "actions": actions, "initial": initial, "final": previous, "reloaded": reloaded,
+           "screenshotScale": "device", "actions": actions, "initial": initial, "final": previous, "reloaded": reloaded,
            "rawSamples": raw, "metrics": aggregate(samples)}
     verify_input_case(row, out)
     return row
@@ -263,11 +263,16 @@ def verify_input_case(row, directory):
         raise ValueError("Final or reloaded state is inconsistent with completed actions")
     if row["metrics"] != aggregate(samples):
         raise ValueError("Inconsistent input latency percentiles")
+    scale = row.get("screenshotScale", "css")
+    if scale not in ("css", "device"):
+        raise ValueError("Invalid screenshot scale")
+    ratio = env["devicePixelRatio"] if scale == "device" else 1
+    expected_size = tuple(round(env["viewport"][axis] * ratio) for axis in ("width", "height"))
     required = {raw}
     for stage in ("initial", "first-move", "reloaded"):
         name = f"{renderer}-input-{stage}.png"
         with Image.open(directory / name) as image:
-            if image.format != "PNG" or image.size != (env["viewport"]["width"], env["viewport"]["height"]):
+            if image.format != "PNG" or image.size != expected_size:
                 raise ValueError(f"Invalid screenshot: {name}")
             image.verify()
         required.add(name)
