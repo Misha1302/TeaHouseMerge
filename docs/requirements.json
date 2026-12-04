@@ -1006,9 +1006,9 @@
       "acceptance": "Renderer experiment and mobile comparison",
       "verification": "ADR-001 common workload",
       "status": "PARTIAL",
-      "blocker": "target mobile hardware and WebView measurements pending",
-      "evidence_locator": "docs/adr/001-renderer.md; docs/measurements/e539214/touch.json; docs/measurements/b9e1bfc/android-display.json",
-      "tested_revision": "e539214e08880b3f1d9410138c88f9c3d204e501"
+      "blocker": "physical target measurements in Chrome and WebView pending",
+      "evidence_locator": "docs/adr/001-renderer.md; docs/measurements/73e4b31/webview.json; docs/measurements/e539214/touch.json; docs/measurements/b9e1bfc/android-display.json",
+      "tested_revision": "73e4b31a9fbf9a4c0151e27c37706d138eea39da"
     },
     {
       "id": "T-A7",

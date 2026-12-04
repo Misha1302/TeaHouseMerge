@@ -1,0 +1,250 @@
+{
+  "source": {
+    "head": "73e4b31a9fbf9a4c0151e27c37706d138eea39da",
+    "status": "",
+    "source_sha256": "349a6327492a92b3f1e4a1c35b4607a4e679abe9b4bb62069eaead97c1971ec9"
+  },
+  "timestamp_utc": "2026-12-04T23:23:33.507946+00:00",
+  "method": {
+    "runtime": "Android System WebView",
+    "targetDevice": "NOT_RUN",
+    "roomSecondsPerRun": 2,
+    "roomWarmupSeconds": 1,
+    "roomWorkload": {
+      "sprites": 200,
+      "animated": 20,
+      "overlays": 10
+    },
+    "roomRepetitionsPerRenderer": 1,
+    "inputActions": 60,
+    "repeatedTouchMetric": "Capture-phase trusted touch pointerup performance.now() to MutationObserver seeing both changed cell labels and committed Session snapshot; same start to second requestAnimationFrame after that observation. Neither is a display-present timestamp; both exclude pre-capture input delay.",
+    "roomScreenshotSource": "adb exec-out screencap",
+    "inputScreenshotSource": "adb exec-out screencap"
+  },
+  "apkSha256": "ac3322049b73c8575f85963882e10153a9e3a14afedf570bf8b0667aa1b47bba",
+  "distFileCount": 32,
+  "receiptSha256": "def9239c302cf3970cf98eb26ff7ff8b28069652e007669bdc59dcc9d975b347",
+  "archive": "webview-evidence.zip",
+  "archiveSha256": "d6a930cc6b9fd5adfa13158b86fa3023105fd0f28c9e5d7ea04019c4424ddbf3",
+  "provider": "Current WebView package (name, version): (com.google.android.webview, 124.0.6367.219)",
+  "device": {
+    "ro.product.model": "sdk_gphone64_x86_64",
+    "ro.build.version.release": "15",
+    "displaySize": "Physical size: 1080x2400\nOverride size: 720x1280",
+    "displayDensity": "Physical density: 420\nOverride density: 300"
+  },
+  "room": [
+    {
+      "renderer": "dom",
+      "backend": "dom",
+      "intervals": 59,
+      "durationMs": 2000.1000000000004,
+      "p95Ms": 50.100000000000364,
+      "roomPixels": {
+        "start": {
+          "width": 720,
+          "height": 1280,
+          "minimumPixelsPerKind": 922,
+          "pixels": {
+            "leaf": 22630,
+            "cup": 13113,
+            "pot": 31152
+          }
+        },
+        "end": {
+          "width": 720,
+          "height": 1280,
+          "minimumPixelsPerKind": 922,
+          "pixels": {
+            "leaf": 22758,
+            "cup": 12981,
+            "pot": 31183
+          }
+        }
+      },
+      "pageEnvironment": {
+        "viewport": {
+          "width": 384,
+          "height": 631
+        },
+        "screen": {
+          "width": 385,
+          "height": 683
+        },
+        "devicePixelRatio": 1.875,
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+        "maxTouchPoints": 5,
+        "reducedMotion": false,
+        "visibilityState": "visible"
+      }
+    },
+    {
+      "renderer": "phaser",
+      "backend": "webgl",
+      "intervals": 121,
+      "durationMs": 2016.6,
+      "p95Ms": 16.700000000000728,
+      "roomPixels": {
+        "start": {
+          "width": 720,
+          "height": 1280,
+          "minimumPixelsPerKind": 922,
+          "pixels": {
+            "leaf": 15800,
+            "cup": 9903,
+            "pot": 27314
+          }
+        },
+        "end": {
+          "width": 720,
+          "height": 1280,
+          "minimumPixelsPerKind": 922,
+          "pixels": {
+            "leaf": 15878,
+            "cup": 10031,
+            "pot": 27377
+          }
+        }
+      },
+      "pageEnvironment": {
+        "viewport": {
+          "width": 384,
+          "height": 631
+        },
+        "screen": {
+          "width": 385,
+          "height": 683
+        },
+        "devicePixelRatio": 1.875,
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+        "maxTouchPoints": 5,
+        "reducedMotion": false,
+        "visibilityState": "visible"
+      }
+    },
+    {
+      "renderer": "pixi",
+      "backend": "webgl",
+      "intervals": 120,
+      "durationMs": 2000,
+      "p95Ms": 16.799999999999272,
+      "roomPixels": {
+        "start": {
+          "width": 720,
+          "height": 1280,
+          "minimumPixelsPerKind": 922,
+          "pixels": {
+            "leaf": 15817,
+            "cup": 9939,
+            "pot": 27318
+          }
+        },
+        "end": {
+          "width": 720,
+          "height": 1280,
+          "minimumPixelsPerKind": 922,
+          "pixels": {
+            "leaf": 15870,
+            "cup": 10049,
+            "pot": 27369
+          }
+        }
+      },
+      "pageEnvironment": {
+        "viewport": {
+          "width": 384,
+          "height": 631
+        },
+        "screen": {
+          "width": 385,
+          "height": 683
+        },
+        "devicePixelRatio": 1.875,
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+        "maxTouchPoints": 5,
+        "reducedMotion": false,
+        "visibilityState": "visible"
+      }
+    }
+  ],
+  "input": [
+    {
+      "renderer": "dom",
+      "actions": 60,
+      "metrics": {
+        "pointerUpToDomFeedbackMs": {
+          "p50Ms": 5.600000000034925,
+          "p95Ms": 9.399999999965075,
+          "maxMs": 14.299999999988358
+        },
+        "pointerUpToSecondRafMs": {
+          "p50Ms": 31.899999999965075,
+          "p95Ms": 33.29999999998836,
+          "maxMs": 33.79999999998836
+        }
+      },
+      "pageEnvironment": {
+        "viewport": {
+          "width": 384,
+          "height": 631
+        },
+        "devicePixelRatio": 1.875,
+        "maxTouchPoints": 5,
+        "visibility": "visible",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36"
+      }
+    },
+    {
+      "renderer": "phaser",
+      "actions": 60,
+      "metrics": {
+        "pointerUpToDomFeedbackMs": {
+          "p50Ms": 6.899999999965075,
+          "p95Ms": 9.900000000023283,
+          "maxMs": 35.20000000001164
+        },
+        "pointerUpToSecondRafMs": {
+          "p50Ms": 32.100000000034925,
+          "p95Ms": 33.29999999998836,
+          "maxMs": 39.40000000002328
+        }
+      },
+      "pageEnvironment": {
+        "viewport": {
+          "width": 384,
+          "height": 631
+        },
+        "devicePixelRatio": 1.875,
+        "maxTouchPoints": 5,
+        "visibility": "visible",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36"
+      }
+    },
+    {
+      "renderer": "pixi",
+      "actions": 60,
+      "metrics": {
+        "pointerUpToDomFeedbackMs": {
+          "p50Ms": 5.399999999965075,
+          "p95Ms": 9.200000000011642,
+          "maxMs": 12.5
+        },
+        "pointerUpToSecondRafMs": {
+          "p50Ms": 31.900000000023283,
+          "p95Ms": 32.90000000002328,
+          "maxMs": 33.40000000002328
+        }
+      },
+      "pageEnvironment": {
+        "viewport": {
+          "width": 384,
+          "height": 631
+        },
+        "devicePixelRatio": 1.875,
+        "maxTouchPoints": 5,
+        "visibility": "visible",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36"
+      }
+    }
+  ]
+}
