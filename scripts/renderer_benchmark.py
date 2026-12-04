@@ -265,14 +265,19 @@ def room_case_page(page, base, renderer, seconds, warmup, index, out, capture=No
         visibilityState: document.visibilityState,
     })""")
     assert environment["visibilityState"] == "visible", environment
+    # Mount readiness precedes the first composited Android frame. Warm up before
+    # taking the visual baseline, then measure exactly the same sampling window.
+    page.evaluate("""warmup => {
+        window.roomSamplingInterrupted = document.hidden;
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) window.roomSamplingInterrupted = true;
+        });
+        window.addEventListener('resize', () => { window.roomSamplingInterrupted = true; });
+        return new Promise(resolve => setTimeout(resolve, warmup * 1000));
+    }""", warmup)
+    page.wait_for_function("window.rendererSpike.getRoomFrameCount() >= 3")
     start_pixels = capture_room(page, out / f"{renderer}-room-{index}-start.png", capture)
-    result = page.evaluate("""async ({ warmup, seconds }) => {
-        let interrupted = document.hidden;
-        const visibility = () => { if (document.hidden) interrupted = true; };
-        const geometry = () => { interrupted = true; };
-        document.addEventListener('visibilitychange', visibility);
-        window.addEventListener('resize', geometry);
-        await new Promise(resolve => setTimeout(resolve, warmup * 1000));
+    result = page.evaluate("""seconds => {
         return new Promise((resolve, reject) => {
             const watchdog = setTimeout(
                 () => reject(new Error('Room frame sampling stalled')),
@@ -294,14 +299,14 @@ def room_case_page(page, base, renderer, seconds, warmup, index, out, capture=No
                             durationMs: now - start,
                             roomFrames: count() - firstFrameCount,
                             intervalsMs,
-                            interrupted,
+                            interrupted: window.roomSamplingInterrupted,
                         });
                     }
                 };
                 requestAnimationFrame(sample);
             });
         });
-    }""", {"warmup": warmup, "seconds": seconds})
+    }""", seconds)
     end_pixels = capture_room(page, out / f"{renderer}-room-{index}-end.png", capture)
     raw = out / f"{renderer}-room-{index}-intervals.json"
     intervals = result.pop("intervalsMs")
