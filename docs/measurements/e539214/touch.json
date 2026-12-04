@@ -1,0 +1,184 @@
+{
+  "android": {
+    "tested_revision": "e539214e08880b3f1d9410138c88f9c3d204e501",
+    "timestamp_utc": "2026-12-04T23:01:58.161543+00:00",
+    "source_sha256": "14269946618c5ef849c24fbbc24b1597023c5280a4f563ea1079ebae0a9275a7",
+    "receipt_sha256": "43ca18b0753882d8636b1ecdf88957c8493fd65eac91349897d7797eac1fc477",
+    "raw_samples": "android-touch-samples.json.gz",
+    "raw_sha256": "ac6774288e3827683f90f098bc7bf1c97627e6a0aadea218308e4e2f4b4a6de9",
+    "metric": "Capture-phase trusted touch pointerup performance.now() to MutationObserver seeing both changed cell labels and committed Session snapshot; same start to second requestAnimationFrame after that observation. Neither is a display-present timestamp; both exclude pre-capture input delay.",
+    "targetDevice": "NOT_RUN",
+    "browser": "Chrome/124.0.6367.219",
+    "rows": [
+      {
+        "renderer": "dom",
+        "actions": 60,
+        "pageEnvironment": {
+          "viewport": {
+            "width": 384,
+            "height": 579
+          },
+          "devicePixelRatio": 1.875,
+          "maxTouchPoints": 5,
+          "visibility": "visible",
+          "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+        },
+        "metrics": {
+          "pointerUpToDomFeedbackMs": {
+            "p50Ms": 4.899999999965075,
+            "p95Ms": 6.7000000000116415,
+            "maxMs": 13.899999999965075
+          },
+          "pointerUpToSecondRafMs": {
+            "p50Ms": 31.800000000046566,
+            "p95Ms": 33.09999999997672,
+            "maxMs": 47.79999999998836
+          }
+        }
+      },
+      {
+        "renderer": "phaser",
+        "actions": 60,
+        "pageEnvironment": {
+          "viewport": {
+            "width": 384,
+            "height": 579
+          },
+          "devicePixelRatio": 1.875,
+          "maxTouchPoints": 5,
+          "visibility": "visible",
+          "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+        },
+        "metrics": {
+          "pointerUpToDomFeedbackMs": {
+            "p50Ms": 5.2000000000116415,
+            "p95Ms": 7.2000000000116415,
+            "maxMs": 8.900000000023283
+          },
+          "pointerUpToSecondRafMs": {
+            "p50Ms": 31.900000000023283,
+            "p95Ms": 36.5,
+            "maxMs": 36.800000000046566
+          }
+        }
+      },
+      {
+        "renderer": "pixi",
+        "actions": 60,
+        "pageEnvironment": {
+          "viewport": {
+            "width": 384,
+            "height": 579
+          },
+          "devicePixelRatio": 1.875,
+          "maxTouchPoints": 5,
+          "visibility": "visible",
+          "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+        },
+        "metrics": {
+          "pointerUpToDomFeedbackMs": {
+            "p50Ms": 5,
+            "p95Ms": 7.099999999976717,
+            "maxMs": 9.899999999965075
+          },
+          "pointerUpToSecondRafMs": {
+            "p50Ms": 31.599999999976717,
+            "p95Ms": 35.59999999997672,
+            "maxMs": 38.100000000034925
+          }
+        }
+      }
+    ]
+  },
+  "ci": {
+    "tested_revision": "e539214e08880b3f1d9410138c88f9c3d204e501",
+    "timestamp_utc": "2026-12-04T23:02:48.688700+00:00",
+    "source_sha256": "14269946618c5ef849c24fbbc24b1597023c5280a4f563ea1079ebae0a9275a7",
+    "receipt_sha256": "3634132c1fd37543f9d132178594134d1d5f342c7a15b1433a4d73750de5c4b7",
+    "raw_samples": "ci-touch-samples.json.gz",
+    "raw_sha256": "7f92b7aa74ba6d4c1e9e0dab74702ea62d7852723bc7e64c024841d0f971211f",
+    "metric": "Capture-phase trusted touch pointerup performance.now() to MutationObserver seeing both changed cell labels and committed Session snapshot; same start to second requestAnimationFrame after that observation. Neither is a display-present timestamp; both exclude pre-capture input delay.",
+    "targetDevice": "NOT_RUN",
+    "browser": "HeadlessChrome/143.0.7499.4",
+    "rows": [
+      {
+        "renderer": "dom",
+        "actions": 60,
+        "pageEnvironment": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "devicePixelRatio": 1,
+          "maxTouchPoints": 1,
+          "visibility": "visible",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.7499.4 Safari/537.36"
+        },
+        "metrics": {
+          "pointerUpToDomFeedbackMs": {
+            "p50Ms": 1.2000000000698492,
+            "p95Ms": 1.599999999976717,
+            "maxMs": 2.800000000046566
+          },
+          "pointerUpToSecondRafMs": {
+            "p50Ms": 33,
+            "p95Ms": 33.10000000009313,
+            "maxMs": 33.20000000006985
+          }
+        }
+      },
+      {
+        "renderer": "phaser",
+        "actions": 60,
+        "pageEnvironment": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "devicePixelRatio": 1,
+          "maxTouchPoints": 1,
+          "visibility": "visible",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.7499.4 Safari/537.36"
+        },
+        "metrics": {
+          "pointerUpToDomFeedbackMs": {
+            "p50Ms": 1.5,
+            "p95Ms": 2.099999999976717,
+            "maxMs": 3.099999999976717
+          },
+          "pointerUpToSecondRafMs": {
+            "p50Ms": 33,
+            "p95Ms": 33.10000000009313,
+            "maxMs": 33.29999999993015
+          }
+        }
+      },
+      {
+        "renderer": "pixi",
+        "actions": 60,
+        "pageEnvironment": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "devicePixelRatio": 1,
+          "maxTouchPoints": 1,
+          "visibility": "visible",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.7499.4 Safari/537.36"
+        },
+        "metrics": {
+          "pointerUpToDomFeedbackMs": {
+            "p50Ms": 17.400000000023283,
+            "p95Ms": 17.79999999993015,
+            "maxMs": 18.70000000006985
+          },
+          "pointerUpToSecondRafMs": {
+            "p50Ms": 49.59999999997672,
+            "p95Ms": 49.70000000006985,
+            "maxMs": 49.70000000006985
+          }
+        }
+      }
+    ]
+  }
+}

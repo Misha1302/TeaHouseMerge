@@ -1007,8 +1007,8 @@
       "verification": "ADR-001 common workload",
       "status": "PARTIAL",
       "blocker": "target mobile hardware and WebView measurements pending",
-      "evidence_locator": "docs/adr/001-renderer.md and docs/measurements/b9e1bfc/android-display.json",
-      "tested_revision": "b9e1bfc758cf7f9521a1d623625c6f2733bee36a"
+      "evidence_locator": "docs/adr/001-renderer.md; docs/measurements/e539214/touch.json; docs/measurements/b9e1bfc/android-display.json",
+      "tested_revision": "e539214e08880b3f1d9410138c88f9c3d204e501"
     },
     {
       "id": "T-A7",
@@ -1023,8 +1023,8 @@
       "verification": "npm run report; R01–R08",
       "status": "PARTIAL",
       "blocker": "controlled R01–R08 observations with identified installed build pending",
-      "evidence_locator": "docs/research/REFERENCE.md (S15–S16); docs/research/observations.json (O13–O15)",
-      "tested_revision": "dccc21931977ffa804281608b8d4e59b46ff89d4"
+      "evidence_locator": "docs/research/REFERENCE.md (S15–S16); docs/research/observations.json (O13–O16)",
+      "tested_revision": "8c287615cf20f728794ac2d5cda32094a0639e8d"
     },
     {
       "id": "T-A8",
