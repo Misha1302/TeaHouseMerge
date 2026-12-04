@@ -1007,8 +1007,8 @@
       "verification": "ADR-001 common workload",
       "status": "PARTIAL",
       "blocker": "target mobile hardware and WebView measurements pending",
-      "evidence_locator": "docs/adr/001-renderer.md; docs/mobile-renderer.md; GitHub Actions run 47430711486",
-      "tested_revision": "33f47f54839bcb5919fa55d0a81a8716bcd27c5a"
+      "evidence_locator": "docs/adr/001-renderer.md and docs/measurements/b9e1bfc/android-display.json",
+      "tested_revision": "b9e1bfc758cf7f9521a1d623625c6f2733bee36a"
     },
     {
       "id": "T-A7",

@@ -1,0 +1,357 @@
+{
+  "tested_revision": "965894c982b714f97fcb7eeedbf0c8cc5eabf1da",
+  "source_sha256": "bc26cf34beae22b886675caca4c054736dd391141bb51049ae1732869575fac9",
+  "method": {
+    "targetDevice": "NOT_RUN",
+    "deviceTransport": "Android emulator ADB smoke",
+    "screenshotSource": "Android display via adb exec-out screencap",
+    "viewportEmulation": false,
+    "roomSecondsPerRun": 2,
+    "roomWarmupSeconds": 1,
+    "roomRepetitionsPerRenderer": 1,
+    "roomWorkload": {
+      "sprites": 200,
+      "animated": 20,
+      "overlays": 10
+    },
+    "roomMetric": "Main-thread requestAnimationFrame interval, no compositor present timestamps",
+    "scope": "room only; no board input, WebView or production gate"
+  },
+  "android_version": "15",
+  "browser": "Chrome/124.0.6367.219",
+  "runs": [
+    {
+      "revision": "965894c982b714f97fcb7eeedbf0c8cc5eabf1da",
+      "source_sha256": "bc26cf34beae22b886675caca4c054736dd391141bb51049ae1732869575fac9",
+      "config": "visual",
+      "start": "2026-12-04T21:49:26.990452+00:00",
+      "status": "FAIL",
+      "gpu": "ANGLE (Google (Intel), Android Emulator OpenGL ES Translator (Mesa Intel(R) Iris(R) Xe Graphics (RPL-P)), OpenGL ES 3.0 (4.6 (Core Profile) Mesa 25.3.6))",
+      "receipt_sha256": "fddbb7cf6ba46433a6dcf352ce71c83d890ff76880bf75729e08d21b3644e32a",
+      "cases": [],
+      "failures": [
+        {
+          "case": "dom room 1",
+          "observed": "ValueError: Room sprite pixels missing: dom-room-1-start.png: {'leaf': 0, 'cup': 0, 'pot': 0}, minimum=922"
+        },
+        {
+          "case": "phaser room 1",
+          "observed": "ValueError: Room sprite pixels missing: phaser-room-1-start.png: {'leaf': 0, 'cup': 0, 'pot': 0}, minimum=922"
+        },
+        {
+          "case": "pixi room 1",
+          "observed": "ValueError: Room sprite pixels missing: pixi-room-1-start.png: {'leaf': 0, 'cup': 0, 'pot': 0}, minimum=922"
+        },
+        {
+          "case": "room matrix",
+          "observed": "Incomplete room matrix"
+        }
+      ]
+    },
+    {
+      "revision": "965894c982b714f97fcb7eeedbf0c8cc5eabf1da",
+      "source_sha256": "bc26cf34beae22b886675caca4c054736dd391141bb51049ae1732869575fac9",
+      "config": "visual",
+      "start": "2026-12-04T21:50:41.458015+00:00",
+      "status": "FAIL",
+      "gpu": "ANGLE (Google (Intel), Android Emulator OpenGL ES Translator (Mesa Intel(R) Iris(R) Xe Graphics (RPL-P)), OpenGL ES 3.0 (4.6 (Core Profile) Mesa 25.3.6))",
+      "receipt_sha256": "bb743ff6ec90737db0a27953d415f81086748b65532a1e5db89e2961f9ab6c4b",
+      "cases": [
+        {
+          "renderer": "dom",
+          "raw_intervals_ms": [
+            49.90000000000009,
+            33.29999999999973,
+            50,
+            33.40000000000009,
+            16.700000000000273,
+            33.29999999999973,
+            49.90000000000009,
+            33.5,
+            50,
+            33.30000000000018,
+            16.699999999999818,
+            49.90000000000009,
+            83.40000000000009,
+            16.59999999999991,
+            16.699999999999818,
+            33.30000000000018,
+            33.40000000000009,
+            33.29999999999973,
+            33.30000000000018,
+            33.29999999999973,
+            33.40000000000009,
+            33.30000000000018,
+            33.40000000000009,
+            33.29999999999973,
+            33.30000000000018,
+            16.699999999999818,
+            16.700000000000273,
+            33.30000000000018,
+            16.599999999999454,
+            33.400000000000546,
+            33.29999999999927,
+            50,
+            33.400000000000546,
+            50,
+            16.599999999999454,
+            33.30000000000018,
+            16.699999999999818,
+            50,
+            16.700000000000728,
+            16.699999999999818,
+            33.30000000000018,
+            33.29999999999927,
+            50,
+            16.700000000000728,
+            16.699999999999818,
+            16.599999999999454,
+            33.30000000000018,
+            16.699999999999818,
+            16.600000000000364,
+            33.399999999999636,
+            50,
+            16.700000000000728,
+            16.699999999999818,
+            33.19999999999982,
+            33.5,
+            33.30000000000018,
+            33.30000000000018,
+            33.399999999999636,
+            16.600000000000364,
+            16.599999999999454,
+            33.400000000000546,
+            16.599999999999454,
+            33.400000000000546,
+            16.699999999999818,
+            33.30000000000018
+          ],
+          "roomPixels": {
+            "start": {
+              "width": 720,
+              "height": 1280,
+              "minimumPixelsPerKind": 922,
+              "pixels": {
+                "leaf": 21346,
+                "cup": 12295,
+                "pot": 31109
+              }
+            },
+            "end": {
+              "width": 720,
+              "height": 1280,
+              "minimumPixelsPerKind": 922,
+              "pixels": {
+                "leaf": 21342,
+                "cup": 12373,
+                "pot": 31150
+              }
+            }
+          },
+          "viewport": {
+            "width": 384,
+            "height": 558
+          }
+        }
+      ],
+      "failures": [
+        {
+          "case": "phaser room 1",
+          "observed": "ValueError: Room sprite pixels missing: phaser-room-1-start.png: {'leaf': 0, 'cup': 0, 'pot': 0}, minimum=922"
+        },
+        {
+          "case": "pixi room 1",
+          "observed": "ValueError: Room sprite pixels missing: pixi-room-1-start.png: {'leaf': 0, 'cup': 0, 'pot': 0}, minimum=922"
+        },
+        {
+          "case": "room matrix",
+          "observed": "Incomplete room matrix"
+        }
+      ]
+    },
+    {
+      "revision": "965894c982b714f97fcb7eeedbf0c8cc5eabf1da",
+      "source_sha256": "bc26cf34beae22b886675caca4c054736dd391141bb51049ae1732869575fac9",
+      "config": "swangle-results",
+      "start": "2026-12-04T21:54:09.617455+00:00",
+      "status": "FAIL",
+      "gpu": "ANGLE (Google (Google Inc. (Google)), Android Emulator OpenGL ES Translator (ANGLE (Google Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)) SwiftShader driver-5.0.0)), OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)))",
+      "receipt_sha256": "fbac0a4e82414cf67b90423a5da2852f0c4acff1c95dd9dbb0024907b7ca4359",
+      "cases": [
+        {
+          "renderer": "dom",
+          "raw_intervals_ms": [
+            350.09999999999945,
+            350,
+            233.30000000000018,
+            283.3000000000002,
+            316.6999999999998,
+            266.7000000000007,
+            349.89999999999964
+          ],
+          "roomPixels": {
+            "start": {
+              "width": 720,
+              "height": 1280,
+              "minimumPixelsPerKind": 922,
+              "pixels": {
+                "leaf": 22599,
+                "cup": 13133,
+                "pot": 31177
+              }
+            },
+            "end": {
+              "width": 720,
+              "height": 1280,
+              "minimumPixelsPerKind": 922,
+              "pixels": {
+                "leaf": 22656,
+                "cup": 13214,
+                "pot": 31229
+              }
+            }
+          },
+          "viewport": {
+            "width": 384,
+            "height": 558
+          }
+        },
+        {
+          "renderer": "pixi",
+          "raw_intervals_ms": [
+            33.30000000000018,
+            299.90000000000055,
+            133.39999999999964,
+            50,
+            266.60000000000036,
+            166.79999999999927,
+            33.30000000000018,
+            199.90000000000055,
+            150.09999999999945,
+            116.60000000000036,
+            16.699999999999818,
+            316.6999999999998,
+            149.90000000000055,
+            116.79999999999927
+          ],
+          "roomPixels": {
+            "start": {
+              "width": 720,
+              "height": 1280,
+              "minimumPixelsPerKind": 922,
+              "pixels": {
+                "leaf": 15123,
+                "cup": 9540,
+                "pot": 27617
+              }
+            },
+            "end": {
+              "width": 720,
+              "height": 1280,
+              "minimumPixelsPerKind": 922,
+              "pixels": {
+                "leaf": 15057,
+                "cup": 9480,
+                "pot": 27609
+              }
+            }
+          },
+          "viewport": {
+            "width": 384,
+            "height": 558
+          }
+        }
+      ],
+      "failures": [
+        {
+          "case": "phaser room 1",
+          "observed": "playwright._impl._errors.Error: Page.evaluate: Error: Room frame sampling stalled"
+        },
+        {
+          "case": "room matrix",
+          "observed": "Incomplete room matrix"
+        }
+      ]
+    },
+    {
+      "revision": "965894c982b714f97fcb7eeedbf0c8cc5eabf1da",
+      "source_sha256": "bc26cf34beae22b886675caca4c054736dd391141bb51049ae1732869575fac9",
+      "config": "swangle-results",
+      "start": "2026-12-04T22:44:20.179274+00:00",
+      "status": "FAIL",
+      "gpu": "ANGLE (Google (Google Inc. (Google)), Android Emulator OpenGL ES Translator (ANGLE (Google Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)) SwiftShader driver-5.0.0)), OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)))",
+      "receipt_sha256": "6b2964e09473005dc6f0be3daa0048bd308a4fb3a788229d28637606151aa3f5",
+      "cases": [
+        {
+          "renderer": "pixi",
+          "raw_intervals_ms": [
+            133.29999999999927,
+            83.30000000000018,
+            100.10000000000036,
+            116.59999999999945,
+            33.400000000000546,
+            133.30000000000018,
+            83.29999999999927,
+            66.70000000000073,
+            116.69999999999982,
+            83.30000000000018,
+            50,
+            83.39999999999964,
+            99.89999999999964,
+            83.40000000000055,
+            16.599999999999454,
+            66.70000000000073,
+            150,
+            83.29999999999927,
+            66.70000000000073,
+            100,
+            16.699999999999818,
+            133.30000000000018,
+            16.699999999999818,
+            133.30000000000018
+          ],
+          "roomPixels": {
+            "start": {
+              "width": 720,
+              "height": 1280,
+              "minimumPixelsPerKind": 922,
+              "pixels": {
+                "leaf": 15123,
+                "cup": 9528,
+                "pot": 27615
+              }
+            },
+            "end": {
+              "width": 720,
+              "height": 1280,
+              "minimumPixelsPerKind": 922,
+              "pixels": {
+                "leaf": 15076,
+                "cup": 9320,
+                "pot": 27719
+              }
+            }
+          },
+          "viewport": {
+            "width": 384,
+            "height": 558
+          }
+        }
+      ],
+      "failures": [
+        {
+          "case": "dom room 1",
+          "observed": "ValueError: Room sprite pixels missing: dom-room-1-start.png: {'leaf': 0, 'cup': 0, 'pot': 0}, minimum=922"
+        },
+        {
+          "case": "phaser room 1",
+          "observed": "playwright._impl._errors.Error: Page.evaluate: Error: Room frame sampling stalled"
+        },
+        {
+          "case": "room matrix",
+          "observed": "Incomplete room matrix"
+        }
+      ]
+    }
+  ]
+}
