@@ -16,6 +16,7 @@ import time
 import traceback
 from urllib.request import urlopen
 
+from PIL import Image
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +24,42 @@ RENDERERS = ("dom", "phaser", "pixi")
 VIEWPORTS = ((360, 800, False), (390, 844, True), (430, 932, False), (768, 1024, False))
 WORKLOAD = {"sprites": 200, "animated": 20, "overlays": 10}
 ROOM_REFRESH_INTERVAL_MS = 1000 / 60
+# Opaque fill colors from src/presentation/art.ts. Neither the room background,
+# its overlay labels nor the surrounding page uses these colors.
+ROOM_SPRITE_COLORS = {"leaf": (120, 166, 106), "cup": (168, 215, 206), "pot": (226, 167, 110)}
+ROOM_COLOR_TOLERANCE = 5
+
+
+def room_pixel_oracle(path):
+    """Decode persisted PNG and verify that all three sprite kinds are visible."""
+    with Image.open(path) as image:
+        if image.format != "PNG":
+            raise ValueError(f"Expected PNG evidence: {path}")
+        # Transparent PNG pixels are not visible evidence of rendered sprites.
+        rgba = image.convert("RGBA")
+        rgb = Image.alpha_composite(Image.new("RGBA", rgba.size, "white"), rgba).convert("RGB")
+        width, height = rgb.size
+        colors = rgb.getcolors(maxcolors=width * height)
+    # A minimum number and fraction of matching pixels excludes incidental tiny
+    # patches; actual populated room screenshots substantially exceed this floor.
+    minimum = max(100, math.ceil(width * height * .001))
+    counts = {
+        kind: sum(count for count, pixel in colors
+                  if all(abs(channel - target) <= ROOM_COLOR_TOLERANCE
+                         for channel, target in zip(pixel, color)))
+        for kind, color in ROOM_SPRITE_COLORS.items()
+    }
+    if any(count < minimum for count in counts.values()):
+        raise ValueError(f"Room sprite pixels missing: {path.name}: {counts}, minimum={minimum}")
+    return {"width": width, "height": height, "minimumPixelsPerKind": minimum, "pixels": counts}
+
+
+def capture_room(page, path, capture):
+    if capture is None:
+        page.screenshot(path=path)
+    else:
+        capture(page, path)
+    return room_pixel_oracle(path)
 
 
 def run(*command):
@@ -214,7 +251,8 @@ def room_case(browser, base, renderer, seconds, warmup, index, out):
         context.close()
 
 
-def room_case_page(page, base, renderer, seconds, warmup, index, out):
+def room_case_page(page, base, renderer, seconds, warmup, index, out, capture=None):
+    """Optional capture(page, path) writes a PNG of the visible room."""
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     info = navigate(page, base, renderer, "room")
@@ -227,7 +265,7 @@ def room_case_page(page, base, renderer, seconds, warmup, index, out):
         visibilityState: document.visibilityState,
     })""")
     assert environment["visibilityState"] == "visible", environment
-    page.screenshot(path=out / f"{renderer}-room-{index}-start.png")
+    start_pixels = capture_room(page, out / f"{renderer}-room-{index}-start.png", capture)
     result = page.evaluate("""async ({ warmup, seconds }) => {
         let interrupted = document.hidden;
         const visibility = () => { if (document.hidden) interrupted = true; };
@@ -264,7 +302,7 @@ def room_case_page(page, base, renderer, seconds, warmup, index, out):
             });
         });
     }""", {"warmup": warmup, "seconds": seconds})
-    page.screenshot(path=out / f"{renderer}-room-{index}-end.png")
+    end_pixels = capture_room(page, out / f"{renderer}-room-{index}-end.png", capture)
     raw = out / f"{renderer}-room-{index}-intervals.json"
     intervals = result.pop("intervalsMs")
     write_json(raw, intervals)
@@ -274,6 +312,7 @@ def room_case_page(page, base, renderer, seconds, warmup, index, out):
     # Intervals above 1.5 times a 60 Hz refresh period are diagnostic only.
     slow_intervals = sum(value > ROOM_REFRESH_INTERVAL_MS * 1.5 for value in intervals)
     return {**info, **result, "pageEnvironment": environment, "intervals": len(intervals), "rawIntervals": raw.name,
+            "roomPixels": {"start": start_pixels, "end": end_pixels},
             "meanFps": 1000 * len(intervals) / result["durationMs"],
             "p50Ms": percentile(intervals, 0.5), "p95Ms": percentile(intervals, 0.95),
             "p99Ms": percentile(intervals, 0.99), "maxMs": max(intervals),
@@ -294,6 +333,12 @@ def verified_room_artifacts(report, directory):
         prefix = f"{row['renderer']}-room-{row['run']}"
         raw = f"{prefix}-intervals.json"
         required.update((raw, f"{prefix}-start.png", f"{prefix}-end.png"))
+        # Recompute independently from the saved PNGs; do not trust receipt
+        # counters, nor the fact that the JS render loop was called.
+        pixels = {stage: room_pixel_oracle(directory / f"{prefix}-{stage}.png")
+                  for stage in ("start", "end")}
+        if "roomPixels" in row and row["roomPixels"] != pixels:
+            raise ValueError(f"{prefix}: inconsistent room pixel counts")
         if row["rawIntervals"] != raw or raw not in report["artifacts"]:
             raise ValueError(f"Missing interval artifact: {raw}")
         samples = json.loads((directory / raw).read_text())

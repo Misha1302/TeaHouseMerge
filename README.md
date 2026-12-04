@@ -19,7 +19,7 @@ Open http://127.0.0.1:4173/ for the playable fixture. Drag a leaf onto the other
 ## Browser verification
 
 ```sh
-python3 -m pip install playwright==1.57.0
+python3 -m pip install playwright==1.57.0 Pillow==12.3.0
 python3 -m playwright install chromium
 npm run test:e2e
 python3 scripts/renderer_benchmark.py --seconds 120 --repetitions 1

@@ -31,6 +31,16 @@ def adb_command(serial):
     return invoke
 
 
+def android_display_capture(serial):
+    def capture_display(page, path):
+        if not page.evaluate("document.visibilityState === 'visible'"):
+            raise RuntimeError("The benchmark tab must be visible during display capture")
+        with path.open("wb") as screenshot:
+            subprocess.run(["adb", "-s", serial, "exec-out", "screencap", "-p"],
+                           stdout=screenshot, timeout=30, check=True)
+    return capture_display
+
+
 def capture(adb):
     # Explicit allowlist, no device serial, account, full getprop or logcat.
     data = {key: adb("shell", "getprop", key) for key in (
@@ -111,6 +121,7 @@ def main():
         "method": {
             "targetDevice": "NOT_RUN" if smoke or args.emulator_smoke else "ANDROID_PHYSICAL_OPERATOR_CONFIRMED",
             "deviceTransport": "desktop CDP smoke" if smoke else ("Android emulator ADB smoke" if args.emulator_smoke else "ADB USB reverse + Chrome CDP"),
+            "screenshotSource": "Playwright page" if smoke else "Android display via adb exec-out screencap",
             "viewportEmulation": False, "roomSecondsPerRun": seconds, "roomWarmupSeconds": warmup,
             "roomRepetitionsPerRenderer": args.repetitions, "roomWorkload": WORKLOAD,
             "roomMetric": "Main-thread requestAnimationFrame interval, no compositor present timestamps",
@@ -184,7 +195,8 @@ def main():
                                     before = capture(adb)
                                 page = context.new_page()  # Existing native context; no viewport/device overrides.
                                 page.bring_to_front()
-                                case = room_case_page(page, base, renderer, seconds, warmup, index, out)
+                                capture_display = android_display_capture(args.serial) if adb else None
+                                case = room_case_page(page, base, renderer, seconds, warmup, index, out, capture_display)
                                 if adb:
                                     case["deviceBefore"] = before
                                     case["deviceAfter"] = capture(adb)

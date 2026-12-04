@@ -5,7 +5,7 @@
 | K01 | Перепутать Journey или версию/cohort; маркетинг не совпадает с live | весь parity неверен | R01, research; identity + screen/level matrix; OPEN |
 | K02 | Скрытая RNG зависит от заказов, уровня, pity, сессии, а не fixed weights | экономика, темп | R03, economy; stratified holdout + CI; OPEN |
 | K03 | Неизвестные late game и event/content scope; слишком рано оценить объём | product completeness | R05–R07, product; catalog + owner-approved target snapshot; OPEN |
-| K04 | Насыщенная room ломает DOM, WebGL context loss/WebView | выбор renderer | ADR-001 same workload/mobile; engine owner; physical-device gate open |
+| K04 | Насыщенная room ломает DOM, WebGL context loss/WebView | выбор renderer | 33f47f5: desktop native WebGL loss/restore and pixel checks pass; target WebView/device open |
 | K05 | CAS/persistence actual IDB failure or eviction | потеря прогресса | браузер E2E + kill/background/quota device; platform; desktop browser tests available; eviction and power loss open |
 | K06 | Stale drag/selection consumes wrong item; frame loop duplicates state | массовые ошибки | expected revision, immutable snapshot + one session; test races; desktop CAS and input tests available |
 | K07 | Clock manipulated or jump forward | платная экономика | client-only trust not sufficient; server policy and threat model before shop; OPEN |

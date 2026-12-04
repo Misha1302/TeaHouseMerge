@@ -1007,8 +1007,8 @@
       "verification": "ADR-001 common workload",
       "status": "PARTIAL",
       "blocker": "target mobile hardware and WebView measurements pending",
-      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
-      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
+      "evidence_locator": "docs/adr/001-renderer.md; docs/mobile-renderer.md; GitHub Actions run 47430711486",
+      "tested_revision": "33f47f54839bcb5919fa55d0a81a8716bcd27c5a"
     },
     {
       "id": "T-A7",
@@ -1022,9 +1022,9 @@
       "acceptance": "Reference/TZ/trace integrity",
       "verification": "npm run report; R01–R08",
       "status": "PARTIAL",
-      "blocker": "reference not installed",
-      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
-      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
+      "blocker": "controlled R01–R08 observations with identified installed build pending",
+      "evidence_locator": "docs/research/REFERENCE.md (S15–S16); docs/research/observations.json (O13–O15)",
+      "tested_revision": "dccc21931977ffa804281608b8d4e59b46ff89d4"
     },
     {
       "id": "T-A8",

@@ -2,7 +2,7 @@
 
 **Product acceptance NOT_RUN.** Реестр `requirements.json` — stable ID and task owner/dependencies/criteria. Tested revision and actual evidence are stored in external evidence receipt after commit (no self-referential SHA). `IMPLEMENTED` ≠ validated. `PARTIAL` has explicit scope; current local tests cannot validate full FR.
 
-Результаты A1–A8 ниже относятся к `c1d4de391ccb254e8a2026702a17dd0353d5afe7`. Проверены 13 unit/content tests, mutation probe, браузерные действия, 8 снимков исходного интерфейса и 30 снимков сравнительного стенда. Для A8 чистый клон bundle прошёл fsck; все 52 файла ZIP совпали с ревизией, в распакованном ZIP прошли npm ci и 13 тестов. [Локальные измерения](measurements/c1d4de3/desktop.json) · [CI и браузерные артефакты](https://github.com/Misha1302/TeaHouseMerge/actions/runs/47425502901).
+Исходная проверка A1–A8 относится к `c1d4de391ccb254e8a2026702a17dd0353d5afe7`. Проверены 13 unit/content tests, mutation probe, браузерные действия, 8 снимков исходного интерфейса и 30 снимков сравнительного стенда. Для A8 чистый клон bundle прошёл fsck; все 52 файла ZIP совпали с ревизией, в распакованном ZIP прошли npm ci и 13 тестов. [Локальные измерения](measurements/c1d4de3/desktop.json) · [CI и браузерные артефакты](https://github.com/Misha1302/TeaHouseMerge/actions/runs/47425502901).
 
 | Task | FR/NFR | Observable deliverable | Status at commit | Check / blocker |
 |---|---|---|---|---|
@@ -11,8 +11,8 @@
 | T-A3 | FR-09, FR-10, FR-12, FR-13 | Synthetic generator/order/timer and HUD | VALIDATED | npm run test:e2e; revision-bound receipt and screenshots |
 | T-A4 | FR-01, FR-24, NFR-07 | SavePort + IDB + reload and race tests | VALIDATED | npm run test:e2e; revision-bound receipt and screenshots |
 | T-A5 | FR-04, FR-26, FR-32, NFR-06 | 4 viewports, keyboard/touch, actual screenshot inspection | VALIDATED | npm run test:e2e; revision-bound receipt and screenshots |
-| T-A6 | NFR-03, NFR-04, FR-34 | Renderer experiment and mobile comparison | PARTIAL | ADR-001 desktop workload; physical mobile pending |
-| T-A7 | NFR-11 | Reference/TZ/trace integrity | PARTIAL | npm run report; R01–R08; reference not installed |
+| T-A6 | NFR-03, NFR-04, FR-34 | Renderer experiment and mobile comparison | PARTIAL | 33f47f5: desktop frame data verified, WebGL recovery CI; physical mobile pending |
+| T-A7 | NFR-11 | Reference/TZ/trace integrity | PARTIAL | dccc219: S15/S16 public playback; controlled R01–R08 pending |
 | T-A8 | NFR-09 | Local git + clean bundle/source archive | VALIDATED | git status; git bundle verify; clean extract tests; see evidence receipt |
 | T-FR-01 | FR-01 | Запуск и возобновление | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-02 | FR-02 | Обучение первому циклу | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |

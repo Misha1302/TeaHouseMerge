@@ -6,7 +6,7 @@
 
 1. Выберите согласованный физический телефон Android; запишите модель, OS и режим частоты дисплея. Установите Chrome и завершите onboarding. Подключите по USB к доверенному компьютеру, включите USB debugging и подтвердите доступ ADB. Не используйте чужое устройство.
 2. На телефоне откройте Chrome, оставьте его активным в портретной ориентации, включите достаточное время ожидания экрана. Закройте фоновые тяжёлые задачи; зафиксируйте питание, заряд/температуру, режим охлаждения и яркость. Не трогайте экран во время замеров; не запускайте DevTools screencast.
-3. На хосте используйте pinned Node, `npm ci`, Python 3.11+, `python -m pip install playwright==1.57.0`, Android platform-tools в PATH. Проверьте `adb devices -l`. Не требуется локальная копия Chromium для этого runner.
+3. На хосте используйте pinned Node, `npm ci`, Python 3.11+, `python -m pip install playwright==1.57.0 Pillow==12.3.0`, Android platform-tools в PATH. Проверьте `adb devices -l`. Не требуется локальная копия Chromium для этого runner.
 
 ```sh
 python scripts/renderer_mobile.py --serial DEVICE_SERIAL --physical \
@@ -23,7 +23,7 @@ Runner строит dist, хеширует неизменный временны
 python scripts/renderer_mobile.py --verify evidence/renderer-mobile/<timestamp>/receipt.json
 ```
 
-Проверьте сами снимки, результаты и сопоставимость условий перед выводом. PASS означает полный собранный workload, а не выполнение latency/performance бюджета или принятие ADR. Board touch, latency 50+ действий, WebView, context recovery и iOS остаются отдельными экспериментами.
+Android-снимки берутся с дисплея через ADB: системная строка и видимые уведомления могут попасть в локальный PNG. Перед запуском уберите личные данные с экрана. Отчёт проверяет наличие цветов предметов на каждом сохранённом снимке. Проверьте сами снимки, результаты и сопоставимость условий перед выводом. PASS означает полный собранный workload, а не выполнение latency/performance бюджета или принятие ADR. Board touch, latency 50+ действий, WebView, context recovery и iOS остаются отдельными экспериментами.
 
 ## Диагностический запуск без физического телефона
 
