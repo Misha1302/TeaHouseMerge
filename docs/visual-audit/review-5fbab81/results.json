@@ -1,0 +1,522 @@
+[
+  {
+    "test": "true-touch",
+    "width": 320,
+    "delay": 0,
+    "revision_before": 1,
+    "revision_after": 2,
+    "coins": 12,
+    "events": [
+      {
+        "type": "pointerdown",
+        "target": "",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 3267.89999999851
+      },
+      {
+        "type": "touchstart",
+        "target": "",
+        "detail": 0,
+        "ptr": null,
+        "t": 3267.89999999851
+      },
+      {
+        "type": "pointerup",
+        "target": "board",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 3368.7000000029802
+      },
+      {
+        "type": "touchend",
+        "target": "",
+        "detail": 0,
+        "ptr": null,
+        "t": 3368.7000000029802
+      },
+      {
+        "type": "pointerdown",
+        "target": "order",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 3630.7000000029802
+      },
+      {
+        "type": "touchstart",
+        "target": "order",
+        "detail": 0,
+        "ptr": null,
+        "t": 3630.7000000029802
+      },
+      {
+        "type": "pointerup",
+        "target": "order",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 3631.3000000044703
+      },
+      {
+        "type": "touchend",
+        "target": "order",
+        "detail": 0,
+        "ptr": null,
+        "t": 3631.3000000044703
+      }
+    ],
+    "native_click_count": 0,
+    "status": "PASS"
+  },
+  {
+    "test": "true-touch",
+    "width": 320,
+    "delay": 800,
+    "revision_before": 1,
+    "revision_after": 2,
+    "coins": 12,
+    "events": [
+      {
+        "type": "pointerdown",
+        "target": "",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 2293.89999999851
+      },
+      {
+        "type": "touchstart",
+        "target": "",
+        "detail": 0,
+        "ptr": null,
+        "t": 2293.89999999851
+      },
+      {
+        "type": "pointerup",
+        "target": "board",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 2332.8000000044703
+      },
+      {
+        "type": "touchend",
+        "target": "",
+        "detail": 0,
+        "ptr": null,
+        "t": 2332.8000000044703
+      },
+      {
+        "type": "pointerdown",
+        "target": "order",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 3399.39999999851
+      },
+      {
+        "type": "touchstart",
+        "target": "order",
+        "detail": 0,
+        "ptr": null,
+        "t": 3399.39999999851
+      },
+      {
+        "type": "pointerup",
+        "target": "order",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 3399.5
+      },
+      {
+        "type": "touchend",
+        "target": "order",
+        "detail": 0,
+        "ptr": null,
+        "t": 3399.5
+      }
+    ],
+    "native_click_count": 0,
+    "status": "PASS"
+  },
+  {
+    "test": "true-touch",
+    "width": 390,
+    "delay": 0,
+    "revision_before": 1,
+    "revision_after": 2,
+    "coins": 12,
+    "events": [
+      {
+        "type": "pointerdown",
+        "target": "",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 3847.5999999940395
+      },
+      {
+        "type": "touchstart",
+        "target": "",
+        "detail": 0,
+        "ptr": null,
+        "t": 3847.5999999940395
+      },
+      {
+        "type": "pointerup",
+        "target": "board",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 3908.6999999955297
+      },
+      {
+        "type": "touchend",
+        "target": "",
+        "detail": 0,
+        "ptr": null,
+        "t": 3908.6999999955297
+      },
+      {
+        "type": "pointerdown",
+        "target": "order",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 4490
+      },
+      {
+        "type": "touchstart",
+        "target": "order",
+        "detail": 0,
+        "ptr": null,
+        "t": 4490
+      },
+      {
+        "type": "pointerup",
+        "target": "order",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 4490.0999999940395
+      },
+      {
+        "type": "touchend",
+        "target": "order",
+        "detail": 0,
+        "ptr": null,
+        "t": 4490.0999999940395
+      }
+    ],
+    "native_click_count": 0,
+    "status": "PASS"
+  },
+  {
+    "test": "true-touch",
+    "width": 390,
+    "delay": 800,
+    "revision_before": 1,
+    "revision_after": 2,
+    "coins": 12,
+    "events": [
+      {
+        "type": "pointerdown",
+        "target": "",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 2712.5
+      },
+      {
+        "type": "touchstart",
+        "target": "",
+        "detail": 0,
+        "ptr": null,
+        "t": 2712.5
+      },
+      {
+        "type": "pointerup",
+        "target": "board",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 2774.2999999970198
+      },
+      {
+        "type": "touchend",
+        "target": "",
+        "detail": 0,
+        "ptr": null,
+        "t": 2774.2999999970198
+      },
+      {
+        "type": "pointerdown",
+        "target": "order",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 3816
+      },
+      {
+        "type": "touchstart",
+        "target": "order",
+        "detail": 0,
+        "ptr": null,
+        "t": 3816
+      },
+      {
+        "type": "pointerup",
+        "target": "order",
+        "detail": 0,
+        "ptr": "touch",
+        "t": 3823.10000000149
+      },
+      {
+        "type": "touchend",
+        "target": "order",
+        "detail": 0,
+        "ptr": null,
+        "t": 3823.10000000149
+      }
+    ],
+    "native_click_count": 0,
+    "status": "PASS"
+  },
+  {
+    "test": "150%-long-title",
+    "width": 320,
+    "height": 740,
+    "dimensions": {
+      "document": [
+        320,
+        872
+      ],
+      "viewport": [
+        320,
+        740
+      ],
+      "title": [
+        {
+          "l": 59,
+          "t": 177.375,
+          "r": 240.203125,
+          "b": 207.375
+        }
+      ],
+      "icon": {
+        "x": 136.09375,
+        "y": 251.21875,
+        "width": 25,
+        "height": 25,
+        "top": 251.21875,
+        "right": 161.09375,
+        "bottom": 276.21875,
+        "left": 136.09375
+      },
+      "button": {
+        "x": 163.09375,
+        "y": 241.71875,
+        "width": 147.90625,
+        "height": 44,
+        "top": 241.71875,
+        "right": 311,
+        "bottom": 285.71875,
+        "left": 163.09375
+      },
+      "overlap": false
+    },
+    "status": "PASS",
+    "room_repair": "PASS"
+  },
+  {
+    "test": "150%-long-title",
+    "width": 360,
+    "height": 800,
+    "dimensions": {
+      "document": [
+        360,
+        876
+      ],
+      "viewport": [
+        360,
+        800
+      ],
+      "title": [
+        {
+          "l": 59,
+          "t": 164,
+          "r": 148,
+          "b": 194
+        },
+        {
+          "l": 59,
+          "t": 192.34375,
+          "r": 144.46875,
+          "b": 222.34375
+        }
+      ],
+      "icon": {
+        "x": 176.09375,
+        "y": 198.34375,
+        "width": 25,
+        "height": 25,
+        "top": 198.34375,
+        "right": 201.09375,
+        "bottom": 223.34375,
+        "left": 176.09375
+      },
+      "button": {
+        "x": 203.09375,
+        "y": 188.84375,
+        "width": 147.90625,
+        "height": 44,
+        "top": 188.84375,
+        "right": 351,
+        "bottom": 232.84375,
+        "left": 203.09375
+      },
+      "overlap": false
+    },
+    "status": "PASS",
+    "room_repair": "PASS"
+  },
+  {
+    "test": "150%-long-title",
+    "width": 390,
+    "height": 844,
+    "dimensions": {
+      "document": [
+        390,
+        919
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "title": [
+        {
+          "l": 84,
+          "t": 171.46875,
+          "r": 280.296875,
+          "b": 203.46875
+        }
+      ],
+      "icon": {
+        "x": 190.09375,
+        "y": 249.671875,
+        "width": 31,
+        "height": 31,
+        "top": 249.671875,
+        "right": 221.09375,
+        "bottom": 280.671875,
+        "left": 190.09375
+      },
+      "button": {
+        "x": 226.09375,
+        "y": 243.171875,
+        "width": 147.90625,
+        "height": 44,
+        "top": 243.171875,
+        "right": 374,
+        "bottom": 287.171875,
+        "left": 226.09375
+      },
+      "overlap": false
+    },
+    "status": "PASS",
+    "room_repair": "PASS"
+  },
+  {
+    "test": "150%-long-title",
+    "width": 430,
+    "height": 932,
+    "dimensions": {
+      "document": [
+        430,
+        949
+      ],
+      "viewport": [
+        430,
+        932
+      ],
+      "title": [
+        {
+          "l": 84,
+          "t": 181,
+          "r": 190.296875,
+          "b": 217
+        },
+        {
+          "l": 84,
+          "t": 214.859375,
+          "r": 186.078125,
+          "b": 250.859375
+        }
+      ],
+      "icon": {
+        "x": 230.09375,
+        "y": 205.859375,
+        "width": 31,
+        "height": 31,
+        "top": 205.859375,
+        "right": 261.09375,
+        "bottom": 236.859375,
+        "left": 230.09375
+      },
+      "button": {
+        "x": 266.09375,
+        "y": 199.359375,
+        "width": 147.90625,
+        "height": 44,
+        "top": 199.359375,
+        "right": 414,
+        "bottom": 243.359375,
+        "left": 266.09375
+      },
+      "overlap": false
+    },
+    "status": "PASS",
+    "room_repair": "PASS"
+  },
+  {
+    "test": "150%-long-title",
+    "width": 768,
+    "height": 1024,
+    "dimensions": {
+      "document": [
+        768,
+        1032
+      ],
+      "viewport": [
+        768,
+        1024
+      ],
+      "title": [
+        {
+          "l": 210,
+          "t": 182,
+          "r": 333.609375,
+          "b": 223
+        },
+        {
+          "l": 210,
+          "t": 221.375,
+          "r": 328.703125,
+          "b": 262.375
+        }
+      ],
+      "icon": {
+        "x": 442.09375,
+        "y": 211.375,
+        "width": 31,
+        "height": 31,
+        "top": 211.375,
+        "right": 473.09375,
+        "bottom": 242.375,
+        "left": 442.09375
+      },
+      "button": {
+        "x": 478.09375,
+        "y": 204.875,
+        "width": 147.90625,
+        "height": 44,
+        "top": 204.875,
+        "right": 626,
+        "bottom": 248.875,
+        "left": 478.09375
+      },
+      "overlap": false
+    },
+    "status": "PASS",
+    "room_repair": "PASS"
+  }
+]

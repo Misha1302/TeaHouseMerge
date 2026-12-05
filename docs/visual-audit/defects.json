@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "candidateRevision": "5fbab81b54464429a0da8c4acd49c97f2d99231a",
+  "baselineRevision": "c5461ef43abb90022e197be24997cba5528d6c1b",
+  "defects": [
+    {
+      "id": "VIS-01",
+      "area": "board",
+      "severity": "critical",
+      "observed": "Три схематичных SVG, подписи внутри клеток и технический заголовок.",
+      "cause": "Продуктовый маршрут открывал синтетическую fixture.",
+      "change": "Перенос fixture на отдельный маршрут, собственные атлас и портреты, две цепочки.",
+      "regression": "tests/campaign_e2e.py + tests/art_gallery.py",
+      "status": "REGRESSION_VERIFIED",
+      "evidence": "review-89d87c8"
+    },
+    {
+      "id": "VIS-02",
+      "area": "room",
+      "severity": "critical",
+      "observed": "Сцена нагрузки показывала повторяющиеся тестовые предметы вместо комнаты.",
+      "cause": "Не было отображения прогресса ремонта в игровом маршруте.",
+      "change": "Четыре состояния с общими архитектурными ориентирами и три атомарных ремонта.",
+      "regression": "tests/campaign_e2e.py complete_campaign",
+      "status": "REGRESSION_VERIFIED",
+      "evidence": "review-89d87c8"
+    },
+    {
+      "id": "VIS-03",
+      "area": "feedback",
+      "severity": "high",
+      "observed": "Уведомление закрывало подсказку и действие при увеличенном тексте.",
+      "cause": "Toast позиционировался поверх содержимого по высоте окна.",
+      "change": "Сообщение занимает место заголовка; внутри диалога отдельный live region.",
+      "regression": "Независимый повтор при 320 px и 150%",
+      "status": "REGRESSION_VERIFIED",
+      "evidence": "review-89d87c8"
+    },
+    {
+      "id": "VIS-04",
+      "area": "input",
+      "severity": "high",
+      "observed": "Наведение на несовместимую или закрытую клетку обещало успешный перенос.",
+      "cause": "Подсветка учитывала положение, без проверки допустимости.",
+      "change": "Reducer и представление используют общую moveReason и разные контуры цели.",
+      "regression": "tests/campaign_e2e.py campaign_cycle",
+      "status": "REGRESSION_VERIFIED",
+      "evidence": "review-89d87c8"
+    },
+    {
+      "id": "VIS-05",
+      "area": "input",
+      "severity": "high",
+      "observed": "На 320 px первый короткий tap после merge иногда не приводил к выдаче заказа.",
+      "cause": "В первом браузерном прогоне touchend не породил click; физический источник задержки не установлен.",
+      "change": "touch-action: manipulation для кнопок; реальный быстрый tap после drag в регрессии.",
+      "regression": "tests/campaign_e2e.py campaign_cycle; независимый повтор",
+      "status": "REGRESSION_VERIFIED",
+      "evidence": "review-5fbab81"
+    },
+    {
+      "id": "VIS-06",
+      "area": "room",
+      "severity": "medium",
+      "observed": "Камера у прилавка и запечённая мебель ограничивают выбор и перестановку декора.",
+      "cause": "Глава использует художественные состояния целого участка.",
+      "change": "Требуется отдельный интерактивный слой мебели и проверка перекрытий.",
+      "regression": "FR-18",
+      "status": "OPEN"
+    },
+    {
+      "id": "VIS-07",
+      "area": "rights",
+      "severity": "release-blocker",
+      "observed": "Происхождение записано, разрешение на коммерческий выпуск открыто.",
+      "cause": "Владелец ещё не принял художественное направление и выпуск.",
+      "change": "Хеши и флаг placeholder в манифесте, исходники и галерея доступны для приёмки.",
+      "regression": "V07 / T-VISUAL-GATE",
+      "status": "OPEN"
+    },
+    {
+      "id": "VIS-08",
+      "area": "typography",
+      "severity": "high",
+      "observed": "При 320 px и 150% буквы названия завтрака пересекали иконку заказа.",
+      "cause": "Несжимаемый текст выходил за ширину колонки.",
+      "change": "Карточка переносит блок выдачи заказа на следующую строку по минимальной ширине текста.",
+      "regression": "Text Range и hit rectangles на пяти ширинах, прохождение после прокрутки.",
+      "status": "REGRESSION_VERIFIED",
+      "evidence": "review-5fbab81"
+    }
+  ]
+}
