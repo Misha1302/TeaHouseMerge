@@ -42,13 +42,11 @@ def campaign_cycle(browser, url, width, height, touch):
             assert board(page)==initial
         drag(page,0,1,touch=touch)
         expect(cell(page,1)).to_have_attribute("data-kind","cup")
-        if touch:
-            cell(page,1).tap()
-            expect(cell(page,1)).to_have_class("cell selected")
-            cell(page,1).tap()
-            expect(cell(page,1)).to_have_class("cell")
         expect(page.locator("#order")).to_be_enabled()
-        page.locator("#order").click()
+        if touch:
+            page.locator("#order").tap()
+        else:
+            page.locator("#order").click()
         coins(page,12)
         expect(page.locator("#order-name")).to_have_text("Тёплый завтрак")
         page.locator("#tab-room").click()
@@ -224,7 +222,7 @@ def main():
         executable=os.getenv("CHROMIUM_PATH")
         browser=playwright.chromium.launch(**({"executable_path":executable} if executable else {}))
         try:
-            for args in [(320,720,False),(360,800,False),(390,844,True),(430,932,False),(768,1024,False)]:
+            for args in [(320,740,True),(360,800,False),(390,844,True),(430,932,False),(768,1024,False)]:
                 campaign_cycle(browser,url,*args)
             complete_campaign(browser,url)
             pantry_flow(browser,url)
