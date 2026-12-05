@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "scope": "product contract candidate; not user accepted; executed evidence separate keyed by full Git SHA",
   "requirements": [
     {
@@ -892,6 +892,23 @@
       "spike_status": "PLANNED",
       "verification": "PLANNED: native power/frame instrumentation; background resume, WebView context loss",
       "blocker": "full product/device/browser/reference validation outstanding",
+      "evidence_locator": null,
+      "tested_revision": null,
+      "user_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "NFR-14",
+      "title": "Визуальное качество первого игрового среза",
+      "source": "OWNER/PROPOSED",
+      "priority": "P0",
+      "owner": "product/art",
+      "dependencies": [],
+      "contract": "Самостоятельная иллюстрированная мобильная игра в едином художественном стиле; первый интерактивный срез поля и чайной по Art Bible, без технической эстетики, финальных заглушек или копирования референса. Независимая визуальная приёмка обязательна до масштабирования реализации и контента.",
+      "acceptance": "На фактических снимках и в интерактивном прогоне все обязательные критерии Art Bible выполнены, независимый рецензент не находит блокирующих дефектов, владелец явно принимает визуальное направление; отдельно сохраняются результаты функциональных и mobile gates.",
+      "product_status": "PLANNED",
+      "spike_status": "PLANNED",
+      "verification": "Actual browser/screenshots + independent visual review + owner approval; docs/09_ART_BIBLE.md",
+      "blocker": "Visual slice, independent review and explicit owner approval pending",
       "evidence_locator": null,
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -1888,6 +1905,40 @@
       "blocker": "full product/device/browser/reference validation outstanding",
       "evidence_locator": null,
       "tested_revision": null
+    },
+    {
+      "priority": "P0",
+      "requirements": [
+        "NFR-14"
+      ],
+      "status": "PLANNED",
+      "evidence_locator": null,
+      "tested_revision": null,
+      "id": "T-VISUAL-SLICE",
+      "owner": "art/UX",
+      "dependencies": [],
+      "deliverable": "Интерактивный первый срез: игровое поле и чайная",
+      "acceptance": "Полная обязательная визуальная рубрика Art Bible; проверенный реальный UI, снимки и фактические сценарии, права на ассеты.",
+      "verification": "Actual browser/screenshots + functional regression + rights review",
+      "blocker": "Implementation and review pending"
+    },
+    {
+      "priority": "P0",
+      "requirements": [
+        "NFR-14"
+      ],
+      "status": "PLANNED",
+      "evidence_locator": null,
+      "tested_revision": null,
+      "id": "T-VISUAL-GATE",
+      "owner": "product/independent QA",
+      "dependencies": [
+        "T-VISUAL-SLICE"
+      ],
+      "deliverable": "Независимая визуальная оценка и решение владельца",
+      "acceptance": "На фактических снимках и в интерактивном прогоне все обязательные критерии Art Bible выполнены, независимый рецензент не находит блокирующих дефектов, владелец явно принимает визуальное направление; отдельно сохраняются результаты функциональных и mobile gates.",
+      "verification": "Actual browser/screenshots + independent visual review + owner approval; docs/09_ART_BIBLE.md",
+      "blocker": "Independent review and owner acceptance NOT_RUN"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Архитектура и границы
 
-Статус: концепция и исполняемые адаптеры общего spike. Production renderer decision PROVISIONAL. Авторитетная модель и SavePort проверены локальными тестами в пределах spike; Результаты браузерных прогонов привязаны к SHA в ADR-001 и отчётах. Мобильное устройство остаётся отдельным gate.
+Статус: концепция и исполняемые адаптеры общего spike. Существующий DOM adapter выбран обратимо для P0d; Phaser + React кандидат тяжёлой сцены; production renderer decision PROVISIONAL. Авторитетная модель и SavePort проверены локальными тестами в пределах spike; Результаты браузерных прогонов привязаны к SHA в ADR-001 и отчётах. Мобильное устройство остаётся отдельным gate.
 
 ## 1. Context и единица работы
 
@@ -17,7 +17,7 @@ flowchart LR
   I -->|transaction complete| S
   S -->|immutable snapshot + notification| P
   S -->|same snapshot| H[HUD adapter: React candidate]
-  P -->|read-only visuals| A[Scene: Phaser candidate]
+  P -->|read-only visuals| A[Scene: DOM for P0d]
 ```
 
 Фактические файлы: `src/core/model.ts` чистый reducer/инварианты; `src/core/save.ts` schema decode; `src/content/fixture.ts` synthetic data; `src/platform/session.ts` единственный владелец опубликованного snapshot; `src/platform/storage.ts` единственный владелец browser storage; `src/presentation/main.ts` DOM, input/clock/render. В production заменить DOM renderer, не переписать domain. Import policy: core → core; content → core/content; platform → core/platform; presentation → public APIs. Core не импортирует DOM, engine, random/clock APIs, storage или network. `npm run lint` — ограниченная статическая fitness-проверка; не полноценный ESLint и не формальное доказательство отсутствия всех побочных эффектов.
@@ -39,7 +39,7 @@ flowchart LR
 
 Документальные источники: https://github.com/phaserjs/template-react-ts (выдача: Phaser 4, React 19.0.0, Vite 6.3.1, TS 5.7.2; не установленные версии); https://docs.phaser.io/phaser/getting-started/project-templates ; https://pixijs.com/8.x/guides/getting-started/ecosystem ; https://github.com/pixijs/pixi-react (Pixi v8, React 19); https://capacitorjs.com/docs/android (требования зависят от major). Проверить engine/peer deps и SDK на конкретных pinned версиях через `npm view ... --json`, установка exact + lockfile + `npm ci`; сравнить 3 адаптера на одном fixture. Не объявлять latest versions на основании старого шаблона. Godot контроль только если WebView/device тесты провалены; Unity исключена пользователем.
 
-Решение: production candidate Phaser+React+Vite+TS; Pixi сильнейший конкурент в насыщенном 2D; DOM fallback для текущего spike. Решение обратимо: reducer и SavePort без engine. Не начать массовое производство ассетов до R01/R02 и сравнительного mobile gate. Условия пересмотра: провал p95 frame time, context restoration, input reliability, production content throughput, заметно более простой Pixi implementation при равной проверяемости. Не оценивать баллы без замеров.
+Решение: P0d использует существующий DOM Session adapter; Phaser+React+Vite+TS предварительный кандидат тяжёлой сцены (production decision остаётся открытым); Pixi сильнейший конкурент в насыщенном 2D; DOM остаётся игровым entry point и контрольным адаптером. Решение обратимо: reducer и SavePort без engine. Не начать массовое производство ассетов до R01/R02, сравнительного mobile gate и визуального gate владельца; оригинальные образцы текущего P0d разрешены. Условия пересмотра: провал p95 frame time, context restoration, input reliability, production content throughput, заметно более простой Pixi implementation при равной проверяемости. Не оценивать баллы без замеров.
 
 ## 3. Модель состояния и команд
 

@@ -1,10 +1,14 @@
-# ADR-001 — Presentation renderer (PROVISIONAL)
+# ADR-001 — Presentation renderer (DOM для P0d; PROVISIONAL для production)
 
 All three adapters share the synthetic 4×4 fixture, immutable Session snapshot, IndexedDB transactions and accessible React input/HUD. The DOM adapter positions images. Phaser and PixiJS render the same artwork into WebGL canvases. Only the presentation layer imports the renderer libraries. The fallback at `/` remains available for the independent browser suite.
 
 Run `python3 scripts/renderer_benchmark.py --seconds 120` after `npm ci` and Playwright setup. Each renderer receives the same invalid/valid drop, generation, order and reload sequence. The room has 200 sprites, 20 animated, plus 10 overlays. Record browser/backend, hardware, rAF intervals, source SHA, and screenshots. See `02_ARCHITECTURE.md` for decision criteria.
 
-Phaser remains the provisional candidate for scene/camera/tween lifecycle. An Android/iOS device comparison with the same workload, context restoration, input reliability and real room content remains open. Production selection and mass asset production require those results.
+**Решение для P0d:** оставить существующий DOM Session adapter основным игровым entry point первого интерактивного поля/чайной, заменить схематичный вид оригинальными raster/illustrated assets. Такой путь минимизирует изменение уже проверенного ввода и хранения и позволяет не ждать отсутствующих физических устройств для разработки вида. Phaser 4.2.1 + React 19.2.7 (версии из lockfile) — предварительный кандидат тяжёлой игровой сцены, а не описание реализованного P0d. Сохраняем Phaser/PixiJS/DOM как контрольные адаптеры независимого harness, а core, Session, SavePort, схемы контента и assets — engine-neutral.
+
+Основание: все три адаптера уже показали одинаковые snapshots и восстановление; в Android System WebView 73e4b31 Phaser/Pixi дали p95 интервала rAF 16,7/16,8 мс против DOM 50,1 мс лишь в коротком 2-секундном синтетическом room workload. Phaser имеет готовые scene/camera/tween lifecycle, подходящие чайной, при сопоставимом результатe Pixi. Desktop SwiftShader показал противоположный порядок; данных для общего скоростного лидерства нет. Выбор Phaser как кандидата — инженерный компромисс, а не статистическая победа; DOM для первого среза — решение о минимизации риска и объёма работ, не заявление о превосходстве renderer.
+
+Условия пересмотра: сравнительный реальный Android/iOS/WebView gate, отказ восстановления/ввода, провал существующих NFR-03/04 или визуального P0d, несоразмерная сложность добавления контента; при равных результатах и более простом адаптере рассмотреть Pixi. Rollout: сравнить реальную тяжёлую сцену на общем workload и одинаковых snapshots/asset pack; переносить только projection/scene, оставляя обычный DOM input/HUD и контракты неизменными, затем повторить браузерные действия, context recovery и device suite до включения нового renderer по умолчанию. Rollback: восстановить DOM entry point/предыдущий adapter, без удаления или миграции сохранений. Смена означает замену renderer adapter, не изменение правил/хранилища. Production selection и массовое производство требуют физических проверок и отдельного визуального принятия.
 
 ## Браузерный эксперимент на c1d4de3
 

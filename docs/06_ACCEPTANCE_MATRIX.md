@@ -62,4 +62,7 @@
 | T-NFR-12 | NFR-12 | Простота UX | PLANNED | PLANNED: 10+ target users, task protocol and recordings with consent; owner acceptance; full product/device/browser/reference validation outstanding |
 | T-NFR-13 | NFR-13 | Энергопотребление и стабильность | PLANNED | PLANNED: native power/frame instrumentation; background resume, WebView context loss; full product/device/browser/reference validation outstanding |
 
+| T-VISUAL-SLICE | NFR-14 | Интерактивный первый срез: поле и чайная | PLANNED | Actual browser/screenshots + functional regression + rights review; [Art Bible](09_ART_BIBLE.md) |
+| T-VISUAL-GATE | NFR-14 | Независимая визуальная оценка и решение владельца | PLANNED | Все обязательные критерии Art Bible; independent review и owner approval NOT_RUN |
+
 Owner acceptance separate NOT_RUN for each task. See `08_TEST_STRATEGY.md` for fixed A1–A8 criteria; no signed external release receipt.
