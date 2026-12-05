@@ -49,3 +49,4 @@ main:has(#room-view:not([hidden])) .mast:before{display:none}
 main:has(#room-view:not([hidden])) h1{font-size:23px}
 #room-view:not([hidden]){display:flex;flex-direction:column;flex:1}
 #room-scene{flex:1 0 auto;min-height:clamp(280px,49svh,530px)}
+.order-panel{flex-wrap:wrap}.order-copy{min-width:min-content}.order-action{margin-inline-start:auto}
