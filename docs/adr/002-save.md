@@ -1,2 +1,4 @@
 # ADR-002 — Single state, IndexedDB CAS (IMPLEMENTED, desktop browser scenarios)
 Alternatives localStorage, IndexedDB, native SQLite. Need atomic publish and no stale tab overwrite. One IDB record with transaction CAS, immutable candidate and monotonic revision; publish after oncomplete. localStorage lacks transaction across read/update; SQLite adds platform coupling, reconsider if device evidence warrants. Desktop E2E covers reload, stale writers, v0 migration and a corrupt record with real IndexedDB. See the revision-bound verification receipt. Export/recovery, actual storage eviction/power loss, mobile migration require explicit later work. No trust for paid currency.
+
+The illustrated chapter uses an isolated content database on the same SavePort. Garden-1 upgrades to garden-2 atomically on load. The pantry is part of the one committed snapshot and uses item identities shared with the board. The comparison fixture keeps its original database.

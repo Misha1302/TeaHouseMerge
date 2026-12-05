@@ -21,6 +21,11 @@ jobs:
           mkdir -p evidence
           npm run test:e2e 2>&1 | tee evidence/browser.log
         shell: bash
+      - name: Illustrated gallery and committed motion
+        run: |
+          python3 scripts/art_pipeline.py --verify
+          python3 tests/art_gallery.py
+          python3 tests/feedback_e2e.py
       - name: Renderer smoke (diagnostic timing)
         run: |
           python3 scripts/renderer_benchmark.py --seconds 2 --warmup 1 --input-actions 60 2>&1 | tee evidence/renderer-smoke.log

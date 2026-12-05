@@ -1,6 +1,6 @@
 # TeaHouseMerge / «Чайный сад»
 
-Independent code-first 2D game project, targeted behavioral equivalence to Merge Teahouse using original content. This iteration is an architectural foundation, not a finished game, not a clone of its original art, not commercially released. No Unity. Phaser + React, PixiJS + React and DOM share the synthetic fixture, reducer, Session and IndexedDB SavePort. The renderer experiment has its own entry point. Production selection remains open until the physical-device gate.
+Independent code-first 2D game project, targeted behavioral equivalence to Merge Teahouse using original content. The playable visual candidate includes an original illustrated two-chain campaign and a restored tea shop. Owner art approval, full campaign and release gates are open. No Unity. Phaser + React, PixiJS + React and DOM share the synthetic fixture, reducer, Session and IndexedDB SavePort. The renderer experiment has its own entry point. The first illustrated chapter uses DOM. ADR-001 retains Phaser + React as the reversible option for heavier world scenes; the physical-device gate is open.
 
 ## Run locally
 
@@ -14,7 +14,7 @@ npm test
 npm run dev
 ```
 
-Open http://127.0.0.1:4173/ for the playable fixture. Drag a leaf onto the other leaf, generate, complete the order and reload. Open `/renderer.html?renderer=phaser`, switch the parameter to `pixi` or `dom`, and add `&mode=room` for the room workload. The static server binds loopback.
+Open http://127.0.0.1:4173/ for the illustrated chapter. Merge the two leaves, serve the guest, open the tea shop and repair the window. Open /gallery.html for the production atlas and room stages. The original reproducible fixture lives at /fixture.html. Open `/renderer.html?renderer=phaser`, switch the parameter to `pixi` or `dom`, and add `&mode=room` for the room workload. The static server binds loopback.
 
 ## Browser verification
 
@@ -32,6 +32,8 @@ Android Chrome can run the same room workload over a USB connection. The runner 
 Use `--input-actions 60` with either benchmark to measure the same committed touch moves on each renderer. Artifacts include individual samples, persisted states, screenshot evidence and percentile summaries. Run `python3 tests/renderer_gestures.py` against a build for multi-touch ownership, cancellation and stale gestures.
 
 After building, run `python3 tests/renderer_recovery.py` to exercise WebGL context loss and restoration in the board. To audit a desktop benchmark run, use `python3 scripts/renderer_benchmark.py --verify path/to/receipt.json`. It checks the board and room matrices, required artifacts, and the reported frame times against the raw samples.
+
+For the local development dashboard run `node scripts/control.mjs` and open http://127.0.0.1:4174/. For asset regeneration and revision-independent checks see [asset provenance](docs/art/PROVENANCE.md).
 
 ## Documents
 - [ТЗ](docs/01_TZ_PRODUCT_RU.md), [architecture](docs/02_ARCHITECTURE.md), [invariants](docs/03_INVARIANTS.md), [UI/UX](docs/04_UI_UX_SPEC.md).

@@ -41,13 +41,14 @@ def serve():
 
 
 @contextmanager
-def game(browser, width=390, height=844, touch=False, *, virtual_timers=False):
+def game(browser, width=390, height=844, touch=False, *, virtual_timers=False, record_video=False):
     context = browser.new_context(
         viewport={"width": width, "height": height},
         device_scale_factor=1,
         has_touch=touch,
         is_mobile=touch,
         reduced_motion="reduce",
+        **({"record_video_dir": str(OUT / "campaign-video"), "record_video_size": {"width": width, "height": height}} if record_video else {}),
     )
     errors = []
 
@@ -118,11 +119,11 @@ def drag(page, source, target, touch=False, cancel=False):
         page.mouse.up()
 
 
-def stored_progress(page, replacement=None):
+def stored_progress(page, replacement=None, database="teahouse-spike"):
     """Use actual storage to seed migration/corruption fixtures and read their results."""
     return page.evaluate(
-        """replacement => new Promise((resolve, reject) => {
-            const open = indexedDB.open('teahouse-spike', 1);
+        """({replacement,database}) => new Promise((resolve, reject) => {
+            const open = indexedDB.open(database, 1);
             open.onerror = () => reject(open.error);
             open.onsuccess = () => {
                 const db = open.result;
@@ -139,7 +140,7 @@ def stored_progress(page, replacement=None):
                 };
             };
         })""",
-        replacement,
+        {"replacement": replacement, "database": database},
     )
 
 
@@ -333,6 +334,7 @@ def main():
         browser = playwright.chromium.launch(**launch)
         try:
             print(f"Chromium {browser.version} ({executable or 'Playwright managed'})", flush=True)
+            url = url + "/fixture.html"
             for width, height, touch in VIEWPORTS:
                 first_order(browser, url, width, height, touch)
             overlapping_actions(browser, url)

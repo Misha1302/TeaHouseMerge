@@ -3,10 +3,10 @@ import shutil, tempfile, subprocess
 root=Path.cwd()
 with tempfile.TemporaryDirectory() as tmp:
     dest=Path(tmp)/'copy'; shutil.copytree(root,dest,ignore=shutil.ignore_patterns('.git','node_modules','dist','evidence','__pycache__'))
-    p=dest/'src/core/model.ts'; src=p.read_text(); old='energy-=d.generator.cost'
+    p=dest/'src/core/model.ts'; src=p.read_text()
     # formatting independent
     import re
-    changed,n=re.subn(r'energy\s*-=\s*d\.generator\.cost','energy += d.generator.cost',src,count=1)
+    changed,n=re.subn(r'energy\s*-=\s*generator\.cost','energy += generator.cost',src,count=1)
     assert n==1, 'mutation target missing';p.write_text(changed)
     # Resolve the same locked dependencies without installing a second copy.
     (dest/'node_modules').symlink_to(root/'node_modules', target_is_directory=True)

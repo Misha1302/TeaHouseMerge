@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { rmSync, mkdirSync, copyFileSync } from 'node:fs';
+import { rmSync, mkdirSync, copyFileSync, cpSync, existsSync } from 'node:fs';
 import { build } from 'vite';
 
 const version = execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '--version'], { encoding: 'utf8' }).trim();
@@ -19,4 +19,6 @@ await build({
     },
 });
 
-for (const file of ['index.html', 'style.css']) copyFileSync(file, `dist/${file}`);
+for (const file of ['index.html', 'style.css', 'fixture.html', 'fixture.css']) copyFileSync(file, `dist/${file}`);
+cpSync('public/art', 'dist/art', { recursive: true });
+if (existsSync('gallery.html')) copyFileSync('gallery.html', 'dist/gallery.html');

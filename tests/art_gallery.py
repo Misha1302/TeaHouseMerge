@@ -24,7 +24,7 @@ def main():
             assert set(page.locator("img").evaluate_all("els=>els.map(img=>img.getAttribute('src'))"))==expected_images
             assert page.locator("img").count()==len(expected_images)
             assert page.locator("img").evaluate_all("items=>items.every(img=>img.complete&&img.naturalWidth>0)")
-            sprites=page.locator(".item-art")
+            sprites=page.locator(".items .item-art")
             assert sprites.count()==12
             expect(sprites.first).to_have_css("background-size","400% 300%")
             positions=sprites.evaluate_all("els=>els.map(el=>getComputedStyle(el).backgroundPosition)")
@@ -35,9 +35,17 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 if name!="large":
                     page.screenshot(path=OUT/f"gallery-{width}-{name}.png",full_page=True)
+            for kind in ["spawn","reward","hud","unlock","repair","dialogue"]:
+                page.locator(f'[data-play="{kind}"]').click()
+                assert page.locator(f'[data-preview="{kind}"]').evaluate("(el, kind)=>el.getAnimations().some(animation=>animation.id==='tea-feedback:'+kind)", kind)
+            page.emulate_media(reduced_motion="reduce")
+            page.wait_for_timeout(600)  # allow earlier independent previews to finish before reduced-mode check
+            page.locator('[data-play="spawn"]').click()
+            assert not page.locator('[data-preview="spawn"]').evaluate("el=>el.getAnimations().some(animation=>animation.id==='tea-feedback:spawn')")
+            expect(page.locator("#motion-status")).to_contain_text("Уменьшенное движение")
             assert not errors,errors
             page.close()
-            print(f"PASS {width}x{height}: {len(expected_images)} loaded images, atlas 12 positions, 3 scales, no overflow")
+            print(f"PASS {width}x{height}: {len(expected_images)} loaded images, atlas 12 positions, 3 scales, 6 shared effect previews, reduced-motion suppression, no overflow")
         browser.close()
 
 if __name__=="__main__": main()

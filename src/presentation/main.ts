@@ -1,123 +1,396 @@
+import { animateCommitted } from './feedback.js';
 import { errors } from './messages.js';
-import { art } from './art.js';
-import { initial, ready, type Command } from '../core/model.js';
-import { fixture as d } from '../content/fixture.js';
+import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, moveReason, type Command } from '../core/model.js';
+import { campaign as d } from '../content/campaign.js';
 import { openSave } from '../platform/storage.js';
 import { Session } from '../platform/session.js';
-const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const grid = el('board'), message = el('message'), gen = el<HTMLButtonElement>('generate'), order = el<HTMLButtonElement>('order');
+const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const grid = el('board'), message = el('message'), gen = el<HTMLButtonElement>('generate'), secondary = el<HTMLButtonElement>('generate-secondary'), order = el<HTMLButtonElement>('order');
+const repair = el<HTMLButtonElement>('repair'), nextDialogue = el<HTMLButtonElement>('next-dialogue'), discard = el<HTMLButtonElement>('discard');
+const pantryDialog = el<HTMLDialogElement>('pantry-dialog');
+const discardDialog = el<HTMLDialogElement>('discard-dialog');
+let discardPending: {cell:number;revision:number} | null = null;
+const pantryOpen = el<HTMLButtonElement>('pantry-open'), pantryStore = el<HTMLButtonElement>('pantry-store'), pantryClose = el<HTMLButtonElement>('pantry-close');
 let session: Session;
 let recovery = false;
 let timer: number | undefined;
-let selected: {
-    cell: number;
-    revision: number;
-} | null = null;
-let gesture: {
-    from: number;
-    id: number;
-    revision: number;
-    x: number;
-    y: number;
-} | null = null;
-function render() { const s = session.snapshot; const active = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.cell : undefined; el('energy').textContent = String(s.energy); el('coins').textContent = String(s.coins); el('order-state').textContent = s.orderDone ? 'Выполнен' : ready(s, d) ? 'Готов к выдаче' : 'Нужна чашка чая'; order.disabled = s.orderDone || !ready(s, d); gen.disabled = s.energy < d.generator.cost; grid.replaceChildren(); s.board.forEach((item, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.cell = String(i); b.className = 'cell' + (selected?.cell === i ? ' selected' : ''); b.disabled = (d.blocked as readonly number[]).includes(i); const name = item ? d.items[item.kind as keyof typeof d.items].title : b.disabled ? 'Закрыто' : 'Пусто'; b.setAttribute('aria-label', `${i + 1}: ${name}`); if (item) {
-    b.innerHTML = art[item.kind] ?? '';
+let messageTimer: number | undefined;
+let selected: { cell: number; revision: number } | null = null;
+let gesture: { from: number; id: number; revision: number; x: number; y: number; kind: string | undefined; } | null = null;
+let ghost: HTMLElement | null = null;
+let dropTarget: HTMLElement | null = null;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const cellElement = (i: number) => grid.querySelector<HTMLElement>(`[data-cell="${i}"]`);
+const title = (kind: string) => d.items[kind as keyof typeof d.items].title;
+function tier(kind: string): number {
+    let n = 1;
+    while (true) {
+        const previous = Object.entries(d.items).find(([, item]) => item.next === kind);
+        if (!previous) return n;
+        kind = previous[0]; n++;
+    }
+}
+function itemArt(kind: string) {
     const span = document.createElement('span');
-    span.textContent = name;
-    b.append(span);
+    span.className = 'item-art';
+    span.dataset.art = kind;
+    span.setAttribute('aria-hidden', 'true');
+    return span;
 }
-else if (b.disabled)
-    b.textContent = '×'; grid.append(b); }); if (active !== undefined)
-    grid.querySelector<HTMLElement>(`[data-cell="${active}"]`)?.focus({ preventScroll: true }); schedule(); }
-function schedule() { window.clearTimeout(timer); const deadline = session.snapshot.deadline; if (deadline !== null)
-    timer = window.setTimeout(() => void dispatch({ type: 'tick' }), Math.min(2147483647, Math.max(100, deadline - Date.now()))); }
-type Input = {
-    type: 'move';
-    from: number;
-    to: number;
-} | {
-    type: 'generate' | 'order' | 'tick';
-};
-async function dispatch(input: Input, revision = session.snapshot.revision) { if (recovery)
-    return; const result = await session.dispatch({ ...input, revision, now: Date.now() } as Command); if (result.ok) {
-    if (input.type !== 'tick') {
-        message.textContent = result.effect === 'merge' ? 'Получен новый предмет!' : result.effect === 'order' ? `Заказ выполнен. +${d.order.reward} монет` : result.effect === 'generate' ? `Предмет создан. −${d.generator.cost} энергия` : 'Предмет перемещён.';
-        if (input.type === 'move' && result.effect === 'merge')
-            grid.querySelector(`[data-cell="${input.to}"]`)?.animate([{ transform: 'scale(.86)' }, { transform: 'scale(1)' }], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180 });
+function view(room: boolean) {
+    el('board-view').hidden = room;
+    el('room-view').hidden = !room;
+    el('tab-board').setAttribute('aria-pressed', String(!room));
+    el('tab-room').setAttribute('aria-pressed', String(room));
+}
+function render() {
+    const s = session.snapshot, progress = s.progress!;
+    if (selected && selected.revision !== s.revision) selected = null;
+    if (gesture && gesture.revision !== s.revision) finishDrag();
+    const active = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.cell : undefined;
+    el('energy').textContent = String(s.energy);
+    el('coins').textContent = String(s.coins);
+    const current = currentOrder(s, d), eligible = ready(s, d);
+    el('order-name').textContent = current?.title ?? 'Все заказы выполнены';
+    el('order-guest').textContent = current?.guest ?? 'Мэй';
+    el('order-guest').dataset.guest = current?.guest ?? 'Мэй';
+    el('order-progress').textContent = `${Math.min(progress.orders + 1, d.campaign.orders.length)} / ${d.campaign.orders.length}`;
+    el('order-state').textContent = !current ? 'Выполнены' : eligible ? 'Готов к выдаче' : 'Подготовьте заказ';
+    order.disabled = !eligible;
+    order.textContent = current ? `Выдать · +${current.reward}` : 'Готово';
+    const needs = el('order-items');
+    needs.replaceChildren();
+    const available = s.board.map(i => i?.kind);
+    for (const kind of current?.needs ?? []) {
+        const entry = document.createElement('span');
+        entry.className = 'order-item';
+        const pos = available.indexOf(kind);
+        entry.dataset.ready = String(pos >= 0);
+        if (pos >= 0) available[pos] = undefined;
+        entry.append(itemArt(kind));
+        entry.title = title(kind);
+        entry.setAttribute('role', 'img');
+        entry.setAttribute('aria-label', `${title(kind)} — ${pos >= 0 ? 'готово' : 'нужно создать'}`);
+        needs.append(entry);
+    }
+    gen.disabled = s.energy < d.generator.cost;
+    secondary.disabled = s.energy < d.campaign.secondary.cost;
+    grid.style.setProperty('--cols', String(d.cols));
+    grid.replaceChildren();
+    s.board.forEach((item, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.cell = String(i);
+        b.className = 'cell' + (selected?.cell === i ? ' selected' : '') + (locked(s, d, i) ? ' locked' : '');
+        b.disabled = locked(s, d, i);
+        const name = item ? title(item.kind) : b.disabled ? 'Закрыто' : 'Пусто';
+        b.setAttribute('aria-label', `${i + 1}: ${name}`);
+        if (item) {
+            b.dataset.kind = item.kind;
+            b.append(itemArt(item.kind));
+            const mark = document.createElement('span');
+            mark.className = 'item-tier';
+            mark.textContent = String(tier(item.kind)); b.append(mark);
+        } else if (b.disabled) {
+            const lock = document.createElement('span');
+            lock.className = 'lock';
+            lock.setAttribute('aria-hidden', 'true');
+            b.append(lock);
+        }
+        grid.append(b);
+    });
+    if (active !== undefined) grid.querySelector<HTMLElement>(`[data-cell="${active}"]`)?.focus({ preventScroll: true });
+    const task = currentRepair(s, d), dialogue = currentDialogue(s, d);
+    const unlocked = task && progress.orders >= task.afterOrders && s.coins >= task.cost && !dialogue;
+    repair.disabled = !unlocked;
+    repair.textContent = task?.title ?? 'Чайная восстановлена';
+    el('repair-cost').textContent = task ? `${task.cost} монет` : '';
+    el('room-progress').textContent = `${progress.repairs} / ${d.campaign.repairs.length}`;
+    el('room-name').textContent = progress.repairs === 0 ? 'Заброшенная чайная' : d.campaign.repairs[progress.repairs - 1]!.room;
+    el('room-scene').dataset.stage = String(progress.repairs);
+    document.querySelector<HTMLElement>('.story-face')!.dataset.guest = dialogue?.split(':')[0] ?? 'Мэй';
+    el('dialogue').textContent = dialogue ?? (task ? (unlocked ? 'Пора обновить чайную!' : `Выполните ${task.afterOrders} заказов, чтобы продолжить.`) : 'Чайная снова открыта!');
+    nextDialogue.hidden = !dialogue;
+    nextDialogue.disabled = !dialogue;
+    el('tab-room').classList.toggle('available', Boolean(unlocked || dialogue));
+    discard.disabled = !selected;
+    renderPantry();
+    const selectedKind = selected ? s.board[selected.cell]?.kind : undefined;
+    el('hint').textContent = selectedKind ? `Выбран предмет: ${title(selectedKind)}. Соедините с таким же или сохраните в кладовой.` : unlocked ? 'Пора заглянуть в чайную и выполнить ремонт.' : dialogue ? 'В чайной вас ждёт разговор.' : eligible ? 'Заказ готов — отдайте его гостю.' : 'Соединяйте одинаковые предметы. Нажмите на генератор, чтобы пополнить поле.';
+    schedule();
+}
+function renderPantry() {
+    const pantry = session.snapshot.pantry!;
+    const occupied = pantry.filter(Boolean).length;
+    el('pantry-count').textContent = String(occupied);
+    el('pantry-summary').textContent = `${occupied} из ${pantry.length} мест занято`;
+    pantryStore.disabled = !selected || occupied === pantry.length;
+    const selectedItem = selected ? session.snapshot.board[selected.cell] : null;
+    pantryStore.textContent = selectedItem ? `Сохранить: ${title(selectedItem.kind)}` : 'Выберите предмет на столе';
+    const slots = el('pantry-slots');
+    const focused = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.slot : undefined;
+    slots.replaceChildren();
+    pantry.forEach((item, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'pantry-slot';
+        button.dataset.slot = String(i);
+        button.disabled = !item;
+        button.setAttribute('aria-label', item ? `Достать: ${title(item.kind)}` : 'Свободное место');
+        if (item) {
+            button.append(itemArt(item.kind));
+            button.dataset.kind = item.kind;
+            const mark = document.createElement('span');
+            mark.className = 'item-tier';
+            mark.textContent = String(tier(item.kind));
+            button.append(mark);
+        }
+        slots.append(button);
+    });
+    if (focused !== undefined) {
+        const button = slots.querySelector<HTMLButtonElement>(`[data-slot="${focused}"]`);
+        if (button && !button.disabled) button.focus();
+        else if (pantryDialog.open) pantryClose.focus();
     }
 }
-else if (result.reason !== 'NO_CHANGE') {
-    message.textContent = errors[result.reason] ?? 'Действие недоступно.';
-    if (result.reason === 'SAVE') {
-        recovery = true;
-        window.clearTimeout(timer);
-        gen.disabled = true;
-        order.disabled = true;
-        grid.inert = true;
-        return;
+
+function showMessage(text: string, persistent = false) {
+    window.clearTimeout(messageTimer);
+    message.textContent = persistent || !pantryDialog.open ? text : '';
+    el('pantry-message').textContent = pantryDialog.open ? text : '';
+    if (!persistent) messageTimer = window.setTimeout(() => {
+        message.textContent = '';
+        el('pantry-message').textContent = '';
+    }, 3200);
+}
+function schedule() {
+    window.clearTimeout(timer);
+    const deadline = session.snapshot.deadline;
+    if (deadline !== null) {
+        const delay = Math.min(2147483647, Math.max(100, deadline - Date.now()));
+        timer = window.setTimeout(() => void dispatch({ type: 'tick' }), delay);
     }
-} if (input.type === 'tick' && !result.ok)
-    schedule(); }
-function cellAt(x: number, y: number) { const b = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-cell]'); return b && grid.contains(b) ? Number(b.dataset.cell) : null; }
+}
+
+type Input =
+    | { type: 'move'; from: number; to: number }
+    | { type: 'generate'; generator?: 'secondary' }
+    | { type: 'order' | 'tick' | 'repair' | 'dialogue' }
+    | { type: 'discard' | 'store'; cell: number }
+    | { type: 'retrieve'; slot: number };
+
+async function dispatch(input: Input, revision = session.snapshot.revision) {
+    if (recovery) return;
+    const previous = session.snapshot;
+    const previousOrder = currentOrder(previous, d);
+    const result = await session.dispatch({ ...input, revision, now: Date.now() } as Command);
+    if (result.ok) {
+        animateCommitted(previous, result.state, result.effect, d);
+        const feedback = {
+            merge: 'Получен новый предмет!',
+            order: `Заказ выполнен. +${previousOrder?.reward ?? 0} монет`,
+            generate: `Предмет создан. −${input.type === 'generate' && input.generator === 'secondary' ? d.campaign.secondary.cost : d.generator.cost} энергия`,
+            repair: 'Чайная обновлена. Новая клетка открыта!',
+            discard: 'Клетка освобождена.',
+            store: 'Предмет сохранён в кладовой.',
+            retrieve: 'Предмет возвращён на чайный стол.',
+            dialogue: 'История продолжается.',
+            move: 'Предмет перемещён.',
+            tick: '',
+        };
+        if (input.type !== 'tick') showMessage(feedback[result.effect]);
+        if (input.type === 'move' && !motion.matches) {
+            cellElement(input.to)?.animate(
+                [{ transform: 'scale(.88)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }],
+                { duration: result.effect === 'merge' ? 230 : 130 }
+            );
+        }
+    } else if (result.reason !== 'NO_CHANGE') {
+        showMessage(errors[result.reason] ?? 'Действие недоступно.', result.reason === 'SAVE');
+        if (input.type === 'move' && !motion.matches) {
+            cellElement(input.to)?.animate(
+                [{ transform: 'translateX(0)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(0)' }],
+                { duration: 180 }
+            );
+        }
+        if (result.reason === 'SAVE') {
+            recovery = true;
+            window.clearTimeout(timer);
+            finishDrag();
+            if (pantryDialog.open) pantryDialog.close();
+            if (discardDialog.open) discardDialog.close();
+            el('app').setAttribute('inert', '');
+            return;
+        }
+    }
+    if (input.type === 'tick' && !result.ok) schedule();
+}
+
+function cellAt(x: number, y: number) {
+    const b = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-cell]');
+    return b && grid.contains(b) ? Number(b.dataset.cell) : null;
+}
+
 function clearSelection() {
-    if (selected === null)
-        return;
+    if (selected === null) return;
     selected = null;
     render();
 }
-function choose(i: number) { if (selected === null) {
-    if (session.snapshot.board[i]) {
-        selected = { cell: i, revision: session.snapshot.revision };
-        render();
+
+function choose(i: number) {
+    if (session.busy || recovery) return;
+    if (selected === null) {
+        if (session.snapshot.board[i]) {
+            selected = { cell: i, revision: session.snapshot.revision };
+            render();
+        }
+    } else {
+        const { cell: from, revision } = selected;
+        clearSelection();
+        if (i !== from) void dispatch({ type: 'move', from, to: i }, revision);
     }
 }
-else {
-    const { cell: from, revision } = selected;
-    clearSelection();
-    if (i !== from)
-        void dispatch({ type: 'move', from, to: i }, revision);
-} }
-grid.addEventListener('pointerdown', e => { if (e.button !== 0 || gesture || session.busy)
-    return; const from = cellAt(e.clientX, e.clientY); if (from === null)
-    return; gesture = { from, id: e.pointerId, revision: session.snapshot.revision, x: e.clientX, y: e.clientY }; grid.setPointerCapture(e.pointerId); });
-grid.addEventListener('pointerup', e => { const g = gesture; if (!g || g.id !== e.pointerId)
-    return; gesture = null; const to = cellAt(e.clientX, e.clientY); if (to === null)
-    return; if (Math.hypot(g.x - e.clientX, g.y - e.clientY) > 8 || g.from !== to) {
-    clearSelection();
-    void dispatch({ type: 'move', from: g.from, to }, g.revision);
+
+function finishDrag() {
+    ghost?.remove();
+    ghost = null;
+    dropTarget?.classList.remove('drop-target', 'drop-invalid');
+    dropTarget = null;
+    grid.querySelector('.drag-source')?.classList.remove('drag-source');
 }
-else
-    choose(to); });
+grid.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || gesture || session.busy || recovery) return;
+    const from = cellAt(e.clientX, e.clientY);
+    if (from === null) return;
+    gesture = { from, id: e.pointerId, revision: session.snapshot.revision, x: e.clientX, y: e.clientY, kind: session.snapshot.board[from]?.kind };
+    grid.setPointerCapture(e.pointerId);
+});
+grid.addEventListener('pointermove', e => {
+    const g = gesture;
+    if (!g || g.id !== e.pointerId || !g.kind || g.revision !== session.snapshot.revision) return;
+    if (!ghost && Math.hypot(g.x - e.clientX, g.y - e.clientY) <= 8) return;
+    if (!ghost) {
+        ghost = document.createElement('div');
+        ghost.className = 'drag-ghost';
+        ghost.style.position = 'fixed';
+        ghost.style.pointerEvents = 'none';
+        ghost.style.zIndex = '100';
+        const size = cellElement(g.from)?.getBoundingClientRect().width ?? 56;
+        ghost.style.width = ghost.style.height = `${size}px`;
+        ghost.append(itemArt(g.kind));
+        document.body.append(ghost);
+        cellElement(g.from)?.classList.add('drag-source');
+    }
+    ghost.style.left = `${e.clientX}px`;
+    ghost.style.top = `${e.clientY}px`;
+    ghost.style.transform = 'translate(-50%, -50%)';
+    const to = cellAt(e.clientX, e.clientY);
+    const target = to !== null && to !== g.from ? cellElement(to) : null;
+    if (target !== dropTarget) {
+        dropTarget?.classList.remove('drop-target', 'drop-invalid');
+        dropTarget = target;
+        if (target && to !== null) target.classList.add(moveReason(session.snapshot, d, g.from, to) ? 'drop-invalid' : 'drop-target');
+    }
+});
+grid.addEventListener('pointerup', e => {
+    const g = gesture;
+    if (!g || g.id !== e.pointerId) return;
+    gesture = null;
+    const to = cellAt(e.clientX, e.clientY);
+    const moved = Boolean(ghost) || Math.hypot(g.x - e.clientX, g.y - e.clientY) > 8;
+    finishDrag();
+    if (to === null) {
+        if (moved) showMessage('Перемещение отменено.');
+        return;
+    }
+    if (moved || g.from !== to) {
+        clearSelection();
+        if (g.from !== to) void dispatch({ type: 'move', from: g.from, to }, g.revision);
+    } else choose(to);
+});
 function cancelGesture(e: PointerEvent) {
-    if (gesture?.id === e.pointerId)
+    if (gesture?.id === e.pointerId) {
         gesture = null;
+        if (ghost) showMessage('Перемещение отменено.');
+        finishDrag();
+    }
 }
 grid.addEventListener('pointercancel', cancelGesture);
 grid.addEventListener('lostpointercapture', cancelGesture);
 grid.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
         gesture = null;
+        finishDrag();
         clearSelection();
     }
 });
-grid.addEventListener('click', e => { if (e.detail !== 0)
-    return; const b = (e.target as HTMLElement).closest<HTMLElement>('[data-cell]'); if (b)
-    choose(Number(b.dataset.cell)); });
-async function boot() { try {
-    const saves = await openSave(d);
-    session = new Session(await saves.loadOrCreate(initial(d, Date.now())), d, saves);
-    session.subscribe(render);
-    gen.textContent = `Собрать чай · −${d.generator.cost} энергия`;
-    order.textContent = `Выдать · +${d.order.reward}`;
-    gen.onclick = () => void dispatch({ type: 'generate' });
-    order.onclick = () => void dispatch({ type: 'order' });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden)
-        void dispatch({ type: 'tick' }); });
-    render();
-    void dispatch({ type: 'tick' });
-    el('app').removeAttribute('inert');
+grid.addEventListener('click', e => {
+    if (e.detail !== 0) return;
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-cell]');
+    if (b) choose(Number(b.dataset.cell));
+});
+
+async function boot() {
+    try {
+        const saves = await openSave(d, 'teahouse-garden');
+        session = new Session(await saves.loadOrCreate(initial(d, Date.now())), d, saves);
+        session.subscribe(render);
+        gen.onclick = () => void dispatch({ type: 'generate' });
+        secondary.onclick = () => void dispatch({ type: 'generate', generator: 'secondary' });
+        order.onclick = e => { if (e.detail <= 1) void dispatch({ type: 'order' }); };
+        repair.onclick = e => { if (e.detail <= 1) void dispatch({ type: 'repair' }); };
+        nextDialogue.onclick = e => { if (e.detail <= 1) void dispatch({ type: 'dialogue' }); };
+        discard.onclick = () => {
+            if (!selected || discardDialog.open || session.busy || recovery) return;
+            const item = session.snapshot.board[selected.cell];
+            if (!item) return;
+            discardPending = { ...selected };
+            el('discard-question').textContent = title(item.kind);
+            discardDialog.showModal();
+            el('discard-cancel').focus();
+        };
+        el('discard-cancel').onclick = () => discardDialog.close();
+        el('discard-confirm').onclick = () => {
+            if (!discardPending) return;
+            const { cell, revision } = discardPending;
+            discardPending = null;
+            discardDialog.close();
+            clearSelection();
+            void dispatch({ type: 'discard', cell }, revision);
+        };
+        discardDialog.addEventListener('close', () => { discardPending = null; });
+        pantryOpen.onclick = () => {
+            if (recovery || pantryDialog.open) return;
+            renderPantry();
+            pantryDialog.showModal();
+            pantryClose.focus();
+        };
+        pantryClose.onclick = () => pantryDialog.close();
+        pantryDialog.addEventListener('close', () => { el('pantry-message').textContent = ''; });
+        pantryStore.onclick = () => {
+            if (selected) void dispatch({ type: 'store', cell: selected.cell }, selected.revision);
+        };
+        el('pantry-slots').addEventListener('click', e => {
+            const button = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-slot]');
+            if (button && !button.disabled) void dispatch({ type: 'retrieve', slot: Number(button.dataset.slot) });
+        });
+        el('tab-board').onclick = () => view(false);
+        el('tab-room').onclick = () => {
+            gesture = null;
+            finishDrag();
+            clearSelection();
+            view(true);
+        };
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) void dispatch({ type: 'tick' });
+        });
+        view(Boolean(currentDialogue(session.snapshot, d)));
+        render();
+        void dispatch({ type: 'tick' });
+        el('app').removeAttribute('inert');
+    } catch (e) {
+        console.error(e);
+        showMessage('Сохранение недоступно или повреждено. Оно не было перезаписано. Перезагрузите страницу после восстановления доступа.', true);
+    }
 }
-catch {
-    message.textContent = 'Сохранение недоступно или повреждено. Оно не было перезаписано. Перезагрузите страницу после восстановления доступа.';
-} }
 void boot();

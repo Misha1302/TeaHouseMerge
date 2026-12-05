@@ -19,3 +19,5 @@
 | I15 | event close/return: no duplicated claims or leaked temporary state | future event policy, explicit reward IDs | claim at deadline twice; PLANNED |
 
 UI observers may fail after commit; cannot report failure of a committed mutation. The session isolates observer exceptions. Production recovery for inaccessible storage and concurrent tabs must not require player to understand revision numbers. Full model invariant coverage is incomplete; fixtures cannot prove unknown original behavior.
+
+В главе garden-2 идентификатор предмета уникален сразу на столе и в кладовой. Перенос между ними сохраняет ID и не меняет RNG, энергию и монеты. Полное хранилище, занятая доска и устаревшая ревизия отклоняются до записи. Лишь предметы на столе подходят для выдачи заказа. Миграция garden-1 добавляет пустую кладовую в том же CAS-хранилище. Последовательность заказов и ремонтов определяет допустимый баланс и открытые клетки; проверяются при декодировании сохранения. Регрессии приведены в `tests/pantry.test.mjs`, `tests/campaign.test.mjs` и браузерном `tests/campaign_e2e.py`.

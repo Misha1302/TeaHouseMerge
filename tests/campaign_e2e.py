@@ -1,0 +1,235 @@
+"""Exercise the campaign UI and persistence through real pointer/keyboard actions."""
+import os
+from playwright.sync_api import expect, sync_playwright
+from e2e import serve, game, cell, drag, center, board, energy, coins, stored_progress, OUT
+
+def campaign_cycle(browser, url, width, height, touch):
+    with game(browser,width,height,touch,record_video=True) as page:
+        page.goto(url)
+        energy(page,60)
+        coins(page,0)
+        expect(page.locator("#app")).not_to_have_attribute("inert","")
+        expect(page.locator("#board [data-cell]")).to_have_count(36)
+        expect(cell(page,29)).to_be_disabled()
+        expect(page.locator("#order")).to_be_disabled()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        prefix=OUT / f"campaign-{width}x{height}"
+        page.screenshot(path=f"{prefix}-initial.png",full_page=True)
+        initial=board(page)
+        if touch:
+            drag(page,0,2,touch=True)
+        else:
+            ax,ay=center(cell(page,0)); bx,by=center(cell(page,2))
+            page.mouse.move(ax,ay);page.mouse.down();page.mouse.move(bx,by,steps=4)
+            expect(cell(page,2)).to_have_class("cell drop-invalid")
+            page.mouse.up()
+        expect(page.locator("#message")).to_contain_text("одинаковые")
+        assert board(page)==initial
+        drag(page,0,29,touch=touch)
+        expect(page.locator("#message")).to_contain_text("клетка недоступна")
+        assert board(page)==initial
+        if touch:
+            drag(page,0,1,touch=True,cancel=True)
+            assert board(page)==initial
+        else:
+            ax,ay=center(cell(page,0)); bx,by=center(cell(page,1))
+            page.mouse.move(ax,ay); page.mouse.down(); page.mouse.move(bx,by,steps=4)
+            expect(page.locator(".drag-ghost")).to_be_visible()
+            expect(cell(page,0)).to_have_class("cell drag-source")
+            expect(cell(page,1)).to_have_class("cell drop-target")
+            page.mouse.move(1,1,steps=4); page.mouse.up()
+            expect(page.locator(".drag-ghost")).to_have_count(0)
+            assert board(page)==initial
+        drag(page,0,1,touch=touch)
+        expect(cell(page,1)).to_have_attribute("data-kind","cup")
+        if touch:
+            cell(page,1).tap()
+            expect(cell(page,1)).to_have_class("cell selected")
+            cell(page,1).tap()
+            expect(cell(page,1)).to_have_class("cell")
+        expect(page.locator("#order")).to_be_enabled()
+        page.locator("#order").click()
+        coins(page,12)
+        expect(page.locator("#order-name")).to_have_text("Тёплый завтрак")
+        page.locator("#tab-room").click()
+        expect(page.locator("#room-view")).to_be_visible()
+        expect(page.locator("#room-scene")).to_have_attribute("data-stage","0")
+        expect(page.locator("#repair")).to_be_enabled()
+        page.screenshot(path=f"{prefix}-before-repair.png",full_page=True)
+        page.locator("#repair").click()
+        coins(page,0)
+        expect(page.locator("#room-scene")).to_have_attribute("data-stage","1")
+        expect(page.locator("#dialogue")).to_contain_text("другой свет")
+        page.reload()
+        expect(page.locator("#room-view")).to_be_visible()
+        expect(page.locator("#room-scene")).to_have_attribute("data-stage","1")
+        expect(page.locator("#dialogue")).to_contain_text("другой свет")
+        page.screenshot(path=f"{prefix}-repaired.png",full_page=True)
+        page.locator("#next-dialogue").click()
+        expect(page.locator("#dialogue")).to_contain_text("приготовим")
+        page.locator("#next-dialogue").click()
+        expect(page.locator("#next-dialogue")).to_be_hidden()
+        page.locator("#tab-board").click()
+        expect(cell(page,29)).to_be_enabled()
+        expect(cell(page,34)).to_be_disabled()
+        page.locator("#generate").click()
+        energy(page,59)
+        expect(cell(page,0)).to_have_attribute("data-kind","leaf")
+        page.locator("#generate-secondary").click()
+        energy(page,58)
+        expect(cell(page,1)).to_have_attribute("data-kind","flour")
+        page.locator("#order").click()
+        coins(page,18)
+        expect(page.locator("#order-name")).to_have_text("Чайная пауза")
+        page.reload()
+        energy(page,58)
+        coins(page,18)
+        expect(cell(page,29)).to_be_enabled()
+        expect(page.locator("#order-name")).to_have_text("Чайная пауза")
+    print(f"PASS campaign {width}x{height} merge, two orders, repair, dialogue, unlock, both generators, reload",flush=True)
+
+def complete_campaign(browser, url):
+    # An independent player policy uses only visible item kinds and actual button actions.
+    # The test has no reducer imports or storage mutations.
+    predecessor={"cup":"leaf","pot":"cup","tea-tray":"pot","tea-set":"tea-tray",
+                 "dough":"flour","bun":"dough","pastry":"bun","cake":"pastry"}
+    with game(browser,390,844,False,record_video=True,virtual_timers=True) as page:
+        page.goto(url)
+        energy(page,60)
+        def locations(kind):
+            return [int(x) for x in page.locator(f'#board [data-kind="{kind}"]').evaluate_all("nodes=>nodes.map(x=>x.dataset.cell)")]
+        def spawn(kind):
+            before=int(page.locator("#energy").inner_text())
+            if before==0:
+                page.clock.fast_forward(1_800_000)
+                energy(page,60)
+                before=60
+            page.locator("#generate-secondary" if kind=="flour" else "#generate").press("Enter")
+            energy(page,before-1)
+        def merge_pair(kind):
+            a,b=locations(kind)[:2]
+            expected=next(k for k,v in predecessor.items() if v==kind)
+            cell(page,a).press("Enter")
+            cell(page,b).press("Enter")
+            expect(cell(page,b)).to_have_attribute("data-kind",expected)
+        def build_one(kind):
+            if kind not in predecessor:
+                before=len(locations(kind))
+                while len(locations(kind))==before: spawn(kind)
+                return
+            prior=predecessor[kind]
+            while len(locations(prior))<2: build_one(prior)
+            merge_pair(prior)
+        def ensure(kind):
+            while not locations(kind): build_one(kind)
+        orders=[(["cup"],12),(["bun"],18),(["pot","dough"],24),(["tea-tray","pastry"],36),
+                (["tea-set","cake"],60),(["cup","bun"],20)]
+        repair_costs={1:12,3:36,5:60}
+        balance=0
+        for n,(kinds,reward) in enumerate(orders,1):
+            for k in kinds: ensure(k)
+            expect(page.locator("#order")).to_be_enabled()
+            page.locator("#order").press("Enter")
+            balance+=reward
+            coins(page,balance)
+            if n in repair_costs:
+                page.locator("#tab-room").press("Enter")
+                expect(page.locator("#repair")).to_be_enabled()
+                page.locator("#repair").press("Enter")
+                balance-=repair_costs[n]
+                coins(page,balance)
+                stage=str(len([x for x in repair_costs if x<=n]))
+                expect(page.locator("#room-scene")).to_have_attribute("data-stage",stage)
+                page.screenshot(path=str(OUT / f"campaign-complete-stage-{stage}.png"),full_page=True)
+                first_line=page.locator("#dialogue").inner_text()
+                page.locator("#next-dialogue").press("Enter")
+                expect(page.locator("#dialogue")).not_to_have_text(first_line)
+                page.locator("#next-dialogue").press("Enter")
+                expect(page.locator("#next-dialogue")).to_be_hidden()
+                page.locator("#tab-board").press("Enter")
+        expect(page.locator("#order-name")).to_have_text("Все заказы выполнены")
+        expect(page.locator("#order")).to_be_disabled()
+        coins(page,62)
+        assert page.locator(".cell.locked").count()==0
+        page.reload()
+        coins(page,62)
+        expect(page.locator("#order-name")).to_have_text("Все заказы выполнены")
+        page.locator("#tab-room").press("Enter")
+        expect(page.locator("#room-scene")).to_have_attribute("data-stage","3")
+        page.screenshot(path=str(OUT / "campaign-complete-final.png"),full_page=True)
+    print("PASS full campaign via real UI: all six orders, three repairs, final balance 62, all cells unlocked, reload",flush=True)
+
+def pantry_flow(browser,url):
+    with game(browser,390,844,True,record_video=True) as page:
+        page.goto(url)
+        energy(page,60)
+        database="teahouse-garden"
+        original=stored_progress(page,database=database)
+        item=original["board"][0]
+        # A real old-content record, migration occurs on load and must preserve progress.
+        prior={k:v for k,v in original.items() if k!="pantry"}
+        prior["content"]="garden-1"
+        stored_progress(page,prior,database)
+        page.reload()
+        energy(page,60)
+        assert stored_progress(page,database=database)==original
+        cell(page,0).tap()
+        expect(cell(page,0)).to_have_class("cell selected")
+        page.locator("#pantry-open").tap()
+        expect(page.locator("#pantry-dialog")).to_be_visible()
+        expect(page.locator("#pantry-store")).to_be_enabled()
+        page.locator("#pantry-store").tap()
+        expect(page.locator("#pantry-summary")).to_have_text("1 из 6 мест занято")
+        expect(page.locator('[data-slot="0"]')).to_have_attribute("data-kind","leaf")
+        saved=stored_progress(page,database=database)
+        assert saved["pantry"][0]==item and saved["board"][0] is None
+        assert saved["nextId"]==original["nextId"] and saved["energy"]==original["energy"]
+        page.screenshot(path=str(OUT / "campaign-pantry-stored.png"),full_page=True)
+        page.locator("#pantry-close").tap()
+        page.reload()
+        expect(page.locator("#pantry-count")).to_have_text("1")
+        page.locator("#pantry-open").tap()
+        page.locator('[data-slot="0"]').tap()
+        expect(page.locator("#pantry-summary")).to_have_text("0 из 6 мест занято")
+        page.locator("#pantry-close").tap()
+        expect(cell(page,0)).to_have_attribute("data-kind","leaf")
+        restored=stored_progress(page,database=database)
+        assert restored["board"]==original["board"] and restored["pantry"]==original["pantry"]
+        # Explicit discard is separate from storage and cancellation is non-mutating.
+        cell(page,14).tap()
+        page.locator("#discard").tap()
+        expect(page.locator("#discard-dialog")).to_be_visible()
+        page.locator("#discard-cancel").tap()
+        expect(page.locator("#discard-dialog")).to_be_hidden()
+        assert stored_progress(page,database=database)==restored
+        page.locator("#discard").tap()
+        expect(page.locator("#discard-dialog")).to_be_visible()
+        page.screenshot(path=str(OUT / "campaign-discard-confirm.png"),full_page=True)
+        page.locator("#discard-confirm").tap()
+        expect(cell(page,14)).to_have_attribute("aria-label","15: Пусто")
+        post_discard=stored_progress(page,database=database)
+        assert post_discard["board"][14] is None and post_discard["pantry"]==restored["pantry"]
+        # Corrupt duplicate IDs across board and pantry must not overwrite the existing save.
+        bad={**post_discard,"pantry":[item,None,None,None,None,None]}
+        stored_progress(page,bad,database)
+        page.reload()
+        expect(page.locator("#app")).to_have_attribute("inert","")
+        expect(page.locator("#message")).to_contain_text("повреждено")
+        assert stored_progress(page,database=database)==bad
+    print("PASS pantry: persisted ID transfer, recall after reload, real garden-1 migration, independent discard cancel/confirm, duplicate-ID recovery",flush=True)
+
+def main():
+    OUT.mkdir(parents=True,exist_ok=True)
+    with serve() as url,sync_playwright() as playwright:
+        executable=os.getenv("CHROMIUM_PATH")
+        browser=playwright.chromium.launch(**({"executable_path":executable} if executable else {}))
+        try:
+            for args in [(320,720,False),(360,800,False),(390,844,True),(430,932,False),(768,1024,False)]:
+                campaign_cycle(browser,url,*args)
+            complete_campaign(browser,url)
+            pantry_flow(browser,url)
+        finally:
+            browser.close()
+
+if __name__=="__main__":
+    main()

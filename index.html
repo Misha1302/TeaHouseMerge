@@ -1,1 +1,51 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Чайный сад — архитектурный прототип</title><link rel="stylesheet" href="/style.css"></head><body><main><header><p class="eyebrow">АРХИТЕКТУРНЫЙ ПРОТОТИП</p><h1>Чайный сад</h1><p class="sub">Первый заказ в маленькой чайной</p></header><div id="app" inert><div class="hud"><div><span>Энергия</span><strong id="energy">—</strong></div><div><span>Монеты</span><strong id="coins">—</strong></div></div><section class="order-panel"><div><p class="eyebrow">ЗАКАЗ 01</p><h2>Чашка чая</h2><p id="order-state">Загрузка…</p></div><button id="order" disabled>Выдать · +12</button></section><div class="board-wrap"><div id="board" aria-label="Игровое поле"></div></div><button id="generate" class="primary" disabled>Собрать чай · −1 энергия</button><p class="hint">Перетащите одинаковые предметы друг на друга или выберите две клетки.</p></div><p id="message" role="status" aria-live="polite"></p><footer>Тестовые предметы, экономика и оформление. Не финальная игра.</footer></main><script type="module" src="/presentation/main.js"></script></body></html>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#193930"><title>Чайный сад</title>
+<link rel="stylesheet" href="/art/items.css"><link rel="stylesheet" href="/style.css">
+</head><body>
+<main>
+<header class="mast">
+  <div class="topline"><span class="seal" aria-hidden="true">茶</span><div class="resources">
+    <span class="resource" aria-label="Энергия"><i class="bolt" aria-hidden="true"></i><b id="energy">…</b></span>
+    <span class="resource" aria-label="Монеты"><i class="coin" aria-hidden="true"></i><b id="coins">…</b></span>
+  </div></div>
+  <h1>Чайный сад</h1>
+  <p id="message" role="status" aria-live="polite"></p>
+</header>
+<div id="app" inert>
+<section id="board-view">
+  <div class="order-panel"><div class="portrait" aria-hidden="true"></div>
+  <div class="order-copy"><div class="caption">Гость · <span id="order-guest"></span></div><h2 id="order-name">Заказ</h2><span id="order-state"></span></div>
+  <div class="order-action"><div id="order-items"></div><button id="order" disabled>Выдать</button></div></div>
+  <div class="play">
+    <div class="board-title"><h2>Чайный стол</h2><span>Заказ <b id="order-progress"></b></span></div>
+    <div class="board-frame"><div id="board" aria-label="Игровое поле"></div></div>
+    <div class="makers">
+      <button id="generate" disabled><span class="item-art" data-art="basket"></span><span>Собрать чай<small>1 энергия</small></span></button>
+      <button id="generate-secondary" disabled><span class="item-art" data-art="steamer"></span><span>Замесить тесто<small>1 энергия</small></span></button>
+    </div>
+    <div class="guide"><p id="hint"></p><button id="pantry-open" aria-haspopup="dialog">Кладовая <span id="pantry-count">0</span></button><button id="discard" disabled>Удалить</button></div>
+  </div>
+</section>
+<section id="room-view" hidden>
+  <div id="room-scene" data-stage="0"><div class="scene-title"><div class="caption">Восстановление · <span id="room-progress"></span></div><h2 id="room-name"></h2></div></div>
+  <div class="story"><div class="story-face" aria-hidden="true"></div><p id="dialogue"></p><button id="next-dialogue" hidden>Дальше</button></div>
+  <div class="repair-bar"><button id="repair" disabled>Восстановить</button><span id="repair-cost"></span></div>
+</section>
+<dialog id="pantry-dialog" aria-labelledby="pantry-title">
+  <div class="pantry-head"><div><h2 id="pantry-title">Кладовая</h2><p id="pantry-summary"></p></div><button id="pantry-close" type="button" aria-label="Закрыть кладовую">Закрыть</button></div>
+  <div id="pantry-slots" aria-label="Места хранения"></div>
+  <p class="pantry-hint">Нажмите на сохранённый предмет, чтобы вернуть его на чайный стол.</p>
+  <button id="pantry-store" type="button" disabled>Убрать выбранный предмет</button>
+  <p id="pantry-message" role="status" aria-live="polite"></p>
+</dialog>
+<dialog id="discard-dialog" aria-labelledby="discard-title">
+  <h2 id="discard-title">Удалить предмет?</h2><p id="discard-question"></p>
+  <p>Это действие нельзя отменить. Предмет можно вместо этого сохранить в кладовой.</p>
+  <div class="discard-actions"><button id="discard-cancel" type="button">Отмена</button><button id="discard-confirm" type="button">Удалить</button></div>
+</dialog>
+<nav aria-label="Игровые экраны"><button id="tab-board" aria-pressed="true"><i class="nav-grid"></i>Чайный стол</button><button id="tab-room" aria-pressed="false"><i class="nav-room"></i>Чайная</button></nav>
+</div></main>
+<script type="module" src="/presentation/main.js"></script>
+</body></html>

@@ -11,7 +11,7 @@
 main{max-width:1060px;margin:auto;padding:24px clamp(14px,4vw,48px) 72px}header{border-bottom:1px solid var(--line);padding:0 0 24px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.12}h1{font-size:clamp(34px,6vw,52px);margin:12px 0}h2{font-size:30px;margin:0 0 12px}p{margin:0 0 12px}.kicker,.meta{color:var(--muted);font-size:13px}a{color:#325d4c}a:focus-visible,label:focus-within{outline:2px solid #325d4c;outline-offset:4px}section{margin:36px 0}
 fieldset{border:0;padding:0;margin:0 0 16px;display:flex;gap:12px;flex-wrap:wrap}fieldset legend{margin-bottom:8px;color:var(--muted)}label{display:flex;gap:6px;align-items:center;min-height:44px;cursor:pointer;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:4px 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:10px;list-style:none;margin:0;padding:0}.grid li{padding:8px;min-width:0;text-align:center;border:1px solid #d6c49e;border-radius:12px;background:#f2e2bf;display:grid;justify-items:center;align-content:start;gap:6px;min-height:125px}.grid small{font-size:12px;color:var(--ink)}.item-art{width:96px;max-width:100%;height:auto}.items:has(#small:checked) .item-art{width:44px}.items:has(#large:checked) .item-art{width:160px}.items:has(#large:checked) .grid{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.items:has(#small:checked) .grid li{min-height:85px}
-figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}figure img{display:block;width:100%;height:auto}figcaption{padding:10px 13px}.portraits,.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.portraits figure img{aspect-ratio:1;object-fit:cover}.rooms figure img{aspect-ratio:2/3;object-fit:cover}.note{background:var(--paper);padding:16px;border-radius:12px;border:1px solid var(--line)}
+figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}figure img{display:block;width:100%;height:auto}figcaption{padding:10px 13px}.portraits,.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.portraits figure img{aspect-ratio:1;object-fit:cover}.rooms figure img{aspect-ratio:2/3;object-fit:cover}.motion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.motion-card{display:grid;align-content:start;gap:8px;padding:12px;background:#f6ead0;border:1px solid var(--line);border-radius:12px}.motion-sample{display:grid;place-items:center;min-height:90px;border-radius:6px;background:#f0d9aa;text-align:center;overflow:hidden}.motion-sample .item-art{width:72px}.motion-sample[data-preview="hud"]{background:#254b3b;color:#fff1cf;font:700 26px Georgia,serif}.motion-sample[data-preview="repair"]{background:#514932 url(/art/room3.webp) center 44%/cover;color:#fff5d8;text-shadow:0 1px 3px #122a20}.motion-card button{min-height:44px;border:1px solid #45664b;border-radius:8px;background:#315541;color:#fff4d8;font:inherit;cursor:pointer}.motion-card button:focus-visible{outline:3px solid #ae5934;outline-offset:2px}.note{background:var(--paper);padding:16px;border-radius:12px;border:1px solid var(--line)}
 </style>
 </head>
 <body><main>
@@ -44,5 +44,21 @@ figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radi
 <figure><img src="/art/room3.webp" alt="Восстановленная чайная"><figcaption>3 · Восстановлено</figcaption></figure>
 </div></section>
 <section aria-labelledby="table-title"><h2 id="table-title">Игровой стол</h2><p>Оригинальная деревянная рамка и текстура игрового поля.</p><figure style="max-width:420px"><img src="/art/table.webp" alt="Светлый деревянный игровой стол с рамкой и цветочными уголками"><figcaption>Тёплое дерево и ботанический орнамент</figcaption></figure></section>
+<section aria-labelledby="motion-title"><h2 id="motion-title">Живая обратная связь</h2><p>В игре эти эффекты следуют только после сохранённого действия. Здесь их можно повторить отдельно, без изменения прогресса. При системной настройке уменьшенного движения анимация не запускается.</p>
+<div class="motion-grid">
+<div class="motion-card"><div class="motion-sample"><span class="item-art" data-art="cup" data-preview="spawn" aria-hidden="true"></span></div><button data-play="spawn" type="button">Создание</button></div>
+<div class="motion-card"><div class="motion-sample" data-preview="reward">✓ Заказ выполнен</div><button data-play="reward" type="button">Награда</button></div>
+<div class="motion-card"><div class="motion-sample" data-preview="hud">+12</div><button data-play="hud" type="button">Ресурсы</button></div>
+<div class="motion-card"><div class="motion-sample" data-preview="unlock">Новая клетка</div><button data-play="unlock" type="button">Открытие</button></div>
+<div class="motion-card"><div class="motion-sample" data-preview="repair">Чайная обновлена</div><button data-play="repair" type="button">Ремонт</button></div>
+<div class="motion-card"><div class="motion-sample" data-preview="dialogue">Добро пожаловать!</div><button data-play="dialogue" type="button">Диалог</button></div>
+</div><p id="motion-status" role="status" aria-live="polite" class="meta"></p></section>
 <footer class="note"><strong>Происхождение и проверка</strong><p>Все иллюстрации созданы для проекта; правовая оценка и принятие владельцем ещё не завершены. <a href="/art/manifest.json">Манифест происхождения и контрольных сумм</a>.</p></footer>
-</main></body></html>
+</main><script type="module">
+import {playFeedback} from '/presentation/feedback.js';
+for (const button of document.querySelectorAll('[data-play]')) button.addEventListener('click', () => {
+  const kind = button.dataset.play;
+  playFeedback(document.querySelector(`[data-preview="${kind}"]`), kind);
+  document.querySelector('#motion-status').textContent = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'Уменьшенное движение: эффект без анимации.' : 'Предпросмотр: ' + button.textContent;
+});
+</script></body></html>
