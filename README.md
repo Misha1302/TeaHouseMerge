@@ -2,6 +2,8 @@
 
 Independent code-first 2D game project, targeted behavioral equivalence to Merge Teahouse using original content. The playable visual candidate includes an original illustrated two-chain campaign and a restored tea shop. Owner art approval, full campaign and release gates are open. No Unity. Phaser + React, PixiJS + React and DOM share the synthetic fixture, reducer, Session and IndexedDB SavePort. The renderer experiment has its own entry point. The first illustrated chapter uses DOM. ADR-001 retains Phaser + React as the reversible option for heavier world scenes; the physical-device gate is open.
 
+[Играбельный визуальный кандидат: реальные экраны, видео и решение владельца](docs/visual-audit/review-cee6249/OWNER_RU.md).
+
 ## Run locally
 
 Use Node 22.16.0 (see `.nvmrc`). TypeScript and renderer dependencies are pinned in the npm lockfile.

@@ -1,0 +1,117 @@
+{
+  "revision": "cee624918a15e651665262f30f533ffa5f37ff0f",
+  "browser": "158.0.8127.88",
+  "scope": "Desktop Chromium raster; cold page contexts on loopback; diagnostic paint timings, no physical-device claim",
+  "results": [
+    {
+      "viewport": [
+        320,
+        740
+      ],
+      "file": "board-320-dpr3.png",
+      "sha256": "4047e2209cc563bac25d2128f2bd3df9072dcdb1c35b7c6419342661f9483fe3",
+      "dpr": 3,
+      "cellDevicePixels": 124.40625,
+      "decoded": [
+        {
+          "asset": "/art/room3.webp",
+          "pixels": [
+            800,
+            1200
+          ],
+          "bytes": 247188
+        },
+        {
+          "asset": "/art/host.webp",
+          "pixels": [
+            384,
+            384
+          ],
+          "bytes": 41634
+        },
+        {
+          "asset": "/art/table.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 57804
+        },
+        {
+          "asset": "/art/items.webp",
+          "pixels": [
+            1024,
+            768
+          ],
+          "bytes": 784268
+        }
+      ],
+      "encodedResourceBytes": 1210575,
+      "paints": [
+        {
+          "name": "first-paint",
+          "ms": 276
+        },
+        {
+          "name": "first-contentful-paint",
+          "ms": 276
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "file": "board-390-dpr2.png",
+      "sha256": "212c2e47c6081998fdaae2840fb6c54fbe6fde70bf3a084785589cce8ea00489",
+      "dpr": 2,
+      "cellDevicePixels": 102.8125,
+      "decoded": [
+        {
+          "asset": "/art/room3.webp",
+          "pixels": [
+            800,
+            1200
+          ],
+          "bytes": 247188
+        },
+        {
+          "asset": "/art/host.webp",
+          "pixels": [
+            384,
+            384
+          ],
+          "bytes": 41634
+        },
+        {
+          "asset": "/art/table.webp",
+          "pixels": [
+            720,
+            720
+          ],
+          "bytes": 57804
+        },
+        {
+          "asset": "/art/items.webp",
+          "pixels": [
+            1024,
+            768
+          ],
+          "bytes": 784268
+        }
+      ],
+      "encodedResourceBytes": 1210575,
+      "paints": [
+        {
+          "name": "first-paint",
+          "ms": 188
+        },
+        {
+          "name": "first-contentful-paint",
+          "ms": 188
+        }
+      ]
+    }
+  ]
+}

@@ -352,7 +352,7 @@
       ],
       "contract": "Сцена с изометрической композицией, depth sorting, slots и variants; три варианта мебели там, где подтверждено; preview и сохранение выбора, camera/long press по R07. Нет потери ранее earned decor.",
       "acceptance": "Given unlocked slot with variants, when choose/confirm/change and reload, then совпадают variant/placement и cost policy; invalid overlap rejected.",
-      "product_status": "PLANNED",
+      "product_status": "PARTIAL",
       "spike_status": "PLANNED",
       "verification": "PLANNED: scenario in acceptance",
       "blocker": "reference/implementation/owner approval as applicable",
@@ -1207,8 +1207,8 @@
       "verification": "PLANNED: R01–R08 / scenario in acceptance",
       "status": "PARTIAL",
       "blocker": "Проверена самостоятельная первая глава. Полный каталог и параметры оригинальной версии требуют последующих исследований.",
-      "evidence_locator": "https://github.com/Misha1302/TeaHouseMerge/actions/runs/47459184790",
-      "tested_revision": "3af07c9318212bde45a0756f9718364091bd910c"
+      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
+      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
     },
     {
       "id": "T-FR-09",
@@ -1319,8 +1319,8 @@
       "verification": "PLANNED: scenario in acceptance",
       "status": "PARTIAL",
       "blocker": "Проверена самостоятельная первая глава. Полный каталог и параметры оригинальной версии требуют последующих исследований.",
-      "evidence_locator": "https://github.com/Misha1302/TeaHouseMerge/actions/runs/47459184790",
-      "tested_revision": "3af07c9318212bde45a0756f9718364091bd910c"
+      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
+      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
     },
     {
       "id": "T-FR-15",
@@ -1378,8 +1378,8 @@
       "verification": "PLANNED: scenario in acceptance",
       "status": "PARTIAL",
       "blocker": "Проверена самостоятельная первая глава. Полный каталог и параметры оригинальной версии требуют последующих исследований.",
-      "evidence_locator": "https://github.com/Misha1302/TeaHouseMerge/actions/runs/47459184790",
-      "tested_revision": "3af07c9318212bde45a0756f9718364091bd910c"
+      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
+      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
     },
     {
       "id": "T-FR-18",
@@ -1394,10 +1394,10 @@
       "deliverable": "Декорации и камера",
       "acceptance": "Given unlocked slot with variants, when choose/confirm/change and reload, then совпадают variant/placement и cost policy; invalid overlap rejected.",
       "verification": "PLANNED: scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null
+      "status": "PARTIAL",
+      "blocker": "Один настраиваемый прилавок, три варианта после второго ремонта. Свободное размещение, остальные комнаты и камера открыты.",
+      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
+      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
     },
     {
       "id": "T-FR-19",
@@ -1415,8 +1415,8 @@
       "verification": "PLANNED: scenario in acceptance",
       "status": "PARTIAL",
       "blocker": "Проверена самостоятельная первая глава. Полный каталог и параметры оригинальной версии требуют последующих исследований.",
-      "evidence_locator": "https://github.com/Misha1302/TeaHouseMerge/actions/runs/47459184790",
-      "tested_revision": "3af07c9318212bde45a0756f9718364091bd910c"
+      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
+      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
     },
     {
       "id": "T-FR-20",
@@ -1912,8 +1912,8 @@
         "NFR-14"
       ],
       "status": "PARTIAL",
-      "evidence_locator": "docs/visual-audit/review-5fbab81/REVIEW_RU.md",
-      "tested_revision": "5fbab81b54464429a0da8c4acd49c97f2d99231a",
+      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
+      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f",
       "id": "T-VISUAL-SLICE",
       "owner": "art/UX",
       "dependencies": [],
@@ -1928,8 +1928,8 @@
         "NFR-14"
       ],
       "status": "PARTIAL",
-      "evidence_locator": "docs/visual-audit/review-5fbab81/REVIEW_RU.md",
-      "tested_revision": "5fbab81b54464429a0da8c4acd49c97f2d99231a",
+      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
+      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f",
       "id": "T-VISUAL-GATE",
       "owner": "product/independent QA",
       "dependencies": [

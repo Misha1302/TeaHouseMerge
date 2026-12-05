@@ -1,0 +1,1985 @@
+[
+  {
+    "test": "early-touch-album",
+    "width": 320,
+    "status": "PASS"
+  },
+  {
+    "test": "stage2-decor-three-normal",
+    "width": 320,
+    "board_geometry": {
+      "doc": [
+        320,
+        740
+      ],
+      "vp": [
+        320,
+        740
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 125.796875,
+          "top": 0,
+          "right": 320,
+          "bottom": 125.796875,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 282,
+          "height": 44,
+          "top": 11,
+          "right": 301,
+          "bottom": 55,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 14.5,
+          "width": 38,
+          "height": 37,
+          "top": 14.5,
+          "right": 57,
+          "bottom": 51.5,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 83.734375,
+          "y": 11,
+          "width": 63.140625,
+          "height": 44,
+          "top": 11,
+          "right": 146.875,
+          "bottom": 55,
+          "left": 83.734375
+        },
+        ".resources": {
+          "x": 173.609375,
+          "y": 18,
+          "width": 127.375,
+          "height": 30,
+          "top": 18,
+          "right": 300.984375,
+          "bottom": 48,
+          "left": 173.609375
+        },
+        "#order-name": {
+          "x": 59,
+          "y": 148.796875,
+          "width": 113.0625,
+          "height": 37.78125,
+          "top": 148.796875,
+          "right": 172.0625,
+          "bottom": 186.578125,
+          "left": 59
+        },
+        "#order-items": {
+          "x": 178.0625,
+          "y": 158.1875,
+          "width": 25,
+          "height": 25,
+          "top": 158.1875,
+          "right": 203.0625,
+          "bottom": 183.1875,
+          "left": 178.0625
+        },
+        "#order": {
+          "x": 205.0625,
+          "y": 148.6875,
+          "width": 105.9375,
+          "height": 44,
+          "top": 148.6875,
+          "right": 311,
+          "bottom": 192.6875,
+          "left": 205.0625
+        },
+        "#board": {
+          "x": 16.59375,
+          "y": 265.578125,
+          "width": 286.8125,
+          "height": 286.84375,
+          "top": 265.578125,
+          "right": 303.40625,
+          "bottom": 552.421875,
+          "left": 16.59375
+        },
+        "#tab-room": {
+          "x": 163,
+          "y": 691,
+          "width": 145,
+          "height": 44,
+          "top": 691,
+          "right": 308,
+          "bottom": 735,
+          "left": 163
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "early-touch-album",
+    "width": 390,
+    "status": "PASS"
+  },
+  {
+    "test": "stage2-decor-three-normal",
+    "width": 390,
+    "board_geometry": {
+      "doc": [
+        390,
+        844
+      ],
+      "vp": [
+        390,
+        844
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 143.46875,
+          "top": 0,
+          "right": 390,
+          "bottom": 143.46875,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 352,
+          "height": 44,
+          "top": 11,
+          "right": 371,
+          "bottom": 55,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 14.5,
+          "width": 38,
+          "height": 37,
+          "top": 14.5,
+          "right": 57,
+          "bottom": 51.5,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 113.78125,
+          "y": 11,
+          "width": 73.0625,
+          "height": 44,
+          "top": 11,
+          "right": 186.84375,
+          "bottom": 55,
+          "left": 113.78125
+        },
+        ".resources": {
+          "x": 243.625,
+          "y": 18,
+          "width": 127.375,
+          "height": 30,
+          "top": 18,
+          "right": 371,
+          "bottom": 48,
+          "left": 243.625
+        },
+        "#order-name": {
+          "x": 84,
+          "y": 171.234375,
+          "width": 137.0625,
+          "height": 20.46875,
+          "top": 171.234375,
+          "right": 221.0625,
+          "bottom": 191.703125,
+          "left": 84
+        },
+        "#order-items": {
+          "x": 232.0625,
+          "y": 168.96875,
+          "width": 31,
+          "height": 31,
+          "top": 168.96875,
+          "right": 263.0625,
+          "bottom": 199.96875,
+          "left": 232.0625
+        },
+        "#order": {
+          "x": 268.0625,
+          "y": 162.46875,
+          "width": 105.9375,
+          "height": 44,
+          "top": 162.46875,
+          "right": 374,
+          "bottom": 206.46875,
+          "left": 268.0625
+        },
+        "#board": {
+          "x": 19.875,
+          "y": 276.65625,
+          "width": 350.25,
+          "height": 350.3125,
+          "top": 276.65625,
+          "right": 370.125,
+          "bottom": 626.96875,
+          "left": 19.875
+        },
+        "#tab-room": {
+          "x": 198,
+          "y": 795,
+          "width": 180,
+          "height": 44,
+          "top": 795,
+          "right": 378,
+          "bottom": 839,
+          "left": 198
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "header-and-150",
+    "width": 320,
+    "normal": {
+      "doc": [
+        320,
+        740
+      ],
+      "vp": [
+        320,
+        740
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 125.796875,
+          "top": 0,
+          "right": 320,
+          "bottom": 125.796875,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 282,
+          "height": 44,
+          "top": 11,
+          "right": 301,
+          "bottom": 55,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 14.5,
+          "width": 38,
+          "height": 37,
+          "top": 14.5,
+          "right": 57,
+          "bottom": 51.5,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 87.90625,
+          "y": 11,
+          "width": 63.140625,
+          "height": 44,
+          "top": 11,
+          "right": 151.046875,
+          "bottom": 55,
+          "left": 87.90625
+        },
+        ".resources": {
+          "x": 181.953125,
+          "y": 18,
+          "width": 119.03125,
+          "height": 30,
+          "top": 18,
+          "right": 300.984375,
+          "bottom": 48,
+          "left": 181.953125
+        },
+        "#order-name": {
+          "x": 59,
+          "y": 148.796875,
+          "width": 113.0625,
+          "height": 18.890625,
+          "top": 148.796875,
+          "right": 172.0625,
+          "bottom": 167.6875,
+          "left": 59
+        },
+        "#order-items": {
+          "x": 178.0625,
+          "y": 148.734375,
+          "width": 25,
+          "height": 25,
+          "top": 148.734375,
+          "right": 203.0625,
+          "bottom": 173.734375,
+          "left": 178.0625
+        },
+        "#order": {
+          "x": 205.0625,
+          "y": 139.234375,
+          "width": 105.9375,
+          "height": 44,
+          "top": 139.234375,
+          "right": 311,
+          "bottom": 183.234375,
+          "left": 205.0625
+        },
+        "#board": {
+          "x": 16.59375,
+          "y": 246.6875,
+          "width": 286.8125,
+          "height": 286.84375,
+          "top": 246.6875,
+          "right": 303.40625,
+          "bottom": 533.53125,
+          "left": 16.59375
+        },
+        "#tab-room": {
+          "x": 163,
+          "y": 691,
+          "width": 145,
+          "height": 44,
+          "top": 691,
+          "right": 308,
+          "bottom": 735,
+          "left": 163
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "enlarged": {
+      "doc": [
+        320,
+        897
+      ],
+      "vp": [
+        320,
+        740
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 125.796875,
+          "top": 0,
+          "right": 320,
+          "bottom": 125.796875,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 282,
+          "height": 51,
+          "top": 11,
+          "right": 301,
+          "bottom": 62,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 11,
+          "width": 49,
+          "height": 51,
+          "top": 11,
+          "right": 68,
+          "bottom": 62,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 75.375,
+          "y": 12.5,
+          "width": 86.703125,
+          "height": 48,
+          "top": 12.5,
+          "right": 162.078125,
+          "bottom": 60.5,
+          "left": 75.375
+        },
+        ".resources": {
+          "x": 169.453125,
+          "y": 17.5,
+          "width": 131.546875,
+          "height": 38,
+          "top": 17.5,
+          "right": 301,
+          "bottom": 55.5,
+          "left": 169.453125
+        },
+        "#order-name": {
+          "x": 59,
+          "y": 154.796875,
+          "width": 252,
+          "height": 28.34375,
+          "top": 154.796875,
+          "right": 311,
+          "bottom": 183.140625,
+          "left": 59
+        },
+        "#order-items": {
+          "x": 136.09375,
+          "y": 227.640625,
+          "width": 25,
+          "height": 25,
+          "top": 227.640625,
+          "right": 161.09375,
+          "bottom": 252.640625,
+          "left": 136.09375
+        },
+        "#order": {
+          "x": 163.09375,
+          "y": 218.140625,
+          "width": 147.90625,
+          "height": 44,
+          "top": 218.140625,
+          "right": 311,
+          "bottom": 262.140625,
+          "left": 163.09375
+        },
+        "#board": {
+          "x": 16.59375,
+          "y": 334.140625,
+          "width": 286.8125,
+          "height": 286.84375,
+          "top": 334.140625,
+          "right": 303.40625,
+          "bottom": 620.984375,
+          "left": 16.59375
+        },
+        "#tab-room": {
+          "x": 163,
+          "y": 844.46875,
+          "width": 145,
+          "height": 44,
+          "top": 844.46875,
+          "right": 308,
+          "bottom": 888.46875,
+          "left": 163
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "after": {
+      "doc": [
+        320,
+        872
+      ],
+      "vp": [
+        320,
+        740
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 149.375,
+          "top": 0,
+          "right": 320,
+          "bottom": 149.375,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 282,
+          "height": 51,
+          "top": 11,
+          "right": 301,
+          "bottom": 62,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 11,
+          "width": 49,
+          "height": 51,
+          "top": 11,
+          "right": 68,
+          "bottom": 62,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 69.109375,
+          "y": 12.5,
+          "width": 86.703125,
+          "height": 48,
+          "top": 12.5,
+          "right": 155.8125,
+          "bottom": 60.5,
+          "left": 69.109375
+        },
+        ".resources": {
+          "x": 156.921875,
+          "y": 17.5,
+          "width": 144.0625,
+          "height": 38,
+          "top": 17.5,
+          "right": 300.984375,
+          "bottom": 55.5,
+          "left": 156.921875
+        },
+        "#order-name": {
+          "x": 59,
+          "y": 178.375,
+          "width": 252,
+          "height": 28.34375,
+          "top": 178.375,
+          "right": 311,
+          "bottom": 206.71875,
+          "left": 59
+        },
+        "#order-items": {
+          "x": 136.09375,
+          "y": 251.21875,
+          "width": 25,
+          "height": 25,
+          "top": 251.21875,
+          "right": 161.09375,
+          "bottom": 276.21875,
+          "left": 136.09375
+        },
+        "#order": {
+          "x": 163.09375,
+          "y": 241.71875,
+          "width": 147.90625,
+          "height": 44,
+          "top": 241.71875,
+          "right": 311,
+          "bottom": 285.71875,
+          "left": 163.09375
+        },
+        "#board": {
+          "x": 16.59375,
+          "y": 357.71875,
+          "width": 286.8125,
+          "height": 286.84375,
+          "top": 357.71875,
+          "right": 303.40625,
+          "bottom": 644.5625,
+          "left": 16.59375
+        },
+        "#tab-room": {
+          "x": 163,
+          "y": 819.453125,
+          "width": 145,
+          "height": 44,
+          "top": 819.453125,
+          "right": 308,
+          "bottom": 863.453125,
+          "left": 163
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "header-and-150",
+    "width": 360,
+    "normal": {
+      "doc": [
+        360,
+        800
+      ],
+      "vp": [
+        360,
+        800
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 136,
+          "top": 0,
+          "right": 360,
+          "bottom": 136,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 322,
+          "height": 44,
+          "top": 11,
+          "right": 341,
+          "bottom": 55,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 14.5,
+          "width": 38,
+          "height": 37,
+          "top": 14.5,
+          "right": 57,
+          "bottom": 51.5,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 107.90625,
+          "y": 11,
+          "width": 63.140625,
+          "height": 44,
+          "top": 11,
+          "right": 171.046875,
+          "bottom": 55,
+          "left": 107.90625
+        },
+        ".resources": {
+          "x": 221.953125,
+          "y": 18,
+          "width": 119.03125,
+          "height": 30,
+          "top": 18,
+          "right": 340.984375,
+          "bottom": 48,
+          "left": 221.953125
+        },
+        "#order-name": {
+          "x": 59,
+          "y": 159,
+          "width": 153.0625,
+          "height": 18.890625,
+          "top": 159,
+          "right": 212.0625,
+          "bottom": 177.890625,
+          "left": 59
+        },
+        "#order-items": {
+          "x": 218.0625,
+          "y": 158.9375,
+          "width": 25,
+          "height": 25,
+          "top": 158.9375,
+          "right": 243.0625,
+          "bottom": 183.9375,
+          "left": 218.0625
+        },
+        "#order": {
+          "x": 245.0625,
+          "y": 149.4375,
+          "width": 105.9375,
+          "height": 44,
+          "top": 149.4375,
+          "right": 351,
+          "bottom": 193.4375,
+          "left": 245.0625
+        },
+        "#board": {
+          "x": 18.34375,
+          "y": 257.4375,
+          "width": 323.3125,
+          "height": 323.3125,
+          "top": 257.4375,
+          "right": 341.65625,
+          "bottom": 580.75,
+          "left": 18.34375
+        },
+        "#tab-room": {
+          "x": 183,
+          "y": 751,
+          "width": 165,
+          "height": 44,
+          "top": 751,
+          "right": 348,
+          "bottom": 795,
+          "left": 183
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "enlarged": {
+      "doc": [
+        360,
+        917
+      ],
+      "vp": [
+        360,
+        800
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 136,
+          "top": 0,
+          "right": 360,
+          "bottom": 136,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 322,
+          "height": 51,
+          "top": 11,
+          "right": 341,
+          "bottom": 62,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 11,
+          "width": 49,
+          "height": 51,
+          "top": 11,
+          "right": 68,
+          "bottom": 62,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 95.375,
+          "y": 12.5,
+          "width": 86.703125,
+          "height": 48,
+          "top": 12.5,
+          "right": 182.078125,
+          "bottom": 60.5,
+          "left": 95.375
+        },
+        ".resources": {
+          "x": 209.453125,
+          "y": 17.5,
+          "width": 131.546875,
+          "height": 38,
+          "top": 17.5,
+          "right": 341,
+          "bottom": 55.5,
+          "left": 209.453125
+        },
+        "#order-name": {
+          "x": 59,
+          "y": 165,
+          "width": 111.09375,
+          "height": 56.6875,
+          "top": 165,
+          "right": 170.09375,
+          "bottom": 221.6875,
+          "left": 59
+        },
+        "#order-items": {
+          "x": 176.09375,
+          "y": 198.34375,
+          "width": 25,
+          "height": 25,
+          "top": 198.34375,
+          "right": 201.09375,
+          "bottom": 223.34375,
+          "left": 176.09375
+        },
+        "#order": {
+          "x": 203.09375,
+          "y": 188.84375,
+          "width": 147.90625,
+          "height": 44,
+          "top": 188.84375,
+          "right": 351,
+          "bottom": 232.84375,
+          "left": 203.09375
+        },
+        "#board": {
+          "x": 18.34375,
+          "y": 349.234375,
+          "width": 323.3125,
+          "height": 323.3125,
+          "top": 349.234375,
+          "right": 341.65625,
+          "bottom": 672.546875,
+          "left": 18.34375
+        },
+        "#tab-room": {
+          "x": 183,
+          "y": 868.28125,
+          "width": 165,
+          "height": 44,
+          "top": 868.28125,
+          "right": 348,
+          "bottom": 912.28125,
+          "left": 183
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "after": {
+      "doc": [
+        360,
+        876
+      ],
+      "vp": [
+        360,
+        800
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 136,
+          "top": 0,
+          "right": 360,
+          "bottom": 136,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 322,
+          "height": 51,
+          "top": 11,
+          "right": 341,
+          "bottom": 62,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 11,
+          "width": 49,
+          "height": 51,
+          "top": 11,
+          "right": 68,
+          "bottom": 62,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 89.109375,
+          "y": 12.5,
+          "width": 86.703125,
+          "height": 48,
+          "top": 12.5,
+          "right": 175.8125,
+          "bottom": 60.5,
+          "left": 89.109375
+        },
+        ".resources": {
+          "x": 196.921875,
+          "y": 17.5,
+          "width": 144.0625,
+          "height": 38,
+          "top": 17.5,
+          "right": 340.984375,
+          "bottom": 55.5,
+          "left": 196.921875
+        },
+        "#order-name": {
+          "x": 59,
+          "y": 165,
+          "width": 111.09375,
+          "height": 56.6875,
+          "top": 165,
+          "right": 170.09375,
+          "bottom": 221.6875,
+          "left": 59
+        },
+        "#order-items": {
+          "x": 176.09375,
+          "y": 198.34375,
+          "width": 25,
+          "height": 25,
+          "top": 198.34375,
+          "right": 201.09375,
+          "bottom": 223.34375,
+          "left": 176.09375
+        },
+        "#order": {
+          "x": 203.09375,
+          "y": 188.84375,
+          "width": 147.90625,
+          "height": 44,
+          "top": 188.84375,
+          "right": 351,
+          "bottom": 232.84375,
+          "left": 203.09375
+        },
+        "#board": {
+          "x": 18.34375,
+          "y": 349.234375,
+          "width": 323.3125,
+          "height": 323.3125,
+          "top": 349.234375,
+          "right": 341.65625,
+          "bottom": 672.546875,
+          "left": 18.34375
+        },
+        "#tab-room": {
+          "x": 183,
+          "y": 827.09375,
+          "width": 165,
+          "height": 44,
+          "top": 827.09375,
+          "right": 348,
+          "bottom": 871.09375,
+          "left": 183
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "header-and-150",
+    "width": 390,
+    "normal": {
+      "doc": [
+        390,
+        844
+      ],
+      "vp": [
+        390,
+        844
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 143.46875,
+          "top": 0,
+          "right": 390,
+          "bottom": 143.46875,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 352,
+          "height": 44,
+          "top": 11,
+          "right": 371,
+          "bottom": 55,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 14.5,
+          "width": 38,
+          "height": 37,
+          "top": 14.5,
+          "right": 57,
+          "bottom": 51.5,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 117.953125,
+          "y": 11,
+          "width": 73.0625,
+          "height": 44,
+          "top": 11,
+          "right": 191.015625,
+          "bottom": 55,
+          "left": 117.953125
+        },
+        ".resources": {
+          "x": 251.96875,
+          "y": 18,
+          "width": 119.03125,
+          "height": 30,
+          "top": 18,
+          "right": 371,
+          "bottom": 48,
+          "left": 251.96875
+        },
+        "#order-name": {
+          "x": 84,
+          "y": 171.234375,
+          "width": 137.0625,
+          "height": 20.46875,
+          "top": 171.234375,
+          "right": 221.0625,
+          "bottom": 191.703125,
+          "left": 84
+        },
+        "#order-items": {
+          "x": 232.0625,
+          "y": 168.96875,
+          "width": 31,
+          "height": 31,
+          "top": 168.96875,
+          "right": 263.0625,
+          "bottom": 199.96875,
+          "left": 232.0625
+        },
+        "#order": {
+          "x": 268.0625,
+          "y": 162.46875,
+          "width": 105.9375,
+          "height": 44,
+          "top": 162.46875,
+          "right": 374,
+          "bottom": 206.46875,
+          "left": 268.0625
+        },
+        "#board": {
+          "x": 19.875,
+          "y": 276.65625,
+          "width": 350.25,
+          "height": 350.3125,
+          "top": 276.65625,
+          "right": 370.125,
+          "bottom": 626.96875,
+          "left": 19.875
+        },
+        "#tab-room": {
+          "x": 198,
+          "y": 795,
+          "width": 180,
+          "height": 44,
+          "top": 795,
+          "right": 378,
+          "bottom": 839,
+          "left": 198
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "enlarged": {
+      "doc": [
+        390,
+        960
+      ],
+      "vp": [
+        390,
+        844
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 143.46875,
+          "top": 0,
+          "right": 390,
+          "bottom": 143.46875,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 352,
+          "height": 52,
+          "top": 11,
+          "right": 371,
+          "bottom": 63,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 11.5,
+          "width": 49,
+          "height": 51,
+          "top": 11.5,
+          "right": 68,
+          "bottom": 62.5,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 104.421875,
+          "y": 11,
+          "width": 98.59375,
+          "height": 52,
+          "top": 11,
+          "right": 203.015625,
+          "bottom": 63,
+          "left": 104.421875
+        },
+        ".resources": {
+          "x": 239.4375,
+          "y": 18,
+          "width": 131.546875,
+          "height": 38,
+          "top": 18,
+          "right": 370.984375,
+          "bottom": 56,
+          "left": 239.4375
+        },
+        "#order-name": {
+          "x": 84,
+          "y": 172.46875,
+          "width": 290,
+          "height": 30.703125,
+          "top": 172.46875,
+          "right": 374,
+          "bottom": 203.171875,
+          "left": 84
+        },
+        "#order-items": {
+          "x": 190.09375,
+          "y": 249.671875,
+          "width": 31,
+          "height": 31,
+          "top": 249.671875,
+          "right": 221.09375,
+          "bottom": 280.671875,
+          "left": 190.09375
+        },
+        "#order": {
+          "x": 226.09375,
+          "y": 243.171875,
+          "width": 147.90625,
+          "height": 44,
+          "top": 243.171875,
+          "right": 374,
+          "bottom": 287.171875,
+          "left": 226.09375
+        },
+        "#board": {
+          "x": 19.875,
+          "y": 360.359375,
+          "width": 350.25,
+          "height": 350.3125,
+          "top": 360.359375,
+          "right": 370.125,
+          "bottom": 710.671875,
+          "left": 19.875
+        },
+        "#tab-room": {
+          "x": 198,
+          "y": 911.046875,
+          "width": 180,
+          "height": 44,
+          "top": 911.046875,
+          "right": 378,
+          "bottom": 955.046875,
+          "left": 198
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "after": {
+      "doc": [
+        390,
+        919
+      ],
+      "vp": [
+        390,
+        844
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 143.46875,
+          "top": 0,
+          "right": 390,
+          "bottom": 143.46875,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 352,
+          "height": 52,
+          "top": 11,
+          "right": 371,
+          "bottom": 63,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 11.5,
+          "width": 49,
+          "height": 51,
+          "top": 11.5,
+          "right": 68,
+          "bottom": 62.5,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 98.171875,
+          "y": 11,
+          "width": 98.59375,
+          "height": 52,
+          "top": 11,
+          "right": 196.765625,
+          "bottom": 63,
+          "left": 98.171875
+        },
+        ".resources": {
+          "x": 226.9375,
+          "y": 18,
+          "width": 144.0625,
+          "height": 38,
+          "top": 18,
+          "right": 371,
+          "bottom": 56,
+          "left": 226.9375
+        },
+        "#order-name": {
+          "x": 84,
+          "y": 172.46875,
+          "width": 290,
+          "height": 30.703125,
+          "top": 172.46875,
+          "right": 374,
+          "bottom": 203.171875,
+          "left": 84
+        },
+        "#order-items": {
+          "x": 190.09375,
+          "y": 249.671875,
+          "width": 31,
+          "height": 31,
+          "top": 249.671875,
+          "right": 221.09375,
+          "bottom": 280.671875,
+          "left": 190.09375
+        },
+        "#order": {
+          "x": 226.09375,
+          "y": 243.171875,
+          "width": 147.90625,
+          "height": 44,
+          "top": 243.171875,
+          "right": 374,
+          "bottom": 287.171875,
+          "left": 226.09375
+        },
+        "#board": {
+          "x": 19.875,
+          "y": 360.359375,
+          "width": 350.25,
+          "height": 350.3125,
+          "top": 360.359375,
+          "right": 370.125,
+          "bottom": 710.671875,
+          "left": 19.875
+        },
+        "#tab-room": {
+          "x": 198,
+          "y": 869.859375,
+          "width": 180,
+          "height": 44,
+          "top": 869.859375,
+          "right": 378,
+          "bottom": 913.859375,
+          "left": 198
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "header-and-150",
+    "width": 430,
+    "normal": {
+      "doc": [
+        430,
+        932
+      ],
+      "vp": [
+        430,
+        932
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 430,
+          "height": 154,
+          "top": 0,
+          "right": 430,
+          "bottom": 154,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 392,
+          "height": 44,
+          "top": 11,
+          "right": 411,
+          "bottom": 55,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 14.5,
+          "width": 38,
+          "height": 37,
+          "top": 14.5,
+          "right": 57,
+          "bottom": 51.5,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 137.953125,
+          "y": 11,
+          "width": 73.0625,
+          "height": 44,
+          "top": 11,
+          "right": 211.015625,
+          "bottom": 55,
+          "left": 137.953125
+        },
+        ".resources": {
+          "x": 291.96875,
+          "y": 18,
+          "width": 119.03125,
+          "height": 30,
+          "top": 18,
+          "right": 411,
+          "bottom": 48,
+          "left": 291.96875
+        },
+        "#order-name": {
+          "x": 84,
+          "y": 180.71875,
+          "width": 177.0625,
+          "height": 22.5625,
+          "top": 180.71875,
+          "right": 261.0625,
+          "bottom": 203.28125,
+          "left": 84
+        },
+        "#order-items": {
+          "x": 272.0625,
+          "y": 179.5,
+          "width": 31,
+          "height": 31,
+          "top": 179.5,
+          "right": 303.0625,
+          "bottom": 210.5,
+          "left": 272.0625
+        },
+        "#order": {
+          "x": 308.0625,
+          "y": 173,
+          "width": 105.9375,
+          "height": 44,
+          "top": 173,
+          "right": 414,
+          "bottom": 217,
+          "left": 308.0625
+        },
+        "#board": {
+          "x": 21.90625,
+          "y": 288.015625,
+          "width": 386.1875,
+          "height": 386.21875,
+          "top": 288.015625,
+          "right": 408.09375,
+          "bottom": 674.234375,
+          "left": 21.90625
+        },
+        "#tab-room": {
+          "x": 218,
+          "y": 883,
+          "width": 200,
+          "height": 44,
+          "top": 883,
+          "right": 418,
+          "bottom": 927,
+          "left": 218
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "enlarged": {
+      "doc": [
+        430,
+        992
+      ],
+      "vp": [
+        430,
+        932
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 430,
+          "height": 154,
+          "top": 0,
+          "right": 430,
+          "bottom": 154,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 392,
+          "height": 52,
+          "top": 11,
+          "right": 411,
+          "bottom": 63,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 11.5,
+          "width": 49,
+          "height": 51,
+          "top": 11.5,
+          "right": 68,
+          "bottom": 62.5,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 124.421875,
+          "y": 11,
+          "width": 98.59375,
+          "height": 52,
+          "top": 11,
+          "right": 223.015625,
+          "bottom": 63,
+          "left": 124.421875
+        },
+        ".resources": {
+          "x": 279.4375,
+          "y": 18,
+          "width": 131.546875,
+          "height": 38,
+          "top": 18,
+          "right": 410.984375,
+          "bottom": 56,
+          "left": 279.4375
+        },
+        "#order-name": {
+          "x": 84,
+          "y": 183,
+          "width": 135.09375,
+          "height": 67.71875,
+          "top": 183,
+          "right": 219.09375,
+          "bottom": 250.71875,
+          "left": 84
+        },
+        "#order-items": {
+          "x": 230.09375,
+          "y": 218.859375,
+          "width": 31,
+          "height": 31,
+          "top": 218.859375,
+          "right": 261.09375,
+          "bottom": 249.859375,
+          "left": 230.09375
+        },
+        "#order": {
+          "x": 266.09375,
+          "y": 212.359375,
+          "width": 147.90625,
+          "height": 44,
+          "top": 212.359375,
+          "right": 414,
+          "bottom": 256.359375,
+          "left": 266.09375
+        },
+        "#board": {
+          "x": 21.90625,
+          "y": 379.734375,
+          "width": 386.1875,
+          "height": 386.21875,
+          "top": 379.734375,
+          "right": 408.09375,
+          "bottom": 765.953125,
+          "left": 21.90625
+        },
+        "#tab-room": {
+          "x": 218,
+          "y": 942.859375,
+          "width": 200,
+          "height": 44,
+          "top": 942.859375,
+          "right": 418,
+          "bottom": 986.859375,
+          "left": 218
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "after": {
+      "doc": [
+        430,
+        949
+      ],
+      "vp": [
+        430,
+        932
+      ],
+      "rects": {
+        ".mast": {
+          "x": 0,
+          "y": 0,
+          "width": 430,
+          "height": 154,
+          "top": 0,
+          "right": 430,
+          "bottom": 154,
+          "left": 0
+        },
+        ".topline": {
+          "x": 19,
+          "y": 11,
+          "width": 392,
+          "height": 52,
+          "top": 11,
+          "right": 411,
+          "bottom": 63,
+          "left": 19
+        },
+        ".seal": {
+          "x": 19,
+          "y": 11.5,
+          "width": 49,
+          "height": 51,
+          "top": 11.5,
+          "right": 68,
+          "bottom": 62.5,
+          "left": 19
+        },
+        "#collection-open": {
+          "x": 118.171875,
+          "y": 11,
+          "width": 98.59375,
+          "height": 52,
+          "top": 11,
+          "right": 216.765625,
+          "bottom": 63,
+          "left": 118.171875
+        },
+        ".resources": {
+          "x": 266.9375,
+          "y": 18,
+          "width": 144.0625,
+          "height": 38,
+          "top": 18,
+          "right": 411,
+          "bottom": 56,
+          "left": 266.9375
+        },
+        "#order-name": {
+          "x": 84,
+          "y": 183,
+          "width": 135.09375,
+          "height": 67.71875,
+          "top": 183,
+          "right": 219.09375,
+          "bottom": 250.71875,
+          "left": 84
+        },
+        "#order-items": {
+          "x": 230.09375,
+          "y": 205.859375,
+          "width": 31,
+          "height": 31,
+          "top": 205.859375,
+          "right": 261.09375,
+          "bottom": 236.859375,
+          "left": 230.09375
+        },
+        "#order": {
+          "x": 266.09375,
+          "y": 199.359375,
+          "width": 147.90625,
+          "height": 44,
+          "top": 199.359375,
+          "right": 414,
+          "bottom": 243.359375,
+          "left": 266.09375
+        },
+        "#board": {
+          "x": 21.90625,
+          "y": 353.734375,
+          "width": 386.1875,
+          "height": 386.21875,
+          "top": 353.734375,
+          "right": 408.09375,
+          "bottom": 739.953125,
+          "left": 21.90625
+        },
+        "#tab-room": {
+          "x": 218,
+          "y": 899.96875,
+          "width": 200,
+          "height": 44,
+          "top": 899.96875,
+          "right": 418,
+          "bottom": 943.96875,
+          "left": 218
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "status": "PASS"
+  },
+  {
+    "test": "header-and-150",
+    "width": 768,
+    "normal": {
+      "doc": [
+        768,
+        1024
+      ],
+      "vp": [
+        768,
+        1024
+      ],
+      "rects": {
+        ".mast": {
+          "x": 126,
+          "y": 0,
+          "width": 516,
+          "height": 170,
+          "top": 0,
+          "right": 642,
+          "bottom": 170,
+          "left": 126
+        },
+        ".topline": {
+          "x": 145,
+          "y": 11,
+          "width": 478,
+          "height": 44,
+          "top": 11,
+          "right": 623,
+          "bottom": 55,
+          "left": 145
+        },
+        ".seal": {
+          "x": 145,
+          "y": 14.5,
+          "width": 38,
+          "height": 37,
+          "top": 14.5,
+          "right": 183,
+          "bottom": 51.5,
+          "left": 145
+        },
+        "#collection-open": {
+          "x": 306.953125,
+          "y": 11,
+          "width": 73.0625,
+          "height": 44,
+          "top": 11,
+          "right": 380.015625,
+          "bottom": 55,
+          "left": 306.953125
+        },
+        ".resources": {
+          "x": 503.96875,
+          "y": 18,
+          "width": 119.03125,
+          "height": 30,
+          "top": 18,
+          "right": 623,
+          "bottom": 48,
+          "left": 503.96875
+        },
+        "#order-name": {
+          "x": 210,
+          "y": 194.875,
+          "width": 263.0625,
+          "height": 26.25,
+          "top": 194.875,
+          "right": 473.0625,
+          "bottom": 221.125,
+          "left": 210
+        },
+        "#order-items": {
+          "x": 484.0625,
+          "y": 195.5,
+          "width": 31,
+          "height": 31,
+          "top": 195.5,
+          "right": 515.0625,
+          "bottom": 226.5,
+          "left": 484.0625
+        },
+        "#order": {
+          "x": 520.0625,
+          "y": 189,
+          "width": 105.9375,
+          "height": 44,
+          "top": 189,
+          "right": 626,
+          "bottom": 233,
+          "left": 520.0625
+        },
+        "#board": {
+          "x": 152,
+          "y": 311,
+          "width": 464,
+          "height": 464.03125,
+          "top": 311,
+          "right": 616,
+          "bottom": 775.03125,
+          "left": 152
+        },
+        "#tab-room": {
+          "x": 387,
+          "y": 975,
+          "width": 243,
+          "height": 44,
+          "top": 975,
+          "right": 630,
+          "bottom": 1019,
+          "left": 387
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "enlarged": {
+      "doc": [
+        768,
+        1025
+      ],
+      "vp": [
+        768,
+        1024
+      ],
+      "rects": {
+        ".mast": {
+          "x": 126,
+          "y": 0,
+          "width": 516,
+          "height": 170,
+          "top": 0,
+          "right": 642,
+          "bottom": 170,
+          "left": 126
+        },
+        ".topline": {
+          "x": 145,
+          "y": 11,
+          "width": 478,
+          "height": 52,
+          "top": 11,
+          "right": 623,
+          "bottom": 63,
+          "left": 145
+        },
+        ".seal": {
+          "x": 145,
+          "y": 11.5,
+          "width": 49,
+          "height": 51,
+          "top": 11.5,
+          "right": 194,
+          "bottom": 62.5,
+          "left": 145
+        },
+        "#collection-open": {
+          "x": 293.421875,
+          "y": 11,
+          "width": 98.59375,
+          "height": 52,
+          "top": 11,
+          "right": 392.015625,
+          "bottom": 63,
+          "left": 293.421875
+        },
+        ".resources": {
+          "x": 491.4375,
+          "y": 18,
+          "width": 131.546875,
+          "height": 38,
+          "top": 18,
+          "right": 622.984375,
+          "bottom": 56,
+          "left": 491.4375
+        },
+        "#order-name": {
+          "x": 210,
+          "y": 199,
+          "width": 221.09375,
+          "height": 39.375,
+          "top": 199,
+          "right": 431.09375,
+          "bottom": 238.375,
+          "left": 210
+        },
+        "#order-items": {
+          "x": 442.09375,
+          "y": 207.6875,
+          "width": 31,
+          "height": 31,
+          "top": 207.6875,
+          "right": 473.09375,
+          "bottom": 238.6875,
+          "left": 442.09375
+        },
+        "#order": {
+          "x": 478.09375,
+          "y": 201.1875,
+          "width": 147.90625,
+          "height": 44,
+          "top": 201.1875,
+          "right": 626,
+          "bottom": 245.1875,
+          "left": 478.09375
+        },
+        "#board": {
+          "x": 152,
+          "y": 348.375,
+          "width": 464,
+          "height": 464.03125,
+          "top": 348.375,
+          "right": 616,
+          "bottom": 812.40625,
+          "left": 152
+        },
+        "#tab-room": {
+          "x": 387,
+          "y": 976.296875,
+          "width": 243,
+          "height": 44,
+          "top": 976.296875,
+          "right": 630,
+          "bottom": 1020.296875,
+          "left": 387
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "after": {
+      "doc": [
+        768,
+        1032
+      ],
+      "vp": [
+        768,
+        1024
+      ],
+      "rects": {
+        ".mast": {
+          "x": 126,
+          "y": 0,
+          "width": 516,
+          "height": 154,
+          "top": 0,
+          "right": 642,
+          "bottom": 154,
+          "left": 126
+        },
+        ".topline": {
+          "x": 145,
+          "y": 11,
+          "width": 478,
+          "height": 52,
+          "top": 11,
+          "right": 623,
+          "bottom": 63,
+          "left": 145
+        },
+        ".seal": {
+          "x": 145,
+          "y": 11.5,
+          "width": 49,
+          "height": 51,
+          "top": 11.5,
+          "right": 194,
+          "bottom": 62.5,
+          "left": 145
+        },
+        "#collection-open": {
+          "x": 287.171875,
+          "y": 11,
+          "width": 98.59375,
+          "height": 52,
+          "top": 11,
+          "right": 385.765625,
+          "bottom": 63,
+          "left": 287.171875
+        },
+        ".resources": {
+          "x": 478.9375,
+          "y": 18,
+          "width": 144.0625,
+          "height": 38,
+          "top": 18,
+          "right": 623,
+          "bottom": 56,
+          "left": 478.9375
+        },
+        "#order-name": {
+          "x": 210,
+          "y": 183,
+          "width": 221.09375,
+          "height": 78.75,
+          "top": 183,
+          "right": 431.09375,
+          "bottom": 261.75,
+          "left": 210
+        },
+        "#order-items": {
+          "x": 442.09375,
+          "y": 211.375,
+          "width": 31,
+          "height": 31,
+          "top": 211.375,
+          "right": 473.09375,
+          "bottom": 242.375,
+          "left": 442.09375
+        },
+        "#order": {
+          "x": 478.09375,
+          "y": 204.875,
+          "width": 147.90625,
+          "height": 44,
+          "top": 204.875,
+          "right": 626,
+          "bottom": 248.875,
+          "left": 478.09375
+        },
+        "#board": {
+          "x": 152,
+          "y": 371.75,
+          "width": 464,
+          "height": 464.03125,
+          "top": 371.75,
+          "right": 616,
+          "bottom": 835.78125,
+          "left": 152
+        },
+        "#tab-room": {
+          "x": 387,
+          "y": 982.78125,
+          "width": 243,
+          "height": 44,
+          "top": 982.78125,
+          "right": 630,
+          "bottom": 1026.78125,
+          "left": 387
+        }
+      },
+      "headerOverlap": false,
+      "titleOverlap": false
+    },
+    "status": "PASS"
+  }
+]
