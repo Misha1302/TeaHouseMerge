@@ -66,3 +66,9 @@
 | T-VISUAL-GATE | NFR-14 | Независимая визуальная оценка и решение владельца | PLANNED | Все обязательные критерии Art Bible; independent review и owner approval NOT_RUN |
 
 Owner acceptance separate NOT_RUN for each task. See `08_TEST_STRATEGY.md` for fixed A1–A8 criteria; no signed external release receipt.
+
+| Актуализированный срез | Состояние | Свидетельство и граница |
+|---|---|---|
+| T-VISUAL-SLICE, T-VISUAL-GATE | PARTIAL | Реальные кадры, независимое ревью, исправления touch и текстовой вёрстки. [Повтор на 5fbab81](visual-audit/review-5fbab81/REVIEW_RU.md). Решение владельца открыто. |
+| T-FR-08, T-FR-14, T-FR-17, T-FR-19 | PARTIAL | Кладовая и альбом с миграцией, смена участка, диалоги и прохождение первой авторской главы. [CI на 3af07c9](https://github.com/Misha1302/TeaHouseMerge/actions/runs/47459184790). |
+| T-FR-25 | PARTIAL | [Офлайн и process death на 5fbab81](measurements/5fbab81/android.md). Чистая нативная визуальная проверка и физический телефон открыты. |
