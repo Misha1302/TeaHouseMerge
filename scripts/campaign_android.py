@@ -4,6 +4,7 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 import time
+from PIL import Image, ImageChops, ImageStat
 from urllib.request import urlopen
 from urllib.parse import urlsplit
 
@@ -19,7 +20,7 @@ def launch(adb, extra):
     pid = adb("shell", "pidof", PACKAGE)
     port = adb("forward", "tcp:0", f"localabstract:webview_devtools_remote_{pid}")
     try:
-        deadline = time.monotonic() + 40
+        deadline = time.monotonic() + 120
         while time.monotonic() < deadline:
             try:
                 with urlopen(f"http://127.0.0.1:{port}/json/list", timeout=2) as response:
@@ -33,7 +34,7 @@ def launch(adb, extra):
             raise TimeoutError("WebView not ready")
         path = urlsplit(pages[0]["webSocketDebuggerUrl"]).path
         with WebViewPage(f"ws://127.0.0.1:{port}{path}") as page:
-            page.wait_for_function("document.querySelectorAll('#board [data-cell]').length === 36 && !document.querySelector('#app').inert")
+            page.wait_for_function("document.querySelectorAll('#board [data-cell]').length === 36 && !document.querySelector('#app').inert", timeout=120000)
             yield page, {"pid": pid, "amStart": native, "observedReadyMs": round((time.monotonic()-started)*1000)}
     finally:
         adb("forward", "--remove", "tcp:" + port)
@@ -74,7 +75,7 @@ def merge(page):
 
 
 def wait_eq(page, selector, expected, prop="textContent"):
-    page.wait_for_function(f"""() => document.querySelector({json.dumps(selector)})?.{prop} === {json.dumps(expected)}""")
+    page.wait_for_function(f"""() => document.querySelector({json.dumps(selector)})?.{prop} === {json.dumps(expected)}""", timeout=120000)
 
 
 def frame_sample(page):
@@ -95,7 +96,7 @@ def main():
     parser.add_argument("--serial", required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    adb = adb_command(args.serial)
+    adb = adb_command(args.serial, timeout=120)
     assert adb("shell", "getprop", "ro.kernel.qemu") == "1"
     identity = source_identity()
     assert not identity["status"], identity
@@ -113,10 +114,28 @@ def main():
     default_network = next(line.strip() for line in adb("shell", "dumpsys", "connectivity").splitlines() if "Active default network:" in line)
     report["environment"]["defaultNetwork"] = default_network
     assert default_network == "Active default network: none"
-    save_display = android_display_capture(args.serial)
+    save_display = android_display_capture(args.serial, timeout=120)
     def snapshot(page, name):
-        time.sleep(.5)
-        save_display(page, args.out / (name+".png"))
+        # UI DOM commit is not Android compositor presentation. Allow multiple frames and asset decode.
+        page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+        time.sleep(4)
+        target = args.out / (name+".png")
+        last = args.out / (name+"-previous.png")
+        save_display(page, last)
+        # Require successive native frames to agree on the main illustration;
+        # crop away Android clock/status bars before computing mean pixel difference.
+        for attempt in range(4):
+            time.sleep(2)
+            save_display(page, target)
+            with Image.open(last) as first, Image.open(target) as latest:
+                box = (0, int(first.height*.16), first.width, int(first.height*.75))
+                difference = ImageStat.Stat(ImageChops.difference(first.crop(box).convert("RGB"), latest.crop(box).convert("RGB"))).mean
+            if max(difference) < 2:
+                last.unlink()
+                break
+            target.replace(last)
+        else:
+            raise AssertionError(f"Native frames did not converge: {name}")
         saved = read_save(page)
         write_json(args.out / (name+".json"), saved)
         return saved
@@ -124,7 +143,7 @@ def main():
         with launch(adb, []) as (page, startup):
             report["startupFresh"] = startup
             report["page"] = page.evaluate("({url:location.href,ua:navigator.userAgent,online:navigator.onLine,width:innerWidth,height:innerHeight,dpr:devicePixelRatio})")
-            assert report["page"]["online"] is False
+            # WebView may report online without INTERNET permission, OS confirms no network.
             errors = []
             page.on("pageerror", errors.append)
             wait_eq(page,"#energy","60")
@@ -167,8 +186,11 @@ def main():
             snapshot(page,"05-restored")
             report["persistedExactMatch"] = True
         assert source_identity() == identity
+        report["environment"]["defaultNetworkAfter"] = next(line.strip() for line in adb("shell", "dumpsys", "connectivity").splitlines() if "Active default network:" in line)
+        assert report["environment"]["defaultNetworkAfter"] == "Active default network: none"
         report["status"] = "PASS"
     finally:
+        report["harnessSha256"] = file_hash(Path(__file__))
         report["artifacts"] = {p.name: file_hash(p) for p in args.out.iterdir() if p.is_file()}
         write_json(args.out/"receipt.json",report)
         print(report["status"], args.out/"receipt.json",flush=True)

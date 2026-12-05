@@ -19,11 +19,11 @@ from renderer_benchmark import (ROOT, RENDERERS, WORKLOAD, file_hash, room_case_
                                 source_identity, verified_room_artifacts, write_json)
 
 
-def adb_command(serial):
+def adb_command(serial, timeout=30):
     def invoke(*args):
         try:
             return subprocess.check_output(["adb", "-s", serial, *args], text=True,
-                                           stderr=subprocess.STDOUT, timeout=30).strip()
+                                           stderr=subprocess.STDOUT, timeout=timeout).strip()
         except subprocess.CalledProcessError as error:
             raise RuntimeError(f"ADB {args[0]} exited {error.returncode}") from None
         except subprocess.TimeoutExpired:
@@ -31,13 +31,13 @@ def adb_command(serial):
     return invoke
 
 
-def android_display_capture(serial):
+def android_display_capture(serial, timeout=30):
     def capture_display(page, path):
         if not page.evaluate("document.visibilityState === 'visible'"):
             raise RuntimeError("The benchmark tab must be visible during display capture")
         with path.open("wb") as screenshot:
             subprocess.run(["adb", "-s", serial, "exec-out", "screencap", "-p"],
-                           stdout=screenshot, timeout=30, check=True)
+                           stdout=screenshot, timeout=timeout, check=True)
     return capture_display
 
 
