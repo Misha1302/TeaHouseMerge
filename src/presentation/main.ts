@@ -1,3 +1,4 @@
+import { activateOrder } from './activate.js';
 import { animateCommitted } from './feedback.js';
 import { errors } from './messages.js';
 import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, moveReason, type Command } from '../core/model.js';
@@ -337,7 +338,7 @@ async function boot() {
         session.subscribe(render);
         gen.onclick = () => void dispatch({ type: 'generate' });
         secondary.onclick = () => void dispatch({ type: 'generate', generator: 'secondary' });
-        order.onclick = e => { if (e.detail <= 1) void dispatch({ type: 'order' }); };
+        activateOrder(order, () => void dispatch({ type: 'order' }));
         repair.onclick = e => { if (e.detail <= 1) void dispatch({ type: 'repair' }); };
         nextDialogue.onclick = e => { if (e.detail <= 1) void dispatch({ type: 'dialogue' }); };
         discard.onclick = () => {
