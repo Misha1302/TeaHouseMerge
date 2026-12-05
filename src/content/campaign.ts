@@ -37,6 +37,19 @@ export const campaign = {
     campaign: {
         orders,
         pantrySlots: 6,
+        decorations: {
+            afterRepair: 2,
+            options: [
+                { id: 'vase', title: 'Цветочная ваза' },
+                { id: 'bonsai', title: 'Миниатюрный бонсай' },
+                { id: 'crane', title: 'Золотистый журавль' },
+            ],
+            // Percentages in 800×1200 source artwork; y is the tabletop contact point.
+            anchors: [
+                { stage: 2, x: 24, y: 74, width: 22 },
+                { stage: 3, x: 11, y: 71, width: 19 },
+            ],
+        },
         collections: [
             { id:'tea-chain', title:'Чайная коллекция', root:'leaf', reward:10 },
             { id:'bakery-chain', title:'Коллекция выпечки', root:'flour', reward:10 },

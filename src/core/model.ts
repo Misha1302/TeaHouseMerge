@@ -7,7 +7,10 @@ export type Order = { readonly id: string; readonly needs: readonly string[]; re
 export type Renovation = { readonly title: string; readonly room: string; readonly cost: number; readonly afterOrders: number; readonly unlock: readonly number[]; readonly dialogue: readonly string[] };
 export type Collection = { readonly id: string; readonly title: string; readonly root: string; readonly reward: number };
 export type Discovery = { readonly known: readonly string[]; readonly claimed: readonly string[]; readonly history: 'complete' | 'partial' };
-export type Campaign = { readonly orders: readonly Order[]; readonly secondary: Generator; readonly repairs: readonly Renovation[]; readonly pantrySlots?: number; readonly collections?: readonly Collection[] };
+export type Decoration = { readonly id: string; readonly title: string };
+export type DecorAnchor = { readonly stage: number; readonly x: number; readonly y: number; readonly width: number };
+export type Decorations = { readonly afterRepair: number; readonly options: readonly Decoration[]; readonly anchors: readonly DecorAnchor[] };
+export type Campaign = { readonly orders: readonly Order[]; readonly secondary: Generator; readonly repairs: readonly Renovation[]; readonly pantrySlots?: number; readonly collections?: readonly Collection[]; readonly decorations?: Decorations };
 export type Progress = { readonly orders: number; readonly repairs: number; readonly line: number };
 export type Definition = {
     readonly version: string;
@@ -42,6 +45,7 @@ export type State = {
     readonly progress?: Progress;
     readonly pantry?: readonly (Item | null)[];
     readonly discovery?: Discovery;
+    readonly decor?: string;
 };
 export type Command = {
     readonly revision: number;
@@ -62,11 +66,13 @@ export type Command = {
     readonly type: 'retrieve'; readonly slot: number;
 } | {
     readonly type: 'claim'; readonly collection: string;
+} | {
+    readonly type: 'decorate'; readonly decor: string | null;
 });
 export type Result = {
     readonly ok: true;
     readonly state: State;
-    readonly effect: 'move' | 'merge' | 'generate' | 'order' | 'tick' | 'repair' | 'dialogue' | 'discard' | 'store' | 'retrieve' | 'claim';
+    readonly effect: 'move' | 'merge' | 'generate' | 'order' | 'tick' | 'repair' | 'dialogue' | 'discard' | 'store' | 'retrieve' | 'claim' | 'decorate';
 } | {
     readonly ok: false;
     readonly reason: string;
@@ -125,7 +131,7 @@ export function validateDefinition(d: Definition): void {
     if (d.initial.some(k => k !== null && !has(k)) || !nat(d.generator.cost) || d.generator.cost < 1 || d.generator.cost > d.economy.cap || !nat(d.economy.cap) || !nat(d.economy.interval) || d.economy.interval < 1 || !nat(weights) || weights < 1 || d.generator.outputs.some(o => !has(o.kind) || !nat(o.weight) || o.weight < 1) || !d.order.id || !d.order.needs.length || d.order.needs.some(k => !has(k)) || !nat(d.order.reward))
         throw Error('invalid content');
     if (d.campaign) {
-        const { orders, secondary, repairs, pantrySlots, collections } = d.campaign;
+        const { orders, secondary, repairs, pantrySlots, collections, decorations } = d.campaign;
         if (pantrySlots !== undefined && (!nat(pantrySlots) || pantrySlots < 1 || pantrySlots > 100)) throw Error('pantry capacity');
         if (!orders.length || orders[0]?.id !== d.order.id || orders[0]?.reward !== d.order.reward || orders[0]?.needs.join('\0') !== d.order.needs.join('\0') || new Set(orders.map(o => o.id)).size !== orders.length || orders.some(o => !o.id || !o.needs.length || o.needs.some(k => !has(k)) || !nat(o.reward)))
             throw Error('campaign orders');
@@ -149,6 +155,15 @@ export function validateDefinition(d: Definition): void {
                 kinds.length !== Object.keys(d.items).length || new Set(kinds).size !== kinds.length ||
                 kinds.some(k => !reachable.has(k)) || !nat(orders.reduce((n,o)=>n+o.reward,0)+collections.reduce((n,c)=>n+c.reward,0)))
                 throw Error('invalid collection');
+        }
+        if (decorations) {
+            const { afterRepair, options, anchors } = decorations;
+            const percent = (value: number) => Number.isFinite(value) && value >= 0 && value <= 100;
+            if (!nat(afterRepair) || afterRepair < 1 || afterRepair > repairs.length || !options.length ||
+                new Set(options.map(o=>o.id)).size !== options.length || options.some(o=>!o.id || !o.title) ||
+                anchors.length !== repairs.length - afterRepair + 1 || new Set(anchors.map(a=>a.stage)).size !== anchors.length ||
+                anchors.some(a=>!nat(a.stage) || a.stage < afterRepair || a.stage > repairs.length || !percent(a.x) || !percent(a.y) || !percent(a.width) || a.width === 0 || a.x - a.width / 2 < 0 || a.x + a.width / 2 > 100 || a.y < a.width))
+                throw Error('invalid decoration definitions');
         }
         const unlocked = new Set<number>();
         let spent = 0, prev = 0;
@@ -203,6 +218,9 @@ export function validateState(x: unknown, d: Definition): State {
         if (completed.some(r => r.afterOrders > p.orders) || s.coins !== d.campaign.orders.slice(0, p.orders).reduce((n, o) => n + o.reward, 0) - completed.reduce((n, r) => n + r.cost, 0) + (collections?.filter(c => discovery!.claimed.includes(c.id)).reduce((n,c)=>n+c.reward,0) ?? 0))
             throw Error('invalid campaign economy');
     } else if (s.progress !== undefined) throw Error('unexpected campaign progress');
+    // Older saves omit this additive field; only an owned, unlocked stable ID is valid.
+    if (Object.hasOwn(s, 'decor') && (typeof s.decor !== 'string' || !decorUnlocked(s,d) || !d.campaign?.decorations?.options.some(o => o.id === s.decor)))
+        throw Error('invalid decoration');
     const capacity = d.campaign?.pantrySlots;
     if (capacity !== undefined ? (!Array.isArray(s.pantry) || s.pantry.length !== capacity) : s.pantry !== undefined)
         throw Error('invalid pantry');
@@ -221,6 +239,9 @@ export function validateState(x: unknown, d: Definition): State {
     if (s.pantry) for (const item of s.pantry) validateItem(item);
     if (discovery && observedKinds(s,d).some(k => !discovery.known.includes(k))) throw Error('missing discovery');
     return freeze(s);
+}
+export function decorUnlocked(s: State, d: Definition): boolean {
+    return Boolean(d.campaign?.decorations && s.progress && s.progress.repairs >= d.campaign.decorations.afterRepair);
 }
 export function locked(s: State, d: Definition, i: number): boolean {
     return d.blocked.includes(i) && !d.campaign?.repairs.slice(0, s.progress?.repairs ?? 0).some(r => r.unlock.includes(i));
@@ -266,6 +287,7 @@ export function reduce(s: State, c: Command, d: Definition): Result {
     const pantry = s.pantry ? [...s.pantry] : undefined;
     let progress = s.progress;
     let discovery = s.discovery;
+    let decor = s.decor;
     let coins = s.coins, nextId = s.nextId, orderDone = s.orderDone, rng = s.rng;
     let effect: Extract<Result, {
         ok: true;
@@ -378,6 +400,12 @@ export function reduce(s: State, c: Command, d: Definition): Result {
             effect = 'claim';
             break;
         }
+        case 'decorate':
+            if (!decorUnlocked(s,d) || (c.decor !== null && !d.campaign?.decorations?.options.some(o=>o.id===c.decor))) return fail('DECOR');
+            if ((c.decor ?? undefined) === decor) return fail('NO_CHANGE');
+            decor = c.decor ?? undefined;
+            effect = 'decorate';
+            break;
         case 'tick':
             if (energy === s.energy)
                 return fail('NO_CHANGE');
@@ -389,7 +417,7 @@ export function reduce(s: State, c: Command, d: Definition): Result {
         if (kind && !discovery.known.includes(kind)) discovery = { ...discovery, known: [...discovery.known, kind] };
     }
     try {
-        return { ok: true, effect, state: validateState({ schema: 1, content: s.content, revision: s.revision + 1, board, nextId, energy, coins, orderDone, rng, clock: now, deadline, ...(progress ? { progress } : {}), ...(pantry ? { pantry } : {}), ...(discovery ? { discovery } : {}) }, d) };
+        return { ok: true, effect, state: validateState({ schema: 1, content: s.content, revision: s.revision + 1, board, nextId, energy, coins, orderDone, rng, clock: now, deadline, ...(progress ? { progress } : {}), ...(pantry ? { pantry } : {}), ...(discovery ? { discovery } : {}), ...(decor !== undefined ? { decor } : {}) }, d) };
     }
     catch {
         return fail('LIMIT');

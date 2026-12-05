@@ -29,9 +29,9 @@
   </div>
 </section>
 <section id="room-view" hidden>
-  <div id="room-scene" data-stage="0"><div class="scene-title"><div class="caption">Восстановление · <span id="room-progress"></span></div><h2 id="room-name"></h2></div></div>
+  <div id="room-scene" data-stage="0"><div class="placed-decor" hidden aria-hidden="true"></div><div class="scene-title"><div class="caption">Восстановление · <span id="room-progress"></span></div><h2 id="room-name"></h2></div></div>
   <div class="story"><div class="story-face" aria-hidden="true"></div><p id="dialogue"></p><button id="next-dialogue" hidden>Дальше</button></div>
-  <div class="repair-bar"><button id="repair" disabled>Восстановить</button><span id="repair-cost"></span></div>
+  <div class="repair-bar"><button id="repair" disabled>Восстановить</button><span id="repair-cost"></span></div><div id="decor-control" hidden><button id="decor-open" type="button" aria-haspopup="dialog">Выбрать украшение</button><span id="decor-choice">Без украшения</span></div>
 </section>
 <dialog id="pantry-dialog" aria-labelledby="pantry-title">
   <div class="pantry-head"><div><h2 id="pantry-title">Кладовая</h2><p id="pantry-summary"></p></div><button id="pantry-close" type="button" aria-label="Закрыть кладовую">Закрыть</button></div>
@@ -51,6 +51,12 @@
   <div id="collection-groups"></div>
   <p class="collection-hint">Создавайте новые предметы и получайте награду за завершённую коллекцию.</p>
   <p id="collection-message" role="status" aria-live="polite"></p>
+</dialog>
+<dialog id="decor-dialog" aria-labelledby="decor-title">
+  <div class="decor-head"><div><h2 id="decor-title">Украшение стола</h2><p>Выберите деталь по душе</p></div><button id="decor-close" type="button" aria-label="Закрыть выбор украшения">Отмена</button></div>
+  <div id="decor-options" role="group" aria-label="Варианты украшения"></div>
+  <p class="decor-hint">Украшение можно поменять в любое время. Это бесплатно.</p>
+  <p id="decor-message" role="status" aria-live="polite"></p>
 </dialog>
 <nav aria-label="Игровые экраны"><button id="tab-board" aria-pressed="true"><i class="nav-grid"></i>Чайный стол</button><button id="tab-room" aria-pressed="false"><i class="nav-room"></i>Чайная</button></nav>
 </div></main>

@@ -11,7 +11,7 @@ export function decode(raw: unknown, d: Definition): State {
         }
         if (raw.schema === 1 && (raw.content === 'garden-1' || raw.content === 'garden-2') && d.version === 'garden-3' && d.campaign?.pantrySlots === 6 && d.campaign.collections && !Object.hasOwn(raw,'discovery')) {
             // Validate legacy semantics before deriving the lower bound of discoveries.
-            const {collections: _collections, ...legacyCampaign} = d.campaign;
+            const { collections: _collections, decorations: _decorations, ...legacyCampaign } = d.campaign;
             const legacyDefinition = { ...d, version: 'garden-2', campaign: legacyCampaign };
             const legacy = decode(raw, legacyDefinition);
             return validateState({ ...legacy, content: d.version, discovery: { known: observedKinds(legacy,d), claimed: [], history: 'partial' } }, d);

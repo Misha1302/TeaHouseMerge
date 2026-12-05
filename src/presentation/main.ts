@@ -1,7 +1,7 @@
 import { activateOrder } from './activate.js';
 import { animateCommitted } from './feedback.js';
 import { errors } from './messages.js';
-import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, moveReason, chain, collectionReady, type Command } from '../core/model.js';
+import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, moveReason, chain, collectionReady, decorUnlocked, type Command } from '../core/model.js';
 import { campaign as d } from '../content/campaign.js';
 import { openSave } from '../platform/storage.js';
 import { Session } from '../platform/session.js';
@@ -10,6 +10,9 @@ const grid = el('board'), message = el('message'), gen = el<HTMLButtonElement>('
 const repair = el<HTMLButtonElement>('repair'), nextDialogue = el<HTMLButtonElement>('next-dialogue'), discard = el<HTMLButtonElement>('discard');
 const pantryDialog = el<HTMLDialogElement>('pantry-dialog');
 const collectionDialog = el<HTMLDialogElement>('collection-dialog');
+const decorDialog = el<HTMLDialogElement>('decor-dialog');
+const decorOpen = el<HTMLButtonElement>('decor-open'), decorClose = el<HTMLButtonElement>('decor-close');
+const roomScene = el('room-scene'), placedDecor = roomScene.querySelector<HTMLElement>('.placed-decor')!;
 const collectionOpen = el<HTMLButtonElement>('collection-open'), collectionClose = el<HTMLButtonElement>('collection-close');
 const discardDialog = el<HTMLDialogElement>('discard-dialog');
 let discardPending: {cell:number;revision:number} | null = null;
@@ -110,7 +113,8 @@ function render() {
     el('repair-cost').textContent = task ? `${task.cost} монет` : '';
     el('room-progress').textContent = `${progress.repairs} / ${d.campaign.repairs.length}`;
     el('room-name').textContent = progress.repairs === 0 ? 'Заброшенная чайная' : d.campaign.repairs[progress.repairs - 1]!.room;
-    el('room-scene').dataset.stage = String(progress.repairs);
+    roomScene.dataset.stage = String(progress.repairs);
+    renderDecor();
     document.querySelector<HTMLElement>('.story-face')!.dataset.guest = dialogue?.split(':')[0] ?? 'Мэй';
     el('dialogue').textContent = dialogue ?? (task ? (unlocked ? 'Пора обновить чайную!' : `Выполните ${task.afterOrders} заказов, чтобы продолжить.`) : 'Чайная снова открыта!');
     nextDialogue.hidden = !dialogue;
@@ -215,15 +219,75 @@ function renderCollection() {
     }
 }
 
+function positionDecor() {
+    if (placedDecor.hidden) return;
+    const anchor = d.campaign.decorations.anchors.find(a => a.stage === session.snapshot.progress!.repairs);
+    const { width, height } = roomScene.getBoundingClientRect();
+    if (!anchor || !width || !height) return;
+    // Source images are 800×1200 and the scene is center 57% / cover.
+    const artWidth = Math.max(width, height * 2 / 3);
+    const artHeight = artWidth * 3 / 2;
+    placedDecor.style.setProperty('--decor-x', `${(width-artWidth)/2 + artWidth*anchor.x/100}px`);
+    placedDecor.style.setProperty('--decor-y', `${(height-artHeight)*0.57 + artHeight*anchor.y/100}px`);
+    placedDecor.style.setProperty('--decor-width', `${artWidth*anchor.width/100}px`);
+}
+
+function renderDecor() {
+    const s = session.snapshot;
+    const unlocked = decorUnlocked(s,d);
+    const current = d.campaign.decorations.options.find(o => o.id === s.decor);
+    el('decor-control').hidden = !unlocked;
+    decorOpen.disabled = !unlocked;
+    el('decor-choice').textContent = current?.title ?? 'Без украшения';
+    placedDecor.hidden = !unlocked || !current;
+    if (current) placedDecor.dataset.decor = current.id;
+    else delete placedDecor.dataset.decor;
+    positionDecor();
+    if (!decorDialog.open) return;
+    renderDecorOptions();
+}
+
+function renderDecorOptions() {
+    const options = el('decor-options');
+    const current = session.snapshot.decor;
+    const focused = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.choice : undefined;
+    options.replaceChildren();
+    for (const option of d.campaign.decorations.options) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'decor-option';
+        button.dataset.choice = option.id;
+        button.setAttribute('aria-pressed', String(current === option.id));
+        const preview = document.createElement('span');
+        preview.className = 'decor-preview';
+        preview.dataset.decor = option.id;
+        preview.setAttribute('aria-hidden','true');
+        const label = document.createElement('span');
+        label.textContent = option.title;
+        button.append(preview,label);
+        options.append(button);
+    }
+    const none = document.createElement('button');
+    none.type = 'button';
+    none.className = 'decor-option';
+    none.dataset.choice = 'none';
+    none.setAttribute('aria-pressed', String(current === undefined));
+    none.textContent = 'Без украшения';
+    options.append(none);
+    if (focused) Array.from(options.querySelectorAll<HTMLButtonElement>('button')).find(b=>b.dataset.choice===focused)?.focus();
+}
+
 function showMessage(text: string, persistent = false) {
     window.clearTimeout(messageTimer);
-    message.textContent = persistent || (!pantryDialog.open && !collectionDialog.open) ? text : '';
+    message.textContent = persistent || (!pantryDialog.open && !collectionDialog.open && !decorDialog.open) ? text : '';
+    el('decor-message').textContent = decorDialog.open ? text : '';
     el('collection-message').textContent = collectionDialog.open ? text : '';
     el('pantry-message').textContent = pantryDialog.open ? text : '';
     if (!persistent) messageTimer = window.setTimeout(() => {
         message.textContent = '';
         el('pantry-message').textContent = '';
         el('collection-message').textContent = '';
+        el('decor-message').textContent = '';
     }, 3200);
 }
 function schedule() {
@@ -241,7 +305,8 @@ type Input =
     | { type: 'order' | 'tick' | 'repair' | 'dialogue' }
     | { type: 'discard' | 'store'; cell: number }
     | { type: 'retrieve'; slot: number }
-    | { type: 'claim'; collection: string };
+    | { type: 'claim'; collection: string }
+    | { type: 'decorate'; decor: string | null };
 
 async function dispatch(input: Input, revision = session.snapshot.revision) {
     if (recovery) return;
@@ -250,6 +315,7 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
     const result = await session.dispatch({ ...input, revision, now: Date.now() } as Command);
     if (result.ok) {
         animateCommitted(previous, result.state, result.effect, d);
+        if (result.effect === 'decorate' && decorDialog.open) decorDialog.close();
         const discovered = (result.state.discovery?.known.length ?? 0) > (previous.discovery?.known.length ?? 0);
         const feedback = {
             merge: discovered ? 'Новая находка в альбоме!' : 'Получен новый предмет!',
@@ -260,6 +326,7 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
             store: 'Предмет сохранён в кладовой.',
             retrieve: 'Предмет возвращён на чайный стол.',
             claim: `Коллекция завершена. +${result.state.coins - previous.coins} монет`,
+            decorate: result.state.decor ? 'Украшение поставлено на стол.' : 'Украшение убрано.',
             dialogue: 'История продолжается.',
             move: 'Предмет перемещён.',
             tick: '',
@@ -285,6 +352,7 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
             finishDrag();
             if (pantryDialog.open) pantryDialog.close();
             if (collectionDialog.open) collectionDialog.close();
+            if (decorDialog.open) decorDialog.close();
             collectionOpen.disabled = true;
             if (discardDialog.open) discardDialog.close();
             el('app').setAttribute('inert', '');
@@ -427,6 +495,22 @@ async function boot() {
             void dispatch({ type: 'discard', cell }, revision);
         };
         discardDialog.addEventListener('close', () => { discardPending = null; });
+        decorOpen.onclick = () => {
+            if (recovery || decorDialog.open || !decorUnlocked(session.snapshot,d)) return;
+            renderDecorOptions();
+            decorDialog.showModal();
+            decorClose.focus();
+        };
+        decorClose.onclick = () => decorDialog.close();
+        decorDialog.addEventListener('close', () => { el('decor-message').textContent = ''; });
+        el('decor-options').addEventListener('click', e => {
+            const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-choice]');
+            if (!b?.dataset.choice || session.busy || recovery) return;
+            const id = b.dataset.choice === 'none' ? null : b.dataset.choice;
+            if ((id ?? undefined) === session.snapshot.decor) { decorDialog.close(); return; }
+            void dispatch({ type: 'decorate', decor: id });
+        });
+        new ResizeObserver(positionDecor).observe(roomScene);
         collectionOpen.onclick = () => {
             if (recovery || collectionDialog.open) return;
             renderCollection();

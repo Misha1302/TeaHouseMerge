@@ -149,6 +149,16 @@ def complete_campaign(browser, url):
                 stage=str(len([x for x in repair_costs if x<=n]))
                 expect(page.locator("#room-scene")).to_have_attribute("data-stage",stage)
                 page.screenshot(path=str(OUT / f"campaign-complete-stage-{stage}.png"),full_page=True)
+                if stage == "1":
+                    expect(page.locator("#decor-control")).to_be_hidden()
+                if stage == "2":
+                    expect(page.locator("#decor-control")).to_be_visible()
+                    page.locator("#decor-open").press("Enter")
+                    page.locator('[data-choice="bonsai"]').press("Enter")
+                    expect(page.locator(".placed-decor")).to_have_attribute("data-decor","bonsai")
+                    expect(page.locator("#decor-dialog")).to_be_hidden()
+                if stage == "3":
+                    expect(page.locator(".placed-decor")).to_have_attribute("data-decor","bonsai")
                 first_line=page.locator("#dialogue").inner_text()
                 page.locator("#next-dialogue").press("Enter")
                 expect(page.locator("#dialogue")).not_to_have_text(first_line)
@@ -255,6 +265,81 @@ def pantry_flow(browser,url):
         assert stored_progress(page,database=database)==bad
     print("PASS pantry: persisted ID transfer, recall after reload, real garden-1 migration, independent discard cancel/confirm, duplicate-ID recovery",flush=True)
 
+def decor_flow(browser,url,width=390,height=844,touch=True):
+    with game(browser,width,height,touch,record_video=True) as page:
+        page.goto(url)
+        energy(page,60)
+        database="teahouse-garden"
+        page.locator("#tab-room").click()
+        expect(page.locator("#decor-open")).to_be_hidden()
+        page.locator("#tab-board").click()
+        drag(page,0,1,touch=touch)
+        page.locator("#order").click()
+        coins(page,12)
+        page.locator("#tab-room").click()
+        page.locator("#repair").click()
+        expect(page.locator("#room-scene")).to_have_attribute("data-stage","1")
+        expect(page.locator("#decor-open")).to_be_hidden()
+        page.locator("#next-dialogue").click()
+        expect(page.locator("#dialogue")).to_contain_text("приготовим")
+        page.locator("#next-dialogue").click()
+        expect(page.locator("#next-dialogue")).to_be_hidden()
+        page.locator("#tab-board").click()
+        page.locator("#order").click()
+        coins(page,18)
+        page.locator("#order").click()
+        coins(page,42)
+        page.locator("#tab-room").click()
+        page.locator("#repair").click()
+        coins(page,6)
+        expect(page.locator("#decor-control")).to_be_visible()
+        expect(page.locator(".placed-decor")).to_be_hidden()
+        old=stored_progress(page,database=database)
+        assert "decor" not in old
+        page.locator("#decor-open").click()
+        expect(page.locator(".decor-preview")).to_have_count(3)
+        page.screenshot(path=str(OUT / f"decor-{width}-choices.png"),full_page=True)
+        page.locator("#decor-close").click()
+        expect(page.locator("#decor-dialog")).to_be_hidden()
+        assert stored_progress(page,database=database)==old
+        for choice,name in [("vase","Цветочная ваза"),("bonsai","Миниатюрный бонсай"),("crane","Золотистый журавль")]:
+            page.locator("#decor-open").click()
+            page.locator(f'[data-choice="{choice}"]').click()
+            expect(page.locator("#decor-choice")).to_have_text(name)
+            expect(page.locator(".placed-decor")).to_have_attribute("data-decor",choice)
+            expect(page.locator("#decor-dialog")).to_be_hidden()
+            assert stored_progress(page,database=database)["decor"]==choice
+            rect=page.locator(".placed-decor").bounding_box()
+            scene=page.locator("#room-scene").bounding_box()
+            assert rect and scene and rect["width"]>30
+            assert scene["x"]<=rect["x"]<=rect["x"]+rect["width"]<=scene["x"]+scene["width"]
+            assert scene["y"]<=rect["y"]<=rect["y"]+rect["height"]<=scene["y"]+scene["height"]
+            page.screenshot(path=str(OUT / f"decor-{width}-{choice}.png"),full_page=True)
+        page.reload()
+        coins(page,6); energy(page,60)
+        expect(page.locator(".placed-decor")).to_have_attribute("data-decor","crane")
+        page.locator("#decor-open").click()
+        expect(page.locator('[data-choice="crane"]')).to_have_attribute("aria-pressed","true")
+        page.locator('[data-choice="none"]').click()
+        expect(page.locator(".placed-decor")).to_be_hidden()
+        expect(page.locator("#decor-choice")).to_have_text("Без украшения")
+        clean=stored_progress(page,database=database)
+        assert "decor" not in clean
+        # Layout probe with a valid late-campaign save; the full campaign test separately
+        # verifies real repair-2 -> repair-3 persistence.
+        late={**clean,"progress":{"orders":5,"repairs":3,"line":2},"coins":42,
+              "discovery":{**clean["discovery"],"known":["leaf","cup","pot","tea-tray","tea-set","flour","dough","bun","pastry","cake"]}}
+        stored_progress(page,late,database)
+        page.reload()
+        coins(page,42)
+        page.locator("#tab-room").click()
+        expect(page.locator("#room-scene")).to_have_attribute("data-stage","3")
+        page.locator("#decor-open").click()
+        page.locator('[data-choice="bonsai"]').click()
+        expect(page.locator(".placed-decor")).to_have_attribute("data-decor","bonsai")
+        page.screenshot(path=str(OUT / f"decor-{width}-stage3-layout-fixture.png"),full_page=True)
+    print(f"PASS decor {width}x{height}: unlock, choice, cancel, free persistence, reload, removal",flush=True)
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     with serve() as url,sync_playwright() as playwright:
@@ -265,6 +350,7 @@ def main():
                 campaign_cycle(browser,url,*args)
             complete_campaign(browser,url)
             pantry_flow(browser,url)
+            decor_flow(browser,url)
         finally:
             browser.close()
 
