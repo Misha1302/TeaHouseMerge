@@ -31,7 +31,7 @@ Android-снимки берутся с дисплея через ADB: систе
 
 ## Сцена в Android System WebView
 
-В `experiments/android-webview` находится отдельный Android-хост для P0c. Он упаковывает результат штатной команды `npm run build` и открывает то же поле или комнату из `renderer.html`. Каждый адаптер получает собственный HTTPS-origin и IndexedDB. Ресурсы обслуживаются из APK, разрешение на интернет приложению не требуется.
+В `experiments/android-webview` находится отдельный Android-хост для P0c. Он упаковывает результат штатной команды `npm run build` и по умолчанию открывает кампанию из `index.html`, а с явным параметром renderer — поле или комнату из `renderer.html`. Каждый адаптер получает собственный HTTPS-origin и IndexedDB. Ресурсы обслуживаются из APK, разрешение на интернет приложению не требуется.
 
 Из корня репозитория с JDK 17, Gradle 8.13 и Android SDK Platform 35:
 
@@ -49,7 +49,7 @@ adb -s "$SERIAL" shell am start -S -n org.teahouse.rendererprobe/.RendererActivi
 adb -s "$SERIAL" shell dumpsys webviewupdate
 ```
 
-Допустимые значения `renderer` — `dom`, `phaser`, `pixi`. Режимы — `board` и `room`. Запуск из меню открывает DOM-поле. Повторный запуск через ADB перезапускает процесс хоста и сохраняет IndexedDB. Для сравнения фиксируйте Git SHA сборки, SHA-256 APK и фактическую версию провайдера WebView. В debug-сборке страница доступна через Chrome DevTools по USB.
+Допустимые значения `renderer` — `dom`, `phaser`, `pixi`. Режимы — `board` и `room`. Запуск из меню открывает кампанию, на отдельном постоянном HTTPS-origin `campaign.renderer.invalid`. Повторный запуск через ADB перезапускает процесс хоста и сохраняет IndexedDB. Для сравнения фиксируйте Git SHA сборки, SHA-256 APK и фактическую версию провайдера WebView. В debug-сборке страница доступна через Chrome DevTools по USB.
 
 Для автоматической серии установите дополнительную зависимость Python `websocket-client==1.9.0`. Соберите и установите debug APK с чистой ревизии. Для эмулятора запустите:
 
@@ -64,3 +64,18 @@ python3 scripts/renderer_webview.py --verify evidence/renderer-webview/<timestam
 ```
 
 Квитанция сохраняет Git SHA, хеш установленного APK, хеши упакованных ресурсов в сравнении со свежей локальной сборкой, сведения о WebView и условия устройства. Снимки комнаты содержат видимую поверхность дисплея. Аппаратные измерения остаются открытыми.
+
+
+## Offline campaign smoke (Android emulator)
+
+Для нового изолированного AVD, без пользовательских сохранений, после чистой сборки и установки APK:
+
+```sh
+adb -s "$SERIAL" shell cmd connectivity airplane-mode enable
+adb -s "$SERIAL" shell svc wifi disable
+adb -s "$SERIAL" shell svc data disable
+adb -s "$SERIAL" shell am force-stop org.teahouse.rendererprobe
+python scripts/campaign_android.py --serial "$SERIAL" --out evidence/campaign-android/<timestamp>
+```
+
+Проверяет normal launcher без renderer extras, офлайн-загрузку, merge (touch), первый заказ и ремонт, фактический IndexedDB до и после Android force-stop, повторный запуск с тем же origin, PNG с дисплея. Измерение запуска до наблюдаемой доступности поля (включая ADB/CDP overhead) и пятисекундная выборка rAF комнаты диагностические; не заменяют физический Android/iOS gate. Выполнять только на свежем эмуляторе. Квитанция сверяет SHA установленного APK и упакованные ресурсы с чистой ревизией.

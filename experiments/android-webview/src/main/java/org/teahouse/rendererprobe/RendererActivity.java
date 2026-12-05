@@ -29,9 +29,10 @@ public final class RendererActivity extends Activity {
     public void onCreate(Bundle state) {
         super.onCreate(state);
         String requested = getIntent().getStringExtra("renderer");
+        boolean campaign = requested == null;
         String renderer = Arrays.asList("dom", "phaser", "pixi").contains(requested) ? requested : "dom";
         String mode = "room".equals(getIntent().getStringExtra("mode")) ? "room" : "board";
-        // Ordinary launcher mode keeps each renderer's persistent save. Benchmark trials
+        // The launcher keeps the campaign save separate from renderer probe saves. Benchmark trials
         // receive an isolated HTTPS origin and start without touching IndexedDB.
         String trial = getIntent().getStringExtra("trial");
         boolean debug = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
@@ -39,7 +40,8 @@ public final class RendererActivity extends Activity {
                 || !renderer.equals(requested))) {
             throw new IllegalArgumentException("Invalid debug benchmark renderer/trial");
         }
-        String domain = renderer + (trial == null ? "" : "-" + trial) + ".renderer.invalid";
+        String domain = campaign ? "campaign.renderer.invalid"
+                : renderer + (trial == null ? "" : "-" + trial) + ".renderer.invalid";
         WebViewAssetLoader assets = new WebViewAssetLoader.Builder()
                 .setDomain(domain)
                 .addPathHandler("/", new WebViewAssetLoader.AssetsPathHandler(this))
@@ -90,7 +92,7 @@ public final class RendererActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
         root.requestApplyInsets();
-        page.loadUrl("https://" + domain + (trial == null
+        page.loadUrl("https://" + domain + (campaign ? "/index.html" : trial == null
                 ? "/renderer.html?renderer=" + renderer + "&mode=" + mode
                 : "/benchmark-ready.html"));
     }
