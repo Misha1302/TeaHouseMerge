@@ -62,6 +62,25 @@ def atlas(source, output):
             x, y = i%4*TILE, i//4*TILE
             validate_tile(verified.crop((x, y, x+TILE, y+TILE)), name)
 
+def decorations(source, output):
+    # The scene anchors each object by its base; fit all three to a common baseline.
+    image = Image.open(source)
+    if image.mode != "RGBA" or image.width != 3 * image.height:
+        raise ValueError("Decorations require three square RGBA cells")
+    size, padding = 384, 10
+    result = Image.new("RGBA", (3 * size, size))
+    for index in range(3):
+        side = image.height
+        subject = image.crop((index * side, 0, (index + 1) * side, side))
+        subject.putalpha(subject.getchannel("A").point(lambda a: 0 if a <= ALPHA_NOISE_MAX else a))
+        bounds = subject.getchannel("A").getbbox()
+        if not bounds or min(bounds[0], bounds[1], side-bounds[2], side-bounds[3]) < 1:
+            raise ValueError(f"Clipped decoration in slot {index}")
+        subject = subject.crop(bounds)
+        subject.thumbnail((size-2*padding, size-2*padding), Image.Resampling.LANCZOS)
+        result.paste(subject, (index*size+(size-subject.width)//2, size-padding-subject.height))
+    result.save(output, format="WEBP", quality=91, method=6)
+
 def webp(image, output, limit, square=False):
     image = ImageOps.exif_transpose(image).convert("RGB")
     if square:
@@ -93,6 +112,7 @@ def build(out, allow_missing=False):
                             dimensions=[width,height], role=role, author="ImageGen (OpenAI), project-directed original concept",
                             origin="Generated in TeaHouseMerge art iteration 2026-12-05; no external game assets supplied",
                             placeholder=False, rightsStatus="PENDING_OWNER_AND_LEGAL_REVIEW"))
+    add("decor.png", "decor.webp", "Three tabletop decorations: vase, bonsai, crane", decorations)
     add("items.png", "items.webp", "12 item sprites, rows: "+", ".join(IDS), atlas)
     add("host.png", "host.webp", "Original tea host portrait", lambda f,p:webp(Image.open(f),p,384,True))
     for stage,src in enumerate(("room0.png","room1.png","room2.png","room.png")):

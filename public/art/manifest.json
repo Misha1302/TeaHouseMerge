@@ -39,6 +39,22 @@
   },
   "assets": [
     {
+      "path": "public/art/decor.webp",
+      "source": "assets/art/source/decor.png",
+      "sourceSha256": "f4becc68eef4a0f386ac6c4c10f631628e16d3cedf106dcbb8cc3993e8ba9548",
+      "sha256": "b6a655092965acd5c8b29c00f848003551f3a0a17a22ec782aa56d448ff8865a",
+      "bytes": 152900,
+      "dimensions": [
+        1152,
+        384
+      ],
+      "role": "Three tabletop decorations: vase, bonsai, crane",
+      "author": "ImageGen (OpenAI), project-directed original concept",
+      "origin": "Generated in TeaHouseMerge art iteration 2026-12-05; no external game assets supplied",
+      "placeholder": false,
+      "rightsStatus": "PENDING_OWNER_AND_LEGAL_REVIEW"
+    },
+    {
       "path": "public/art/items.webp",
       "source": "assets/art/source/items.png",
       "sourceSha256": "9c1e749ede2fa920055be13abf0a5688a6a5e1b6e64aecc89f073415351a8f5b",
