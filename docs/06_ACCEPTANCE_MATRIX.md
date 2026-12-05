@@ -21,24 +21,24 @@
 | T-FR-05 | FR-05 | Перенос, отмена и lock/unlock | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-06 | FR-06 | Генераторы и RNG | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-07 | FR-07 | Цепочки и special items | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
-| T-FR-08 | FR-08 | Инвентарь, удаление и переполнение | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-08 | FR-08 | Инвентарь, удаление и переполнение | PARTIAL | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-09 | FR-09 | Заказы: представление и eligibility | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-10 | FR-10 | Выдача заказа | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-11 | FR-11 | Обновление и выбор заказов | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-12 | FR-12 | Энергия, заряд и дедлайны | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-13 | FR-13 | Валюты и баланс | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
-| T-FR-14 | FR-14 | Коллекции и discovery | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-14 | FR-14 | Коллекции и discovery | PARTIAL | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-15 | FR-15 | Уровни, XP и unlocks | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-16 | FR-16 | Темп прогрессии и цели | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
-| T-FR-17 | FR-17 | Восстановление чайной | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-17 | FR-17 | Восстановление чайной | PARTIAL | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-18 | FR-18 | Декорации и камера | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
-| T-FR-19 | FR-19 | Сюжетные главы и диалоги | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-19 | FR-19 | Сюжетные главы и диалоги | PARTIAL | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-20 | FR-20 | Персонажи, отношения и выбор | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-21 | FR-21 | События: отдельное поле | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-22 | FR-22 | События: очки, обмен, карты | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-23 | FR-23 | События: календарь и ежедневные/соревновательные механики | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-24 | FR-24 | Сохранение, reload, восстановление | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
-| T-FR-25 | FR-25 | Офлайн и прерывания | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-25 | FR-25 | Офлайн и прерывания | PARTIAL | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-26 | FR-26 | Настройки, звук, доступность | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-27 | FR-27 | Поддержка и приватность | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-28 | FR-28 | Аккаунт и синхронизация (условно) | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
@@ -62,8 +62,8 @@
 | T-NFR-12 | NFR-12 | Простота UX | PLANNED | PLANNED: 10+ target users, task protocol and recordings with consent; owner acceptance; full product/device/browser/reference validation outstanding |
 | T-NFR-13 | NFR-13 | Энергопотребление и стабильность | PLANNED | PLANNED: native power/frame instrumentation; background resume, WebView context loss; full product/device/browser/reference validation outstanding |
 
-| T-VISUAL-SLICE | NFR-14 | Интерактивный первый срез: поле и чайная | PLANNED | Actual browser/screenshots + functional regression + rights review; [Art Bible](09_ART_BIBLE.md) |
-| T-VISUAL-GATE | NFR-14 | Независимая визуальная оценка и решение владельца | PLANNED | Все обязательные критерии Art Bible; independent review и owner approval NOT_RUN |
+| T-VISUAL-SLICE | NFR-14 | Интерактивный первый срез: поле и чайная | PARTIAL | Actual browser/screenshots + functional regression + rights review; [Art Bible](09_ART_BIBLE.md) |
+| T-VISUAL-GATE | NFR-14 | Независимая визуальная оценка и решение владельца | PARTIAL | Независимые отчёты для 89d87c8 и 5fbab81, owner approval NOT_RUN |
 
 Owner acceptance separate NOT_RUN for each task. See `08_TEST_STRATEGY.md` for fixed A1–A8 criteria; no signed external release receipt.
 
