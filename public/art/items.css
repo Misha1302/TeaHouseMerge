@@ -1,0 +1,13 @@
+.item-art { display: inline-block; aspect-ratio: 1; background-image: url('./items.webp'); background-repeat: no-repeat; background-size: 400% 300%; flex-shrink: 0; }
+[data-art="leaf"] { background-position: 0.000000% 0% ; }
+[data-art="cup"] { background-position: 33.333333% 0% ; }
+[data-art="pot"] { background-position: 66.666667% 0% ; }
+[data-art="tea-tray"] { background-position: 100.000000% 0% ; }
+[data-art="tea-set"] { background-position: 0.000000% 50% ; }
+[data-art="flour"] { background-position: 33.333333% 50% ; }
+[data-art="dough"] { background-position: 66.666667% 50% ; }
+[data-art="bun"] { background-position: 100.000000% 50% ; }
+[data-art="pastry"] { background-position: 0.000000% 100% ; }
+[data-art="cake"] { background-position: 33.333333% 100% ; }
+[data-art="basket"] { background-position: 66.666667% 100% ; }
+[data-art="steamer"] { background-position: 100.000000% 100% ; }
