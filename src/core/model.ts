@@ -5,7 +5,9 @@ export type Item = {
 type Generator = { readonly cost: number; readonly outputs: readonly { readonly kind: string; readonly weight: number }[] };
 export type Order = { readonly id: string; readonly needs: readonly string[]; readonly reward: number; readonly guest?: string; readonly title?: string };
 export type Renovation = { readonly title: string; readonly room: string; readonly cost: number; readonly afterOrders: number; readonly unlock: readonly number[]; readonly dialogue: readonly string[] };
-export type Campaign = { readonly orders: readonly Order[]; readonly secondary: Generator; readonly repairs: readonly Renovation[]; readonly pantrySlots?: number };
+export type Collection = { readonly id: string; readonly title: string; readonly root: string; readonly reward: number };
+export type Discovery = { readonly known: readonly string[]; readonly claimed: readonly string[]; readonly history: 'complete' | 'partial' };
+export type Campaign = { readonly orders: readonly Order[]; readonly secondary: Generator; readonly repairs: readonly Renovation[]; readonly pantrySlots?: number; readonly collections?: readonly Collection[] };
 export type Progress = { readonly orders: number; readonly repairs: number; readonly line: number };
 export type Definition = {
     readonly version: string;
@@ -39,6 +41,7 @@ export type State = {
     readonly deadline: number | null;
     readonly progress?: Progress;
     readonly pantry?: readonly (Item | null)[];
+    readonly discovery?: Discovery;
 };
 export type Command = {
     readonly revision: number;
@@ -57,11 +60,13 @@ export type Command = {
     readonly type: 'discard' | 'store'; readonly cell: number;
 } | {
     readonly type: 'retrieve'; readonly slot: number;
+} | {
+    readonly type: 'claim'; readonly collection: string;
 });
 export type Result = {
     readonly ok: true;
     readonly state: State;
-    readonly effect: 'move' | 'merge' | 'generate' | 'order' | 'tick' | 'repair' | 'dialogue' | 'discard' | 'store' | 'retrieve';
+    readonly effect: 'move' | 'merge' | 'generate' | 'order' | 'tick' | 'repair' | 'dialogue' | 'discard' | 'store' | 'retrieve' | 'claim';
 } | {
     readonly ok: false;
     readonly reason: string;
@@ -75,8 +80,31 @@ export const freeze = (s: State): State => Object.freeze({
     ...s,
     ...(s.progress ? { progress: Object.freeze({ ...s.progress }) } : {}),
     ...(s.pantry ? { pantry: freezeItems(s.pantry) } : {}),
+    ...(s.discovery ? { discovery: Object.freeze({ ...s.discovery, known: Object.freeze([...s.discovery.known]), claimed: Object.freeze([...s.discovery.claimed]) }) } : {}),
     board: freezeItems(s.board)
 });
+export function chain(d: Definition, root: string): string[] {
+    const kinds: string[] = [];
+    let cursor: string | null = root;
+    while (cursor !== null && Object.hasOwn(d.items, cursor) && !kinds.includes(cursor)) {
+        kinds.push(cursor);
+        cursor = d.items[cursor]!.next;
+    }
+    return kinds;
+}
+export function collectionReady(s: State, d: Definition, id: string): boolean {
+    const c = d.campaign?.collections?.find(c => c.id === id);
+    return Boolean(c && s.discovery && !s.discovery.claimed.includes(id) && chain(d,c.root).every(k => s.discovery!.known.includes(k)));
+}
+// Migration uses only provable observations: initial contents, extant instances and fulfilled orders.
+export function observedKinds(s: Pick<State,'board'|'pantry'|'progress'>, d: Definition): string[] {
+    return [...new Set([
+        ...d.initial.filter((k): k is string => k !== null),
+        ...s.board.flatMap(i => i ? [i.kind] : []),
+        ...(s.pantry ?? []).flatMap(i => i ? [i.kind] : []),
+        ...(d.campaign?.orders.slice(0, s.progress?.orders ?? 0).flatMap(o => [...o.needs]) ?? []),
+    ])];
+}
 export function validateDefinition(d: Definition): void {
     const has = (k: string) => Object.hasOwn(d.items, k);
     if (!d.version || !nat(d.cols) || !nat(d.rows) || d.cols < 1 || d.rows < 1 || d.cols * d.rows !== d.initial.length || d.initial.length > 100 || new Set(d.blocked).size !== d.blocked.length || d.blocked.some(i => !nat(i) || i >= d.initial.length || d.initial[i] !== null))
@@ -97,7 +125,7 @@ export function validateDefinition(d: Definition): void {
     if (d.initial.some(k => k !== null && !has(k)) || !nat(d.generator.cost) || d.generator.cost < 1 || d.generator.cost > d.economy.cap || !nat(d.economy.cap) || !nat(d.economy.interval) || d.economy.interval < 1 || !nat(weights) || weights < 1 || d.generator.outputs.some(o => !has(o.kind) || !nat(o.weight) || o.weight < 1) || !d.order.id || !d.order.needs.length || d.order.needs.some(k => !has(k)) || !nat(d.order.reward))
         throw Error('invalid content');
     if (d.campaign) {
-        const { orders, secondary, repairs, pantrySlots } = d.campaign;
+        const { orders, secondary, repairs, pantrySlots, collections } = d.campaign;
         if (pantrySlots !== undefined && (!nat(pantrySlots) || pantrySlots < 1 || pantrySlots > 100)) throw Error('pantry capacity');
         if (!orders.length || orders[0]?.id !== d.order.id || orders[0]?.reward !== d.order.reward || orders[0]?.needs.join('\0') !== d.order.needs.join('\0') || new Set(orders.map(o => o.id)).size !== orders.length || orders.some(o => !o.id || !o.needs.length || o.needs.some(k => !has(k)) || !nat(o.reward)))
             throw Error('campaign orders');
@@ -113,6 +141,15 @@ export function validateDefinition(d: Definition): void {
         }
         if (!nat(orders.reduce((n, o) => n + o.reward, 0)) || orders.some(o => o.needs.length > d.initial.length - d.blocked.length || o.needs.some(k => !reachable.has(k))))
             throw Error('campaign unreachable order');
+        if (collections) {
+            const kinds = collections.flatMap(c => chain(d,c.root));
+            const incoming = new Set(Object.values(d.items).flatMap(i => i.next ? [i.next] : []));
+            if (!collections.length || new Set(collections.map(c => c.id)).size !== collections.length ||
+                collections.some(c => !c.id || !c.title || !has(c.root) || incoming.has(c.root) || !nat(c.reward)) ||
+                kinds.length !== Object.keys(d.items).length || new Set(kinds).size !== kinds.length ||
+                kinds.some(k => !reachable.has(k)) || !nat(orders.reduce((n,o)=>n+o.reward,0)+collections.reduce((n,c)=>n+c.reward,0)))
+                throw Error('invalid collection');
+        }
         const unlocked = new Set<number>();
         let spent = 0, prev = 0;
         for (const r of repairs) {
@@ -137,7 +174,8 @@ export function initial(d: Definition, now: number, seed = 123): State {
         board: d.initial.map(k => k === null ? null : { id: nextId++, kind: k }),
         nextId, energy: d.economy.cap, coins: 0, orderDone: false, rng: seed, clock: now, deadline: null,
         ...(d.campaign ? { progress: { orders: 0, repairs: 0, line: 0 } } : {}),
-        ...(d.campaign?.pantrySlots ? { pantry: Array.from({ length: d.campaign.pantrySlots }, () => null) } : {})
+        ...(d.campaign?.pantrySlots ? { pantry: Array.from({ length: d.campaign.pantrySlots }, () => null) } : {}),
+        ...(d.campaign?.collections ? { discovery: { known: [...new Set(d.initial.filter((k): k is string => k !== null))], claimed: [], history: 'complete' } } : {})
     });
 }
 export function validateState(x: unknown, d: Definition): State {
@@ -146,12 +184,23 @@ export function validateState(x: unknown, d: Definition): State {
     const s = x as State;
     if (s.schema !== 1 || s.content !== d.version || !nat(s.revision) || !nat(s.nextId) || s.nextId < 1 || !nat(s.energy) || s.energy > d.economy.cap || !nat(s.coins) || typeof s.orderDone !== 'boolean' || !nat(s.rng) || s.rng > 0xffffffff || !nat(s.clock) || !Array.isArray(s.board) || s.board.length !== d.initial.length || (s.energy === d.economy.cap ? s.deadline !== null : (!nat(s.deadline) || s.deadline <= s.clock || s.deadline - s.clock > d.economy.interval)))
         throw Error('invalid save fields');
+    const collections = d.campaign?.collections;
+    const discovery = s.discovery;
+    if (collections) {
+        if (!discovery || !Array.isArray(discovery.known) || !Array.isArray(discovery.claimed) ||
+            !['complete', 'partial'].includes(discovery.history) ||
+            new Set(discovery.known).size !== discovery.known.length ||
+            [...discovery.known].some(k=>typeof k !== 'string' || !Object.hasOwn(d.items,k)) ||
+            new Set(discovery.claimed).size !== discovery.claimed.length ||
+            [...discovery.claimed].some(id => typeof id !== 'string' || !collections.some(c => c.id===id && chain(d,c.root).every(k=>discovery.known.includes(k)))))
+            throw Error('invalid discoveries');
+    } else if (discovery !== undefined) throw Error('unexpected discoveries');
     if (d.campaign) {
         const p = s.progress;
         if (!p || !nat(p.orders) || p.orders > d.campaign.orders.length || !nat(p.repairs) || p.repairs > d.campaign.repairs.length || !nat(p.line) || p.line > (d.campaign.repairs[p.repairs - 1]?.dialogue.length ?? 0) || s.orderDone !== (p.orders === d.campaign.orders.length))
             throw Error('invalid campaign progress');
         const completed = d.campaign.repairs.slice(0, p.repairs);
-        if (completed.some(r => r.afterOrders > p.orders) || s.coins !== d.campaign.orders.slice(0, p.orders).reduce((n, o) => n + o.reward, 0) - completed.reduce((n, r) => n + r.cost, 0))
+        if (completed.some(r => r.afterOrders > p.orders) || s.coins !== d.campaign.orders.slice(0, p.orders).reduce((n, o) => n + o.reward, 0) - completed.reduce((n, r) => n + r.cost, 0) + (collections?.filter(c => discovery!.claimed.includes(c.id)).reduce((n,c)=>n+c.reward,0) ?? 0))
             throw Error('invalid campaign economy');
     } else if (s.progress !== undefined) throw Error('unexpected campaign progress');
     const capacity = d.campaign?.pantrySlots;
@@ -170,6 +219,7 @@ export function validateState(x: unknown, d: Definition): State {
         validateItem(item);
     }
     if (s.pantry) for (const item of s.pantry) validateItem(item);
+    if (discovery && observedKinds(s,d).some(k => !discovery.known.includes(k))) throw Error('missing discovery');
     return freeze(s);
 }
 export function locked(s: State, d: Definition, i: number): boolean {
@@ -215,6 +265,7 @@ export function reduce(s: State, c: Command, d: Definition): Result {
     const board = [...s.board];
     const pantry = s.pantry ? [...s.pantry] : undefined;
     let progress = s.progress;
+    let discovery = s.discovery;
     let coins = s.coins, nextId = s.nextId, orderDone = s.orderDone, rng = s.rng;
     let effect: Extract<Result, {
         ok: true;
@@ -319,14 +370,26 @@ export function reduce(s: State, c: Command, d: Definition): Result {
             board[c.cell] = null;
             effect = 'discard';
             break;
+        case 'claim': {
+            if (!discovery || !collectionReady(s,d,c.collection)) return fail('COLLECTION');
+            const cdef = d.campaign!.collections!.find(cdef=>cdef.id===c.collection)!;
+            coins += cdef.reward;
+            discovery = { ...discovery, claimed: [...discovery.claimed,c.collection] };
+            effect = 'claim';
+            break;
+        }
         case 'tick':
             if (energy === s.energy)
                 return fail('NO_CHANGE');
             break;
         default: return fail('INVALID');
     }
+    if (discovery && (effect === 'generate' || effect === 'merge')) {
+        const kind = board.find(item => item?.id === s.nextId)?.kind;
+        if (kind && !discovery.known.includes(kind)) discovery = { ...discovery, known: [...discovery.known, kind] };
+    }
     try {
-        return { ok: true, effect, state: validateState({ schema: 1, content: s.content, revision: s.revision + 1, board, nextId, energy, coins, orderDone, rng, clock: now, deadline, ...(progress ? { progress } : {}), ...(pantry ? { pantry } : {}) }, d) };
+        return { ok: true, effect, state: validateState({ schema: 1, content: s.content, revision: s.revision + 1, board, nextId, energy, coins, orderDone, rng, clock: now, deadline, ...(progress ? { progress } : {}), ...(pantry ? { pantry } : {}), ...(discovery ? { discovery } : {}) }, d) };
     }
     catch {
         return fail('LIMIT');

@@ -45,9 +45,12 @@ test('pantry full, board full, invalid slots and orders only on board',()=>{
 test('save migration garden-1 to garden-2 preserves prior state, rejects malformed pantry and shared IDs',()=>{
     const n=ok(act(base(),{type:'store',cell:0}));
     assert.deepEqual(decode(JSON.parse(JSON.stringify(n)),d),n);
-    const {pantry,...previous}=base();
-    const migrated=decode({...previous,content:'garden-1'},d);
-    assert.deepEqual(migrated,base());
+    const {collections,...legacyCampaign}=d.campaign;
+    const legacyDefinition={...d,version:'garden-2',campaign:legacyCampaign};
+    const legacy=initial(legacyDefinition,1000);
+    const {pantry,...previous}=legacy;
+    const migrated=decode({...previous,content:'garden-1'},legacyDefinition);
+    assert.deepEqual(migrated,legacy);
     for(const corrupt of [
         {...n,pantry:undefined},
         {...n,pantry:[null]},

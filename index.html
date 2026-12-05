@@ -6,7 +6,7 @@
 </head><body>
 <main>
 <header class="mast">
-  <div class="topline"><span class="seal" aria-hidden="true">茶</span><div class="resources">
+  <div class="topline"><span class="seal" aria-hidden="true">茶</span><button id="collection-open" type="button" aria-haspopup="dialog" disabled>Альбом <span id="collection-count"></span></button><div class="resources">
     <span class="resource" aria-label="Энергия"><i class="bolt" aria-hidden="true"></i><b id="energy">…</b></span>
     <span class="resource" aria-label="Монеты"><i class="coin" aria-hidden="true"></i><b id="coins">…</b></span>
   </div></div>
@@ -44,6 +44,13 @@
   <h2 id="discard-title">Удалить предмет?</h2><p id="discard-question"></p>
   <p>Это действие нельзя отменить. Предмет можно вместо этого сохранить в кладовой.</p>
   <div class="discard-actions"><button id="discard-cancel" type="button">Отмена</button><button id="discard-confirm" type="button">Удалить</button></div>
+</dialog>
+<dialog id="collection-dialog" aria-labelledby="collection-title">
+  <div class="collection-head"><div><h2 id="collection-title">Альбом находок</h2><p id="collection-summary"></p></div><button id="collection-close" type="button" aria-label="Закрыть альбом">Закрыть</button></div>
+  <p id="collection-history" hidden>Здесь только подтверждённые находки из старого сохранения. Остальные предметы могли встречаться раньше.</p>
+  <div id="collection-groups"></div>
+  <p class="collection-hint">Создавайте новые предметы и получайте награду за завершённую коллекцию.</p>
+  <p id="collection-message" role="status" aria-live="polite"></p>
 </dialog>
 <nav aria-label="Игровые экраны"><button id="tab-board" aria-pressed="true"><i class="nav-grid"></i>Чайный стол</button><button id="tab-room" aria-pressed="false"><i class="nav-room"></i>Чайная</button></nav>
 </div></main>

@@ -50,3 +50,27 @@ main:has(#room-view:not([hidden])) h1{font-size:23px}
 #room-view:not([hidden]){display:flex;flex-direction:column;flex:1}
 #room-scene{flex:1 0 auto;min-height:clamp(280px,49svh,530px)}
 .order-panel{flex-wrap:wrap}.order-copy{min-width:min-content}.order-action{margin-inline-start:auto}
+
+/* Album: a small journal that lives in the same illustrated tea-house material palette. */
+#collection-open{min-height:44px;white-space:nowrap;background:#1f4036f5;color:#fff4d8;border:1px solid #dcb87c;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:bold}
+#collection-open span{display:block;font-size:11px;color:#f0d49b}
+#collection-open.collection-available{border-color:#efc55e;box-shadow:inset 0 0 0 1px #efc55e}
+#collection-dialog{width:min(410px,94vw);max-height:94svh;overflow:auto;padding:16px;color:var(--ink);background:#fff0d0;border:3px double #a17b48;border-radius:14px;box-shadow:0 12px 60px #10271ddd}
+#collection-dialog::backdrop{background:#152c239e}
+.collection-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.collection-head h2{font-size:23px}.collection-head p{font-size:13px;margin-top:4px;color:#68553b}
+#collection-close,.collection-claim{min-height:44px;flex:none;background:#315541;color:#fff3ce;border:1px solid #6d825f;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:bold}
+.collection-claim:disabled{background:#e7d5af;color:#65563c;border-color:#c8b184}
+.collection-group{margin-top:15px;padding-top:10px;border-top:1px solid #ceb483}
+.collection-group h3{font:500 20px Georgia,serif;margin:0}
+.collection-subtitle{font-size:12px;color:#776042;margin-top:4px}
+.collection-items{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:5px;padding:0;margin:9px 0}
+.collection-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.collection-art-box{width:100%;aspect-ratio:1;border-radius:7px;border:1px solid #b8945e;background:#ead4a6;display:grid;place-items:center}
+.collection-art-box .item-art{width:96%;height:96%}
+.collection-art-box.unknown{background:#d8c5a3;color:#8e7457;font:28px Georgia,serif;border-style:dashed}
+.collection-label{font-size:10px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.collection-hint,#collection-message,#collection-history{font-size:13px;line-height:1.35;margin-top:9px}
+#collection-history{background:#efe0bd;border-left:3px solid #b8945e;padding:6px 8px}
+#collection-message{min-height:1em}
+@media(max-width:360px){#collection-open{padding:3px 7px;font-size:12px}#collection-dialog{padding:12px}.collection-label{font-size:9px}}

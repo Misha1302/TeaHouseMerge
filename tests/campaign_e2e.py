@@ -15,6 +15,15 @@ def campaign_cycle(browser, url, width, height, touch):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         prefix=OUT / f"campaign-{width}x{height}"
         page.screenshot(path=f"{prefix}-initial.png",full_page=True)
+        if width == 320:
+            page.locator("#collection-open").click()
+            expect(page.locator("#collection-summary")).to_have_text("5 из 10 находок")
+            expect(page.locator(".collection-item .item-art")).to_have_count(5)
+            expect(page.locator(".collection-art-box.unknown")).to_have_count(5)
+            expect(page.locator("#collection-history")).to_be_hidden()
+            expect(page.locator(".collection-claim:disabled")).to_have_count(2)
+            page.screenshot(path=str(OUT / "campaign-collection-320-initial.png"),full_page=True)
+            page.locator("#collection-close").click()
         initial=board(page)
         if touch:
             drag(page,0,2,touch=True)
@@ -42,6 +51,7 @@ def campaign_cycle(browser, url, width, height, touch):
             assert board(page)==initial
         drag(page,0,1,touch=touch)
         expect(cell(page,1)).to_have_attribute("data-kind","cup")
+        expect(page.locator("#collection-count")).to_have_text("6/10")
         expect(page.locator("#order")).to_be_enabled()
         if touch:
             page.locator("#order").tap()
@@ -155,6 +165,25 @@ def complete_campaign(browser, url):
         page.locator("#tab-room").press("Enter")
         expect(page.locator("#room-scene")).to_have_attribute("data-stage","3")
         page.screenshot(path=str(OUT / "campaign-complete-final.png"),full_page=True)
+        page.locator("#collection-open").press("Enter")
+        expect(page.locator("#collection-summary")).to_have_text("10 из 10 находок")
+        expect(page.locator(".collection-art-box.unknown")).to_have_count(0)
+        page.screenshot(path=str(OUT / "campaign-collection-complete.png"),full_page=True)
+        tea=page.locator('[data-collection-id="tea-chain"]')
+        bakery=page.locator('[data-collection-id="bakery-chain"]')
+        tea.press("Enter")
+        coins(page,72)
+        expect(tea).to_be_disabled()
+        bakery.press("Enter")
+        coins(page,82)
+        expect(bakery).to_be_disabled()
+        page.screenshot(path=str(OUT / "campaign-collection-claimed.png"),full_page=True)
+        page.reload()
+        coins(page,82)
+        page.locator("#collection-open").press("Enter")
+        expect(tea).to_be_disabled()
+        expect(bakery).to_be_disabled()
+    print("PASS album full discovery and both claims exactly once across reload",flush=True)
     print("PASS full campaign via real UI: all six orders, three repairs, final balance 62, all cells unlocked, reload",flush=True)
 
 def pantry_flow(browser,url):
@@ -165,12 +194,17 @@ def pantry_flow(browser,url):
         original=stored_progress(page,database=database)
         item=original["board"][0]
         # A real old-content record, migration occurs on load and must preserve progress.
-        prior={k:v for k,v in original.items() if k!="pantry"}
+        prior={k:v for k,v in original.items() if k not in ("pantry","discovery")}
         prior["content"]="garden-1"
         stored_progress(page,prior,database)
         page.reload()
         energy(page,60)
-        assert stored_progress(page,database=database)==original
+        expected={**original,"discovery":{**original["discovery"],"history":"partial"}}
+        assert stored_progress(page,database=database)==expected
+        page.locator("#collection-open").tap()
+        expect(page.locator("#collection-history")).to_be_visible()
+        expect(page.locator("#collection-summary")).to_have_text("5 из 10 находок")
+        page.locator("#collection-close").tap()
         cell(page,0).tap()
         expect(cell(page,0)).to_have_class("cell selected")
         page.locator("#pantry-open").tap()
@@ -184,8 +218,13 @@ def pantry_flow(browser,url):
         assert saved["nextId"]==original["nextId"] and saved["energy"]==original["energy"]
         page.screenshot(path=str(OUT / "campaign-pantry-stored.png"),full_page=True)
         page.locator("#pantry-close").tap()
+        # Direct Garden-2 migration with a stored item; identity/ledger unchanged.
+        prior2={k:v for k,v in saved.items() if k!="discovery"}
+        prior2["content"]="garden-2"
+        stored_progress(page,prior2,database)
         page.reload()
         expect(page.locator("#pantry-count")).to_have_text("1")
+        assert stored_progress(page,database=database)==saved
         page.locator("#pantry-open").tap()
         page.locator('[data-slot="0"]').tap()
         expect(page.locator("#pantry-summary")).to_have_text("0 из 6 мест занято")

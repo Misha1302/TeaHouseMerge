@@ -14,7 +14,7 @@ npm test
 npm run dev
 ```
 
-Open http://127.0.0.1:4173/ for the illustrated chapter. Merge the two leaves, serve the guest, open the tea shop and repair the window. Open /gallery.html for the production atlas and room stages. The original reproducible fixture lives at /fixture.html. Open `/renderer.html?renderer=phaser`, switch the parameter to `pixi` or `dom`, and add `&mode=room` for the room workload. The static server binds loopback.
+Open http://127.0.0.1:4173/ for the illustrated chapter. Merge the two leaves, serve the guest, open the tea shop and repair the window. Open the album in the header to inspect observed items and claim a one-time collection reward; previous garden saves migrate with an explicit partial-history marker. Open /gallery.html for the production atlas and room stages. The original reproducible fixture lives at /fixture.html. Open `/renderer.html?renderer=phaser`, switch the parameter to `pixi` or `dom`, and add `&mode=room` for the room workload. The static server binds loopback.
 
 ## Browser verification
 

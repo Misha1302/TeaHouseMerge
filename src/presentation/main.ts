@@ -1,7 +1,7 @@
 import { activateOrder } from './activate.js';
 import { animateCommitted } from './feedback.js';
 import { errors } from './messages.js';
-import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, moveReason, type Command } from '../core/model.js';
+import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, moveReason, chain, collectionReady, type Command } from '../core/model.js';
 import { campaign as d } from '../content/campaign.js';
 import { openSave } from '../platform/storage.js';
 import { Session } from '../platform/session.js';
@@ -9,6 +9,8 @@ const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElem
 const grid = el('board'), message = el('message'), gen = el<HTMLButtonElement>('generate'), secondary = el<HTMLButtonElement>('generate-secondary'), order = el<HTMLButtonElement>('order');
 const repair = el<HTMLButtonElement>('repair'), nextDialogue = el<HTMLButtonElement>('next-dialogue'), discard = el<HTMLButtonElement>('discard');
 const pantryDialog = el<HTMLDialogElement>('pantry-dialog');
+const collectionDialog = el<HTMLDialogElement>('collection-dialog');
+const collectionOpen = el<HTMLButtonElement>('collection-open'), collectionClose = el<HTMLButtonElement>('collection-close');
 const discardDialog = el<HTMLDialogElement>('discard-dialog');
 let discardPending: {cell:number;revision:number} | null = null;
 const pantryOpen = el<HTMLButtonElement>('pantry-open'), pantryStore = el<HTMLButtonElement>('pantry-store'), pantryClose = el<HTMLButtonElement>('pantry-close');
@@ -116,6 +118,7 @@ function render() {
     el('tab-room').classList.toggle('available', Boolean(unlocked || dialogue));
     discard.disabled = !selected;
     renderPantry();
+    renderCollection();
     const selectedKind = selected ? s.board[selected.cell]?.kind : undefined;
     el('hint').textContent = selectedKind ? `Выбран предмет: ${title(selectedKind)}. Соедините с таким же или сохраните в кладовой.` : unlocked ? 'Пора заглянуть в чайную и выполнить ремонт.' : dialogue ? 'В чайной вас ждёт разговор.' : eligible ? 'Заказ готов — отдайте его гостю.' : 'Соединяйте одинаковые предметы. Нажмите на генератор, чтобы пополнить поле.';
     schedule();
@@ -155,13 +158,72 @@ function renderPantry() {
     }
 }
 
+function renderCollection() {
+    const s = session.snapshot, discovery = s.discovery!;
+    const total = Object.keys(d.items).length;
+    el('collection-count').textContent = `${discovery.known.length}/${total}`;
+    collectionOpen.setAttribute('aria-label', `Альбом находок: ${discovery.known.length} из ${total}`);
+    el('collection-summary').textContent = `${discovery.known.length} из ${total} находок`;
+    el('collection-history').hidden = discovery.history === 'complete';
+    const groups = el('collection-groups');
+    const focused = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.collectionId : undefined;
+    groups.replaceChildren();
+    for (const definition of d.campaign.collections) {
+        const kinds = chain(d,definition.root);
+        const section = document.createElement('section');
+        section.className = 'collection-group';
+        const heading = document.createElement('h3');
+        heading.textContent = definition.title;
+        const summary = document.createElement('p');
+        summary.textContent = `${kinds.filter(k => discovery.known.includes(k)).length} из ${kinds.length}`;
+        summary.className = 'collection-subtitle';
+        const items = document.createElement('ol');
+        items.className = 'collection-items';
+        kinds.forEach((kind,i) => {
+            const li = document.createElement('li');
+            li.className = 'collection-item';
+            const known = discovery.known.includes(kind);
+            const artBox = document.createElement('span');
+            artBox.className = 'collection-art-box';
+            if (known) artBox.append(itemArt(kind));
+            else {
+                artBox.classList.add('unknown');
+                artBox.textContent = '?';
+                artBox.setAttribute('aria-hidden','true');
+            }
+            const label = document.createElement('span');
+            label.className = 'collection-label';
+            label.textContent = known ? title(kind) : 'Скрыто';
+            li.append(artBox,label);
+            li.setAttribute('aria-label', `Уровень ${i+1}: ${known ? label.textContent : 'предмет пока не подтверждён'}`);
+            items.append(li);
+        });
+        const claim = document.createElement('button');
+        claim.type = 'button';
+        claim.dataset.collectionId = definition.id;
+        claim.className = 'collection-claim';
+        claim.disabled = !collectionReady(s,d,definition.id);
+        claim.textContent = discovery.claimed.includes(definition.id) ? 'Награда получена' : `Награда · +${definition.reward} монет`;
+        section.append(heading,summary,items,claim);
+        groups.append(section);
+    }
+    collectionOpen.classList.toggle('collection-available', d.campaign.collections.some(c => collectionReady(s,d,c.id)));
+    if (focused) {
+        const next = Array.from(groups.querySelectorAll<HTMLButtonElement>('[data-collection-id]')).find(b=>b.dataset.collectionId===focused);
+        if (next && !next.disabled) next.focus();
+        else if (collectionDialog.open) collectionClose.focus();
+    }
+}
+
 function showMessage(text: string, persistent = false) {
     window.clearTimeout(messageTimer);
-    message.textContent = persistent || !pantryDialog.open ? text : '';
+    message.textContent = persistent || (!pantryDialog.open && !collectionDialog.open) ? text : '';
+    el('collection-message').textContent = collectionDialog.open ? text : '';
     el('pantry-message').textContent = pantryDialog.open ? text : '';
     if (!persistent) messageTimer = window.setTimeout(() => {
         message.textContent = '';
         el('pantry-message').textContent = '';
+        el('collection-message').textContent = '';
     }, 3200);
 }
 function schedule() {
@@ -178,7 +240,8 @@ type Input =
     | { type: 'generate'; generator?: 'secondary' }
     | { type: 'order' | 'tick' | 'repair' | 'dialogue' }
     | { type: 'discard' | 'store'; cell: number }
-    | { type: 'retrieve'; slot: number };
+    | { type: 'retrieve'; slot: number }
+    | { type: 'claim'; collection: string };
 
 async function dispatch(input: Input, revision = session.snapshot.revision) {
     if (recovery) return;
@@ -187,14 +250,16 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
     const result = await session.dispatch({ ...input, revision, now: Date.now() } as Command);
     if (result.ok) {
         animateCommitted(previous, result.state, result.effect, d);
+        const discovered = (result.state.discovery?.known.length ?? 0) > (previous.discovery?.known.length ?? 0);
         const feedback = {
-            merge: 'Получен новый предмет!',
+            merge: discovered ? 'Новая находка в альбоме!' : 'Получен новый предмет!',
             order: `Заказ выполнен. +${previousOrder?.reward ?? 0} монет`,
-            generate: `Предмет создан. −${input.type === 'generate' && input.generator === 'secondary' ? d.campaign.secondary.cost : d.generator.cost} энергия`,
+            generate: `${discovered ? 'Новая находка' : 'Предмет создан'}. −${input.type === 'generate' && input.generator === 'secondary' ? d.campaign.secondary.cost : d.generator.cost} энергия`,
             repair: 'Чайная обновлена. Новая клетка открыта!',
             discard: 'Клетка освобождена.',
             store: 'Предмет сохранён в кладовой.',
             retrieve: 'Предмет возвращён на чайный стол.',
+            claim: `Коллекция завершена. +${result.state.coins - previous.coins} монет`,
             dialogue: 'История продолжается.',
             move: 'Предмет перемещён.',
             tick: '',
@@ -219,6 +284,8 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
             window.clearTimeout(timer);
             finishDrag();
             if (pantryDialog.open) pantryDialog.close();
+            if (collectionDialog.open) collectionDialog.close();
+            collectionOpen.disabled = true;
             if (discardDialog.open) discardDialog.close();
             el('app').setAttribute('inert', '');
             return;
@@ -360,6 +427,18 @@ async function boot() {
             void dispatch({ type: 'discard', cell }, revision);
         };
         discardDialog.addEventListener('close', () => { discardPending = null; });
+        collectionOpen.onclick = () => {
+            if (recovery || collectionDialog.open) return;
+            renderCollection();
+            collectionDialog.showModal();
+            collectionClose.focus();
+        };
+        collectionClose.onclick = () => collectionDialog.close();
+        collectionDialog.addEventListener('close', () => { el('collection-message').textContent = ''; });
+        el('collection-groups').addEventListener('click', e => {
+            const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-collection-id]');
+            if (b && !b.disabled && b.dataset.collectionId) void dispatch({ type: 'claim', collection: b.dataset.collectionId });
+        });
         pantryOpen.onclick = () => {
             if (recovery || pantryDialog.open) return;
             renderPantry();
@@ -389,6 +468,7 @@ async function boot() {
         render();
         void dispatch({ type: 'tick' });
         el('app').removeAttribute('inert');
+        collectionOpen.disabled = false;
     } catch (e) {
         console.error(e);
         showMessage('Сохранение недоступно или повреждено. Оно не было перезаписано. Перезагрузите страницу после восстановления доступа.', true);

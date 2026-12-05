@@ -10,7 +10,7 @@ const orders = [
     { id: 'farewell', guest: 'Линь', title: 'Последний чай на сегодня', needs: ['cup', 'bun'], reward: 20 },
 ] as const satisfies readonly Order[];
 export const campaign = {
-    version: 'garden-2', cols: 6, rows: 6, blocked: [29, 34, 35],
+    version: 'garden-3', cols: 6, rows: 6, blocked: [29, 34, 35],
     items: {
         leaf: { title: 'Чайный лист', next: 'cup' },
         cup: { title: 'Чашка чая', next: 'pot' },
@@ -37,6 +37,10 @@ export const campaign = {
     campaign: {
         orders,
         pantrySlots: 6,
+        collections: [
+            { id:'tea-chain', title:'Чайная коллекция', root:'leaf', reward:10 },
+            { id:'bakery-chain', title:'Коллекция выпечки', root:'flour', reward:10 },
+        ],
         secondary: { cost: 1, outputs: [{ kind: 'flour', weight: 3 }, { kind: 'dough', weight: 1 }] },
         repairs: [
             { title: 'Прибраться у окна', room: 'Старая чайная', cost: 12, afterOrders: 1, unlock: [29], dialogue: ['Мэй: Теперь здесь совсем другой свет!', 'Мэй: Давай приготовим что-нибудь к чаю.'] },
