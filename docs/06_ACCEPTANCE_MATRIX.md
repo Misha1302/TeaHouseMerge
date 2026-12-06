@@ -70,7 +70,7 @@
 | T-NFR-04 | NFR-04 | Отзывчивость ввода | PLANNED | PLANNED: high-speed capture/performance markers, touch/mouse; full product/device/browser/reference validation outstanding |
 | T-NFR-05 | NFR-05 | Запуск и память | PLANNED | PLANNED: actual Android/iOS traces, offline and resource-load cases; revise budgets with owner; full product/device/browser/reference validation outstanding |
 | T-NFR-06 | NFR-06 | Адаптация экрана и доступность | PLANNED | PLANNED: Playwright geometry/screenshots + real device, keyboard/accessibility audit; full product/device/browser/reference validation outstanding |
-| T-NFR-07 | NFR-07 | Сохранность данных | PLANNED | npm run lint; npm run test; npm run test:e2e; full product/device/browser/reference validation outstanding |
+| T-NFR-07 | NFR-07 | Сохранность данных | PARTIAL | npm test; save_fixtures.test.mjs tested 7a79a8b (3 real old-build saves migrate with every field preserved, no coins/XP granted; R4 refuses unknown versions); old migration test proven tautological; physical kill/eviction NOT_RUN |
 | T-NFR-08 | NFR-08 | Безопасность и приватность | PLANNED | PLANNED: secret/dependency scan, security review, sandbox replay, data-flow audit; full product/device/browser/reference validation outstanding |
 | T-NFR-09 | NFR-09 | Воспроизводимость разработки | PARTIAL | npm run lint (scripts/toolchain.py pins node/lock/CI/python); tested 840e560; local node drift recorded, clean-clone proof and physical gate pending |
 | T-NFR-10 | NFR-10 | Качество контента и права | PLANNED | PLANNED: validator + manifest review + approved art samples; full product/device/browser/reference validation outstanding |

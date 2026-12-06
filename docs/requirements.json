@@ -788,10 +788,10 @@
    "acceptance": "IDB E2E multi-tab/quota/crash, device tests; save schema fixtures",
    "product_status": "PLANNED",
    "spike_status": "PARTIAL",
-   "verification": "npm run lint; npm run test; npm run test:e2e",
-   "blocker": "full product/device/browser/reference validation outstanding",
-   "evidence_locator": "external evidence receipt for tested Git SHA; limited scope",
-   "tested_revision": null,
+   "verification": "npm test (tests/save_fixtures.test.mjs); npm run test:e2e; python3 scripts/verify.py",
+   "blocker": "Миграции проверяются записями, которые реально писала старая сборка, а не реконструкцией на 7a79a8b: три фикстуры (garden-2 из e90b86f; ранний garden-3 и он же после ремонта из 3af07c9) получены тогдашним reducer'ом и мигрируют в garden-5 с сохранением board/nextId/energy/coins/rng/revision/progress, без начисления монет и XP; decor не выдумывается. Пять сценариев tests/save_fixtures.test.mjs, npm test 78/78. Старый тест миграции был ТАВТОЛОГИЧЕН: сломанный definitionAt (garden-2 с гостями) проходил его 11/11 и валит новый. Негативные контроли M1/M2/M3 сработали (M3 после усиления R4: контрольная запись валидна для garden-1, поэтому отказ может быть только по версии). Найдено: garden-1 никогда не существовал как сборка — миграция с него реконструктивна; две разные сборки назывались garden-3 (3af07c9 без украшений, cee6249 с ними), definitionAt воспроизводит только позднюю. Открыто: физический kill/eviction и восстановление — NOT_RUN, среды нет.",
+   "evidence_locator": "tests/fixtures/saves/ (PROVENANCE.md); tests/save_fixtures.test.mjs; docs/workstreams/NFR-07-save-durability.md; tests/recovery_e2e.py; tests/e2e.py",
+   "tested_revision": "7a79a8b",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -1824,11 +1824,11 @@
    "dependencies": [],
    "deliverable": "Сохранность данных",
    "acceptance": "IDB E2E multi-tab/quota/crash, device tests; save schema fixtures",
-   "verification": "npm run lint; npm run test; npm run test:e2e",
-   "status": "PLANNED",
-   "blocker": "full product/device/browser/reference validation outstanding",
-   "evidence_locator": null,
-   "tested_revision": null
+   "verification": "npm test (tests/save_fixtures.test.mjs); npm run test:e2e; python3 scripts/verify.py",
+   "status": "PARTIAL",
+   "blocker": "Миграции проверяются записями, которые реально писала старая сборка, а не реконструкцией на 7a79a8b: три фикстуры (garden-2 из e90b86f; ранний garden-3 и он же после ремонта из 3af07c9) получены тогдашним reducer'ом и мигрируют в garden-5 с сохранением board/nextId/energy/coins/rng/revision/progress, без начисления монет и XP; decor не выдумывается. Пять сценариев tests/save_fixtures.test.mjs, npm test 78/78. Старый тест миграции был ТАВТОЛОГИЧЕН: сломанный definitionAt (garden-2 с гостями) проходил его 11/11 и валит новый. Негативные контроли M1/M2/M3 сработали (M3 после усиления R4: контрольная запись валидна для garden-1, поэтому отказ может быть только по версии). Найдено: garden-1 никогда не существовал как сборка — миграция с него реконструктивна; две разные сборки назывались garden-3 (3af07c9 без украшений, cee6249 с ними), definitionAt воспроизводит только позднюю. Открыто: физический kill/eviction и восстановление — NOT_RUN, среды нет.",
+   "evidence_locator": "tests/fixtures/saves/ (PROVENANCE.md); tests/save_fixtures.test.mjs; docs/workstreams/NFR-07-save-durability.md; tests/recovery_e2e.py; tests/e2e.py",
+   "tested_revision": "7a79a8b"
   },
   {
    "id": "T-NFR-08",
