@@ -4,7 +4,7 @@ import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, c
 import { campaign as d } from '../content/campaign.js';
 import { guestIdByName, itemKey, orderTitleKey, orderSpeechKey, orderReplyKey, guestNameKey, repairTitleKey, repairRoomKey, repairDialogueKey, collectionKey, decorKey, levelKey, unlockKey, dialogueSpeaker } from '../content/locales.js';
 import { createTranslator } from './i18n.js';
-import { openSave, SaveError, SAVE_CONTENT } from '../platform/storage.js';
+import { openSave, SaveError, SAVE_ACCESS, SAVE_CONTENT } from '../platform/storage.js';
 import { Session } from '../platform/session.js';
 import { openPreferences, normalizePreferences, DEFAULT_PREFERENCES, type Preferences, type PreferencesPort } from '../platform/preferences.js';
 import { Signals } from './audio.js';
@@ -519,13 +519,25 @@ settingsDialog.addEventListener('close', () => {
 
 // FR-24: a record this version cannot read is not an access problem, and it must not be a
 // dead end. The controls live in the header, outside #app, because #app is inert here.
-function offerRecovery() {
+//
+// R9: a write that fails mid-game lands in the same inert state. Access failures are fixed by
+// reloading once access returns, so that path gets the reload control and no destructive one.
+function offerRecovery(mode: 'content' | 'access' = 'content') {
     const box = el('save-recovery');
     const copy = el<HTMLButtonElement>('save-copy');
     const reset = el<HTMLButtonElement>('save-reset');
     const confirm = el<HTMLButtonElement>('save-reset-confirm');
+    const reload = el<HTMLButtonElement>('save-reload');
     const note = el('save-recovery-note');
     box.hidden = false;
+    // Only an unreadable record is the player's to discard. With access gone, the record is
+    // fine, so offering to delete it would be wrong.
+    const content = mode === 'content';
+    copy.hidden = !content;
+    reset.hidden = !content;
+    confirm.hidden = true;
+    note.hidden = true;
+    reload.onclick = () => window.location.reload();
     copy.onclick = async () => {
         if (!saves) return;
         const raw = await saves.readRaw();
@@ -676,6 +688,8 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
             collectionOpen.disabled = true;
             if (discardDialog.open) discardDialog.close();
             el('app').setAttribute('inert', '');
+            // R9: the record was not damaged, access was lost — reload is the whole remedy.
+            offerRecovery('access');
             flushChoices();
             return;
         }
@@ -921,9 +935,14 @@ async function boot() {
         const cause = e instanceof SaveError ? e.cause : null;
         if (cause === SAVE_CONTENT) {
             showMessage(tr.t('ui.saveUnreadable'), true);
-            offerRecovery();
+            offerRecovery('content');
         } else {
-            showMessage(tr.t('ui.saveUnavailable'), true);
+            // A known access failure can be named exactly; only a genuinely unclassified
+            // error keeps the cautious combined wording.
+            showMessage(tr.t(cause === SAVE_ACCESS ? 'ui.saveNoAccess' : 'ui.saveUnavailable'), true);
+            // R9: "reload once access is restored" is advice the player cannot act on while
+            // every control sits inside an inert #app.
+            offerRecovery('access');
         }
     }
 }

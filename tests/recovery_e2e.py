@@ -264,6 +264,48 @@ def inert_app_does_not_look_playable(browser, url):
         print(f"PASS FR-24 the inert game is visibly not playable (opacity {style['opacity']})", flush=True)
 
 
+def a_failed_write_mid_game_is_not_a_dead_end(browser, url):
+    """R9: a real write failure during play must not strand the player.
+
+    The failure is injected at the storage API, not stubbed in app code, so this exercises the
+    real catch path in the game: surfacing, inert #app and whatever recovery is offered.
+    """
+    with game(browser, 390, 844, True) as page:
+        page.goto(url)
+        booted(page)
+        before = stored_progress(page, database=GAME_DB)
+        page.evaluate(
+            """() => {
+                IDBObjectStore.prototype.put = function () {
+                    throw new DOMException('quota exceeded', 'QuotaExceededError');
+                };
+            }"""
+        )
+        page.locator('[data-cell="0"]').press("Enter")
+        page.locator('[data-cell="1"]').press("Enter")
+        page.wait_for_timeout(700)
+
+        text = message(page)
+        # The record was never damaged, only the write failed; a destructive control here
+        # would invite the player to delete a save that is perfectly fine.
+        assert "повреждено" not in text, f"R9 a failed write blames the record: {text!r}"
+        usable = page.evaluate(USABLE)
+        assert usable == ["save-reload"], (
+            f"R9 a failed write leaves the player with no action: {usable!r}"
+        )
+        assert page.evaluate("() => document.querySelector('#save-reset').hidden"), (
+            "R9 a failed write offers to delete a record that is intact"
+        )
+
+        # R9a: the failed write left the stored record exactly as it was.
+        page.locator("#save-reload").click()
+        booted(page)
+        page.wait_for_timeout(500)
+        after = stored_progress(page, database=GAME_DB)
+        assert after == before, "R9a a failed write changed the stored record"
+        print("PASS FR-24 a failed write mid-game offers a reload and keeps the record", flush=True)
+
+
 def storage_outage_is_not_a_broken_record(browser, url):
     """R1, second half: an unavailable store must not claim the record is damaged."""
     context = browser.new_context(
@@ -280,8 +322,14 @@ def storage_outage_is_not_a_broken_record(browser, url):
         assert "доступ" in text.lower(), (
             f"R1 an unavailable store does not say it is about access: {text!r}"
         )
-        assert "не читается" not in text, (
-            f"R1 an unavailable store claims the record itself is unreadable: {text!r}"
+        # R9: the two causes were still sharing "недоступно или повреждено". With the cause
+        # known to be access, the record must not be called damaged as well.
+        assert "повреждено" not in text, (
+            f"R1 an access failure still calls the record damaged: {text!r}"
+        )
+        # And the dead end is gone: the advice can be carried out.
+        assert page.evaluate(USABLE) == ["save-reload"], (
+            f"R9 an access failure leaves no way to act: {page.evaluate(USABLE)!r}"
         )
         print(f"PASS FR-24 an unavailable store is not reported as a broken record: {text[:60]!r}", flush=True)
     finally:
@@ -302,6 +350,7 @@ def main():
                 inert_app_does_not_look_playable(browser, url)
                 failure_screen_speaks_the_chosen_language(browser, url)
                 storage_outage_is_not_a_broken_record(browser, url)
+                a_failed_write_mid_game_is_not_a_dead_end(browser, url)
             finally:
                 browser.close()
 
