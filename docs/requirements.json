@@ -686,10 +686,10 @@
    "acceptance": "fitness + review + replay; inspect architecture each change",
    "product_status": "PLANNED",
    "spike_status": "PARTIAL",
-   "verification": "npm run lint; npm run test; npm run test:e2e",
-   "blocker": "full product/device/browser/reference validation outstanding",
-   "evidence_locator": "external evidence receipt for tested Git SHA; limited scope",
-   "tested_revision": null,
+   "verification": "npm run lint (scripts/fitness.mjs); npm test; npm run test:e2e",
+   "blocker": "Границы единого владельца состояния закреплены на 984f4d2 (src/ не менялся — контракт соблюдался, чинилась проверка): все mutation идут через typed reducer (12 dispatch-типов = union Command, прямых session.snapshot = нет), session.dispatch коммитит ДО публикации снимка, второго хранилища нет. Fitness расширен: N1a все формы импорта (именованный, type-only, side-effect import 'x', реэкспорт, динамический) — side-effect import '../platform/storage.js' в core раньше проходил молча; N1b localStorage/sessionStorage запрещены во всех группах, включая platform; N1c setInterval в presentation только в явном списке тикера, список сверяется с фактом. Негативные контроли M1/M2/M3 сработали точечно. Открыто: проверка статическая и не доказывает отсутствие мутаций; I08 (CAS) держится двухтабным e2e, publish-after-save — юнитом, второго владельца этих утверждений сознательно не заводил.",
+   "evidence_locator": "scripts/fitness.mjs; docs/workstreams/NFR-01-single-owner.md; tests/e2e.py (multi-tab CAS)",
+   "tested_revision": "984f4d2",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -1728,11 +1728,11 @@
    "dependencies": [],
    "deliverable": "Единый владелец состояния",
    "acceptance": "fitness + review + replay; inspect architecture each change",
-   "verification": "npm run lint; npm run test; npm run test:e2e",
-   "status": "PLANNED",
-   "blocker": "full product/device/browser/reference validation outstanding",
-   "evidence_locator": null,
-   "tested_revision": null
+   "verification": "npm run lint (scripts/fitness.mjs); npm test; npm run test:e2e",
+   "status": "PARTIAL",
+   "blocker": "Границы единого владельца состояния закреплены на 984f4d2 (src/ не менялся — контракт соблюдался, чинилась проверка): все mutation идут через typed reducer (12 dispatch-типов = union Command, прямых session.snapshot = нет), session.dispatch коммитит ДО публикации снимка, второго хранилища нет. Fitness расширен: N1a все формы импорта (именованный, type-only, side-effect import 'x', реэкспорт, динамический) — side-effect import '../platform/storage.js' в core раньше проходил молча; N1b localStorage/sessionStorage запрещены во всех группах, включая platform; N1c setInterval в presentation только в явном списке тикера, список сверяется с фактом. Негативные контроли M1/M2/M3 сработали точечно. Открыто: проверка статическая и не доказывает отсутствие мутаций; I08 (CAS) держится двухтабным e2e, publish-after-save — юнитом, второго владельца этих утверждений сознательно не заводил.",
+   "evidence_locator": "scripts/fitness.mjs; docs/workstreams/NFR-01-single-owner.md; tests/e2e.py (multi-tab CAS)",
+   "tested_revision": "984f4d2"
   },
   {
    "id": "T-NFR-02",
