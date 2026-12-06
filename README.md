@@ -14,6 +14,8 @@ Independent code-first 2D game project, targeted behavioral equivalence to Merge
 
 [Локализация RU/EN: переключение языка, кадры и запись на 9ba1901](docs/visual-audit/review-9ba1901/OWNER_RU.md).
 
+[Энергия: причина отказа и время восстановления на 4e24950](docs/visual-audit/review-4e24950/OWNER_RU.md).
+
 ## Run locally
 
 Use Node 22.16.0 (see `.nvmrc`). TypeScript and renderer dependencies are pinned in the npm lockfile.

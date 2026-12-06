@@ -1,0 +1,72 @@
+{
+ "revision": "4e24950",
+ "codeCommit": "4e24950",
+ "note": "FR-12 presentation: reason for a refused maker and the time to the next unit. Screens read from the built dist, not from the TypeScript sources.",
+ "screens": [
+  {
+   "file": "energy-320x740-text150-en-after.png",
+   "sha256": "76b12dfc2433949c53813a27b7031c1738d9249a93e1cbdc1b01ca71f2b57954",
+   "bytes": 270772,
+   "pixels": [
+    320,
+    1017
+   ],
+   "identicalToSource": true
+  },
+  {
+   "file": "energy-320x740-text150-ru-after.png",
+   "sha256": "21883985c62d5baf30dd0e6b00c1f29e4b4e4c2fdaa110377d0104d66b465331",
+   "bytes": 275147,
+   "pixels": [
+    320,
+    1094
+   ],
+   "identicalToSource": true
+  },
+  {
+   "file": "energy-390x844-before-56a313d.png",
+   "sha256": "8e8536bc239afe8e9fb21a46ff5902418935921aad11f6551b04a22e70410f50",
+   "bytes": 312558,
+   "pixels": [
+    390,
+    845
+   ],
+   "identicalToSource": true
+  },
+  {
+   "file": "energy-390x844-en-after.png",
+   "sha256": "b278d2a95ea61dd2d956ffadb3d8cd96c341c33a7354dc26021af448bf82fb71",
+   "bytes": 308686,
+   "pixels": [
+    390,
+    845
+   ],
+   "identicalToSource": true
+  },
+  {
+   "file": "energy-390x844-ru-after.png",
+   "sha256": "9a5acb93bd92363c865387dc0d37df540145015d207cf0a05d10c5ed35c023ad",
+   "bytes": 312148,
+   "pixels": [
+    390,
+    845
+   ],
+   "identicalToSource": true
+  }
+ ],
+ "notRun": [
+  "owner acceptance of the economy numbers (cap/interval/cost) — AUTHOR_DECISION, unchanged by this round",
+  "physical device / APK for this revision (Chromium/Playwright on loopback only)",
+  "the cap branch of the countdown guard has no isolated negative control: at energy === cap the saved deadline is already null (validateState), so removing the guard does not change behaviour"
+ ],
+ "defects": [
+  {
+   "id": "VIS-17",
+   "status": "FIXED_IN_THIS_REVISION",
+   "observed": "At zero energy the player saw only a dead maker button: no message, no reason, no time to the next unit, and #hint still told them to press the generator.",
+   "cause": "gen.disabled was native, so the click never reached the reducer and reason ENERGY could not be shown; deadline was never rendered.",
+   "change": "aria-disabled keeps the maker clickable so the click carries the reason; #energy-refill shows 'in N s' with a 1 s ticker, hidden at the cap; hint names the wait instead of the generator.",
+   "negativeControl": "Pre-fix build 56a313d at energy 0: disabled=true, message '', hasRefill=false, hint 'Нажмите на генератор…'. After the fix the same click yields 'Энергия восстанавливается. Попробуйте позже.'"
+  }
+ ]
+}

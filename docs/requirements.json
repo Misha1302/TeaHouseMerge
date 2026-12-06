@@ -1,1983 +1,1983 @@
 {
-  "version": 3,
-  "scope": "product contract candidate; not user accepted; executed evidence separate keyed by full Git SHA",
-  "requirements": [
-    {
-      "id": "FR-01",
-      "title": "Запуск и возобновление",
-      "source": "O08/PROPOSED",
-      "priority": "P1",
-      "owner": "platform",
-      "dependencies": [
-        "FR-24"
-      ],
-      "contract": "При открытии приложение валидирует контент и сохранение, восстанавливает последнее подтверждённое состояние и актуальные дедлайны. При первом запуске создаёт профиль только если записи действительно нет. Ошибка загрузки или неизвестная версия не сбрасывает прогресс.",
-      "acceptance": "Given валидное сохранение и пропущенный дедлайн, when reload/resume, then тот же board/order/balance с разрешённым восстановлением; при ошибке показывается recovery без overwrite.",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-02",
-      "title": "Обучение первому циклу",
-      "source": "O01/INFERRED",
-      "priority": "P1",
-      "owner": "UX",
-      "dependencies": [
-        "FR-01",
-        "FR-03",
-        "FR-04",
-        "FR-09",
-        "FR-10"
-      ],
-      "contract": "Новый игрок получает контекстные подсказки для merge → заказа → ремонта; завершённый шаг фиксируется, прерывание возобновляет нужный шаг. Не блокировать уже понятное действие лишней модальностью. Ремонт на раннем вертикальном срезе использует контракт FR-17, полная room graph позже.",
-      "acceptance": "Given новый профиль, when выполнить первый цикл с одним перерывом, then игрок видит только актуальную подсказку и получает каждую награду один раз.",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-03",
-      "title": "Поле и состояние клеток",
-      "source": "O02/O11/SOURCE_BASED+UNKNOWN",
-      "priority": "P1",
-      "owner": "core",
-      "dependencies": [
-        "FR-24"
-      ],
-      "contract": "Доска определена контентом (размер, типы клеток, initial items). Отображает занятые, пустые, ограниченные клетки и доступность; размер оригинала после R02. На границах и полном поле не теряет предметы.",
-      "acceptance": "Given фиксированная конфигурация, when загрузить, then все клетки/предметы совпадают с projection; locked/overflow не меняют баланс или IDs.",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-04",
-      "title": "Объединение предметов",
-      "source": "O01/O11/SOURCE_BASED+UNKNOWN",
-      "priority": "P1",
-      "owner": "core",
-      "dependencies": [
-        "FR-03"
-      ],
-      "contract": "Совместимые предметы переходят по разрешённому ребру chain; две исходные сущности расходуются, новый предмет занимает целевую клетку; несовместимые/max tier/отмена сохраняют исходное состояние. Правила special merges уточняются R02.",
-      "acceptance": "Given два одинаковых не-max и другая пара, when drop, then valid создаёт один next, invalid ничего не меняет; replay одной revision не дублирует.",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-05",
-      "title": "Перенос, отмена и lock/unlock",
-      "source": "O09/O11/UNKNOWN",
-      "priority": "P1",
-      "owner": "core",
-      "dependencies": [
-        "FR-03",
-        "FR-04"
-      ],
-      "contract": "Перенос в свободную доступную клетку сохраняет identity, drag outside/cancel не меняет модель. Swap, undo и разблокировка только после подтверждения/утверждения rules. Нет ручной синхронизации.",
-      "acceptance": "Given occupied/empty/locked/max and stale gesture, when move/cancel, then соблюдается таблица переходов R02, нет потерянных items.",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-06",
-      "title": "Генераторы и RNG",
-      "source": "O11/UNKNOWN",
-      "priority": "P1",
-      "owner": "economy",
-      "dependencies": [
-        "FR-03"
-      ],
-      "contract": "По действию на доступный генератор создаётся предмет из versioned loot table, списывается цена и заряд атомарно; полный board, недостаток энергии или cooldown — отказ. Условия открытия, веса, multipliers по R03/R04.",
-      "acceptance": "Given charge and free cell, when generate, then ровно один валидный item, точные расходы; при full/zero/cooldown состояние unchanged; replay по seed/clock равен.",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-07",
-      "title": "Цепочки и special items",
-      "source": "O09/O11/UNKNOWN",
-      "priority": "P3",
-      "owner": "content",
-      "dependencies": [
-        "FR-04",
-        "FR-06"
-      ],
-      "contract": "Весь обнаруженный каталог levels, generators, special items, lock/ice/bubble mechanics; уникальные id, tier, assets и merge graph. Не вводить неподтверждённую механику как факт.",
-      "acceptance": "Given полный утверждённый каталог, when валидировать и пройти каждое ребро, then нет циклов, dangling refs и невозможных переходов; special cases R06 покрыты.",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-08",
-      "title": "Инвентарь, удаление и переполнение",
-      "source": "O09/O11/UNKNOWN",
-      "priority": "P3",
-      "owner": "core",
-      "dependencies": [
-        "FR-03",
-        "FR-07"
-      ],
-      "contract": "Перемещение board↔storage сохраняет instance ID; ёмкости и стоимость расширения параметризованы. Продажа/удаление/undo согласно исследованной политике, необратимое действие ясно. При full/ошибке нет потери.",
-      "acceptance": "Given полный склад/поле, when transfer/sell/cancel, then атомарно изменяются только разрешённые записи, ID не дублируется и расход/награда один раз.",
-      "product_status": "PARTIAL",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-09",
-      "title": "Заказы: представление и eligibility",
-      "source": "O01/O02/SOURCE_BASED",
-      "priority": "P1",
-      "owner": "core",
-      "dependencies": [
-        "FR-03",
-        "FR-04"
-      ],
-      "contract": "Лента заказов показывает гостя, multiset требований, награду и готовность. Набор и выбор по level/story policy из R05; недоступный заказ не выглядит готовым.",
-      "acceptance": "Given разные количества требуемых предметов, when board меняется, then готовность соответствует multiset, без учёта одного item дважды.",
-      "product_status": "PARTIAL",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e",
-      "blocker": "Гость, речь и готовность по multiset реализованы; выбор заказов R05 и production-параметры открыты.",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-10",
-      "title": "Выдача заказа",
-      "source": "O01/SOURCE_BASED",
-      "priority": "P1",
-      "owner": "core",
-      "dependencies": [
-        "FR-09"
-      ],
-      "contract": "Команда completion проверяет eligibility и расходуемые IDs, атомарно потребляет их и начисляет награду; animation после commit, повтор по order ID/revision не повторяет. При ошибке save не расходует предметы.",
-      "acceptance": "Given ready/not ready и stale повтор, when complete, then exact item/coin/XP delta один раз или unchanged; после reload заказ завершён.",
-      "product_status": "PARTIAL",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e",
-      "blocker": "Отказ, расход ID, однократная выплата, STALE и несостоявшийся save проверены; XP заказа выводится из progress и проверен unit/E2E; production-параметры открыты.",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-11",
-      "title": "Обновление и выбор заказов",
-      "source": "O11/UNKNOWN",
-      "priority": "P1",
-      "owner": "economy",
-      "dependencies": [
-        "FR-09",
-        "FR-10"
-      ],
-      "contract": "Из versioned policy создаются последующие заказы по prerequisites и контексту; отмена, смена, таймер только по evidence/решению. Не создавать невозможные обязательные заказы или незакрываемые блокировки без policy.",
-      "acceptance": "Given этап прогрессии и набор завершений, when refresh/order completion, then допустимые новые требования, без duplicated IDs; R05 воспроизводим.",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-12",
-      "title": "Энергия, заряд и дедлайны",
-      "source": "O02/O09/OBSERVED+UNKNOWN",
-      "priority": "P1",
-      "owner": "economy",
-      "dependencies": [
-        "FR-06"
-      ],
-      "contract": "Отображение баланса и причины расхода; recovery через deadlines, cap/charges/cooldown, explicit clock. Большие скачки и rollback обрабатываются по policy; платный баланс не доверяется клиенту.",
-      "acceptance": "Given exact boundary, foreground/background/rollback, when time advances or command, then не превышен cap, начислено ровно разрешённое, ноль расходов при failure.",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-13",
-      "title": "Валюты и баланс",
-      "source": "O02/O01/OBSERVED+SOURCE_BASED",
-      "priority": "P1",
-      "owner": "economy",
-      "dependencies": [
-        "FR-10",
-        "FR-12"
-      ],
-      "contract": "Целочисленные валюты и ledger sources/sinks; связать заказы с ремонтом и progression. Premium currency, цены, multiplier, daily reward только после R03/R05/R06 и решения. Отказ при недостатке без частичного расхода.",
-      "acceptance": "Given источник/расход и insufficient balance, when transact, then exact delta, неотрицательный баланс, атомарность, replay не удваивает.",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-14",
-      "title": "Коллекции и discovery",
-      "source": "O05/O07/SOURCE_BASED",
-      "priority": "P3",
-      "owner": "content",
-      "dependencies": [
-        "FR-07",
-        "FR-10"
-      ],
-      "contract": "Каталог открытых tiers/sets, отображение прогресса; награда за критерий открытия фиксируется по уникальному milestone, не повторяется после reload; состояние скрытых предметов не раскрывает лишнего.",
-      "acceptance": "Given неоткрытый tier и повторное discovery, when merge/claim, then прогресс и награда обновляются один раз по policy.",
-      "product_status": "PARTIAL",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-15",
-      "title": "Уровни, XP и unlocks",
-      "source": "O01/O02/SOURCE_BASED",
-      "priority": "P3",
-      "owner": "progression",
-      "dependencies": [
-        "FR-10",
-        "FR-13"
-      ],
-      "contract": "Versioned graph уровня/репутации, XP thresholds и prerequisites; открыть соответствующие generators, rooms, orders, mechanics. Не выдумывать точные пороги; blocked prerequisite виден игроку.",
-      "acceptance": "Given level threshold−1/at/above, when reward, then доступ изменяется согласно графу и rewards once; no dead-end.",
-      "product_status": "PARTIAL",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e (tests/progression.test.mjs; tests/progression_e2e.py)",
-      "blocker": "Граф уровней, XP, однократность и миграция проверены; пороги — авторское решение (AUTHOR_DECISION), паритет с Merge Teahouse (R02/R05/R06) открыт; unlocks только пояснения, гейты не реализованы.",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit + real browser scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-16",
-      "title": "Темп прогрессии и цели",
-      "source": "O09/O12/UNKNOWN",
-      "priority": "P3",
-      "owner": "economy",
-      "dependencies": [
-        "FR-11",
-        "FR-12",
-        "FR-15"
-      ],
-      "contract": "Прогрессия связывает циклы с понятными ближайшими целями. Сравнить time/orders/energy per milestone по cohort; не вводить artificial waits или платный барьер без approved policy.",
-      "acceptance": "Given approved reference sample, when симулировать и играть фиксированные milestones, then метрики попадают в заранее утверждённые интервалы; расхождения записаны.",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-17",
-      "title": "Восстановление чайной",
-      "source": "O03/O01/SOURCE_BASED",
-      "priority": "P3",
-      "owner": "room",
-      "dependencies": [
-        "FR-10",
-        "FR-13",
-        "FR-15"
-      ],
-      "contract": "Room graph и задачи ремонта, prerequisites, стоимость, награда. Выбор доступной задачи, атомарная оплата и смена scene state; выход/прерывание не дублируют ремонт.",
-      "acceptance": "Given eligible task and enough coins, when commit, then один completed task/изменённая комната/точный расход, reload сохраняет; insufficient no change.",
-      "product_status": "PARTIAL",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-18",
-      "title": "Декорации и камера",
-      "source": "O03/O06/SOURCE_BASED+OBSERVED",
-      "priority": "P3",
-      "owner": "room",
-      "dependencies": [
-        "FR-17"
-      ],
-      "contract": "Сцена с изометрической композицией, depth sorting, slots и variants; три варианта мебели там, где подтверждено; preview и сохранение выбора, camera/long press по R07. Нет потери ранее earned decor.",
-      "acceptance": "Given unlocked slot with variants, when choose/confirm/change and reload, then совпадают variant/placement и cost policy; invalid overlap rejected.",
-      "product_status": "PARTIAL",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-19",
-      "title": "Сюжетные главы и диалоги",
-      "source": "O04/SOURCE_BASED",
-      "priority": "P3",
-      "owner": "story",
-      "dependencies": [
-        "FR-15",
-        "FR-17"
-      ],
-      "contract": "Собственный сюжет исторической чайной и второй возможности, оригинальные имена/тексты/сцены; версионируемые nodes, unlocks, checkpoints; темп выхода глав — продуктовый план, не гарантия расписания оригинала.",
-      "acceptance": "Given eligible chapter and mid-dialog interruption, when advance/return, then правильный checkpoint и next node; unreachable branches выявляются validation.",
-      "product_status": "PARTIAL",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-20",
-      "title": "Персонажи, отношения и выбор",
-      "source": "O04/O09/INFERRED",
-      "priority": "P3",
-      "owner": "story",
-      "dependencies": [
-        "FR-19"
-      ],
-      "contract": "Оригинальные персонажи с согласованным визуалом. Choice/relationship affinity только если подтверждено или принято владельцем; choice consequences прозрачны, повторное открытие не удваивает reward.",
-      "acceptance": "Given two permitted choices, when choose/reload, then branch/relationship state conforms approved graph; отсутствуют невалидные переходы.",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-21",
-      "title": "События: отдельное поле",
-      "source": "O05/SOURCE_BASED",
-      "priority": "P4",
-      "owner": "events",
-      "dependencies": [
-        "FR-04",
-        "FR-10",
-        "FR-14",
-        "FR-15"
-      ],
-      "contract": "Event definition: eligibility, start/end, отдельные pieces/board, reward milestones. Заказ даёт event piece по policy, merge и random bonus только в event context; переход назад сохраняет main board.",
-      "acceptance": "Given active Kite-like event, when order→event merge→return, then event reward once, основной board unchanged except explicit transfer; expired event denies new claims per policy.",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-22",
-      "title": "События: очки, обмен, карты",
-      "source": "O06/O07/SOURCE_BASED",
-      "priority": "P4",
-      "owner": "events",
-      "dependencies": [
-        "FR-14",
-        "FR-18",
-        "FR-21"
-      ],
-      "contract": "Event points → декорации, фазы, карточные наборы и milestones; permanent earned decor сохраняется после окончания. Для River Town-like template 9 фаз как reference example, не универсальная константа.",
-      "acceptance": "Given threshold and deadline, when redeem/claim twice/restart, then one reward, balance correct, permanent decor retained, unavailable exchange rejected.",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-23",
-      "title": "События: календарь и ежедневные/соревновательные механики",
-      "source": "O07/O09/UNKNOWN",
-      "priority": "P4",
-      "owner": "events",
-      "dependencies": [
-        "FR-21",
-        "FR-22"
-      ],
-      "contract": "Версионированный календарь, time zone and event end policy; daily tasks/competition only after confirmation and authorization. Чёткий remaining time и переход после завершения.",
-      "acceptance": "Given boundary before/at/after deadline, when resume/claim, then deterministic lifecycle; no event leakage or duplicate reward, calendar matches approved schedule.",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-24",
-      "title": "Сохранение, reload, восстановление",
-      "source": "O08/PROPOSED",
-      "priority": "P1",
-      "owner": "platform",
-      "dependencies": [],
-      "contract": "Одна durable запись по schema/content version и revision; CAS между вкладками; migration, corruption fail closed; restore/export/recovery для production; нет молчаливого reset. Foundation до FR-01; тестовые модели остальных функций интегрируются без циклической зависимости.",
-      "acceptance": "Given existing save, stale writer, corruption or quota, when write/reload, then committed state preserved, rejected changes not published, explicit recovery.",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-25",
-      "title": "Офлайн и прерывания",
-      "source": "O08/UNKNOWN+PROPOSED",
-      "priority": "P5",
-      "owner": "platform",
-      "dependencies": [
-        "FR-24"
-      ],
-      "contract": "Для локального продукта играть без сети после установки ресурсов; suspension/reload/OS kill восстанавливают последний committed state; network-only функции сообщают ограничение. Не обещать offline shell до реализации.",
-      "acceptance": "Given offline after install and background/kill, when open and act, then board/reward preserved; network-required action fails without loss, no double claim.",
-      "product_status": "PARTIAL",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-26",
-      "title": "Настройки, звук, доступность",
-      "source": "O10/PROPOSED",
-      "priority": "P2",
-      "owner": "UX",
-      "dependencies": [
-        "FR-01"
-      ],
-      "contract": "Язык, звук/музыка, reduced motion и при необходимости haptics, безопасный back; доступные controls/labels, понятная ошибка. Хранить preferences отдельно от progress, без technical toggles.",
-      "acceptance": "Given long labels, muted/reduced motion and keyboard, when operate/resume, then feedback remains understandable, settings preserved, no clipped text.",
-      "product_status": "PARTIAL",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e (tests/preferences.test.mjs; tests/settings_e2e.py)",
-      "blocker": "Настройки, звук, reduced motion, отдельное хранилище, клавиатура и раскладка проверены unit и реальной игрой; язык реализован в FR-31. Звук — собственный образец, ждёт решения владельца (FR-32); музыка и haptics не реализованы.",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit + real browser scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-27",
-      "title": "Поддержка и приватность",
-      "source": "O08/PROPOSED",
-      "priority": "P5",
-      "owner": "platform",
-      "dependencies": [
-        "FR-24"
-      ],
-      "contract": "Понятный help/recovery путь, data minimization, consent и privacy policy для фактических данных; export/delete where applicable, no sensitive telemetry, diagnostics opt-in.",
-      "acceptance": "Given отказ consent/запрос удаления/ошибка, when use, then policy honored and gameplay accessible where possible, no secret logs; review against release jurisdiction.",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-28",
-      "title": "Аккаунт и синхронизация (условно)",
-      "source": "O08/UNKNOWN",
-      "priority": "P6",
-      "owner": "server",
-      "dependencies": [
-        "FR-24",
-        "FR-27"
-      ],
-      "contract": "Только после authorization. Device linking, auth/session/recovery and cloud sync; server authoritative economy, version conflict policy, no client balance trust. Не создавать backend для текущего офлайна.",
-      "acceptance": "Given two devices/revoked session/conflict, when sync, then deterministic conflict policy, no loss/replay, authenticated authorized mutations; threat model.",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-29",
-      "title": "Магазин и покупки (условно)",
-      "source": "O08/SOURCE_BASED",
-      "priority": "P6",
-      "owner": "server",
-      "dependencies": [
-        "FR-13",
-        "FR-28"
-      ],
-      "contract": "Только после решения владельца, price disclosure and platform purchase sandbox; server verified receipts, idempotent entitlements, pending/cancel/refund/restore; не приобретать реальные товары в spike.",
-      "acceptance": "Given sandbox duplicate/pending/refund receipt, when validate, then entitled once or revoke according policy, no client-only credit, clear outcome.",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-30",
-      "title": "Реклама и награды (условно)",
-      "source": "O08/SOURCE_BASED",
-      "priority": "P6",
-      "owner": "server",
-      "dependencies": [
-        "FR-13",
-        "FR-27",
-        "FR-28"
-      ],
-      "contract": "Rewarded ads/other ads only if approved; consent, availability, frequency, no deceptive triggers, reward only on verified completion according risk; failure/cancel not charged.",
-      "acceptance": "Given no fill/cancel/duplicate completion, when attempt, then reward once only if eligible, no mandatory ad to recover loss, privacy observed.",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-31",
-      "title": "Локализация и контентные версии",
-      "source": "O12/SOURCE_BASED",
-      "priority": "P2",
-      "owner": "content",
-      "dependencies": [],
-      "contract": "RU/EN initial, eventual other supported reference languages after decision. String keys, pluralization, gender/context, fonts, fallback and migration; no copied dialogue. Content version pinned to save and migration graph. Схемы и language pipeline готовы раньше полной сюжетной реализации.",
-      "acceptance": "Given all locale keys and long RU strings, when switch and reload, then no missing keys/clipping, narrative grammar reviewed, progress unchanged.",
-      "product_status": "PARTIAL",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e (tests/localization.test.mjs; tests/localization_e2e.py; tests/preferences.test.mjs)",
-      "blocker": "RU/EN через ключи; EN — авторская таблица, не копия. Плюрализация по правилам языка, fallback на RU, язык — поле отдельной записи настроек (schema 1, аддитивное), схема и версия контента прогресса не менялись. Проверено unit и реальной игрой: переключение RU↔EN без reload, сохранение и восстановление после reload, изоляция от очистки прогресса, отсутствие кириллицы в EN, 320 px/×1.5 в обоих языках, клавиатура. Обзор «narrative grammar reviewed» носителем — NOT_RUN; приёмка владельца — NOT_RUN; другие языки не заявлены.",
-      "evidence_locator": "docs/visual-audit/review-9ba1901/OWNER_RU.md; external evidence receipt for tested Git SHA",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-32",
-      "title": "Арт, анимация и аудио",
-      "source": "O10/OBSERVED+SOURCE_BASED",
-      "priority": "P2",
-      "owner": "art",
-      "dependencies": [
-        "FR-03",
-        "FR-04"
-      ],
-      "contract": "Original coherent style, sprite atlases, independent visual-only motion, sound cues, room/character assets and rights. Quality sample approved before scale; placeholder never accepted as final.",
-      "acceptance": "Given fixed game scene, when merge/drag/cancel/change room/reduced motion, then animation feedback within approved budgets, same domain deltas, art rights complete.",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-33",
-      "title": "Инструменты контентного производства",
-      "source": "PROPOSED",
-      "priority": "P2",
-      "owner": "content",
-      "dependencies": [
-        "FR-03",
-        "FR-04"
-      ],
-      "contract": "Single versioned source; CLI validates schemas/graph/assets/rights and builds derived atlas/catalog; preview and test chain, no forced manual scene editor. Optional editor only measured. Полный каталог FR-07 создаётся после этого pipeline.",
-      "acceptance": "Given new chain and room variant, when add via config+assets, then validation/preview/build/tests succeed with no reducer edits; generated files not hand edited.",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-34",
-      "title": "Мобильная упаковка",
-      "source": "PROPOSED",
-      "priority": "P5",
-      "owner": "platform",
-      "dependencies": [
-        "FR-24",
-        "FR-25",
-        "FR-32"
-      ],
-      "contract": "Capacitor candidate after renderer/device evidence; build Android/iOS with safe areas, orientation, lifecycle, audio/haptics, storage migration. No signing/deploy without authority.",
-      "acceptance": "Given agreed Android/iOS device matrix, when install/launch/background/reload, then core flows work, performance budgets and storage tests pass.",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: scenario in acceptance",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-01",
-      "title": "Единый владелец состояния",
-      "source": "PROPOSED",
-      "priority": "P0",
-      "owner": "engineering",
-      "dependencies": [],
-      "contract": "Все mutation через typed command/reducer, publish after save; 0 external core imports/second store; no per-entity polling.",
-      "acceptance": "fitness + review + replay; inspect architecture each change",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run lint; npm run test; npm run test:e2e",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": "external evidence receipt for tested Git SHA; limited scope",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-02",
-      "title": "Детерминизм и атомарность",
-      "source": "PROPOSED",
-      "priority": "P0",
-      "owner": "engineering",
-      "dependencies": [],
-      "contract": "100% specified deterministic transitions on fixed seed/clock; rejection unchanged; transaction invariants I01–I12.",
-      "acceptance": "unit/property/differential and storage E2E",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run lint; npm run test; npm run test:e2e",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": "external evidence receipt for tested Git SHA; limited scope",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-03",
-      "title": "Производительность кадра",
-      "source": "PROPOSED",
-      "priority": "P2",
-      "owner": "QA",
-      "dependencies": [],
-      "contract": "Provisional p95 ≤16.7 ms at 60Hz target mid device, ≤33.3ms weaker tier; 2-min board+room stress 200 sprites/20 animations; define device before gate.",
-      "acceptance": "native profiling p95 and dropped frames, fixed build/scene",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: native profiling p95 and dropped frames, fixed build/scene",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-04",
-      "title": "Отзывчивость ввода",
-      "source": "PROPOSED",
-      "priority": "P2",
-      "owner": "QA",
-      "dependencies": [],
-      "contract": "p95 pointer-to-visible-feedback ≤100ms on agreed device, 50 interactions per state; merge durations per UX spec.",
-      "acceptance": "high-speed capture/performance markers, touch/mouse",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: high-speed capture/performance markers, touch/mouse",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-05",
-      "title": "Запуск и память",
-      "source": "PROPOSED",
-      "priority": "P5",
-      "owner": "QA",
-      "dependencies": [],
-      "contract": "Provisional cold start ≤3s warm installed assets on mid device, p95 of 20 starts; PSS/RSS ≤300 MiB in typical 15min session, no monotonic growth >10% after warmup.",
-      "acceptance": "actual Android/iOS traces, offline and resource-load cases; revise budgets with owner",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: actual Android/iOS traces, offline and resource-load cases; revise budgets with owner",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-06",
-      "title": "Адаптация экрана и доступность",
-      "source": "PROPOSED",
-      "priority": "P2",
-      "owner": "UX",
-      "dependencies": [],
-      "contract": "360×800,390×844,430×932,768×1024,320×740; no horizontal overflow/clipping; controls ≥44 CSS px except approved board constraints; contrast and focus, 150% text.",
-      "acceptance": "Playwright geometry/screenshots + real device, keyboard/accessibility audit",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: Playwright geometry/screenshots + real device, keyboard/accessibility audit",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-07",
-      "title": "Сохранность данных",
-      "source": "PROPOSED",
-      "priority": "P1",
-      "owner": "platform",
-      "dependencies": [],
-      "contract": "0 silent reset or duplicate commits in specified fault suite; 100% supported migrations, corruption fail closed; physical kill/eviction and recovery verified separately.",
-      "acceptance": "IDB E2E multi-tab/quota/crash, device tests; save schema fixtures",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run lint; npm run test; npm run test:e2e",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": "external evidence receipt for tested Git SHA; limited scope",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-08",
-      "title": "Безопасность и приватность",
-      "source": "PROPOSED",
-      "priority": "P5",
-      "owner": "security",
-      "dependencies": [],
-      "contract": "0 unresolved critical/high findings in approved release threat model; no secrets/PII in logs; server-authoritative commercial transactions; permission/consent.",
-      "acceptance": "secret/dependency scan, security review, sandbox replay, data-flow audit",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: secret/dependency scan, security review, sandbox replay, data-flow audit",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-09",
-      "title": "Воспроизводимость разработки",
-      "source": "PROPOSED",
-      "priority": "P0",
-      "owner": "engineering",
-      "dependencies": [],
-      "contract": "Pinned node/compiler/dependency lock, clean clone build/test, CI same commands; textual implementation; no Unity/mandatory editor.",
-      "acceptance": "npm ci, tsc, build, tests, CI logs; compare installed versions",
-      "product_status": "PLANNED",
-      "spike_status": "PARTIAL",
-      "verification": "npm run lint; npm run test; npm run test:e2e",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": "external evidence receipt for tested Git SHA; limited scope",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-10",
-      "title": "Качество контента и права",
-      "source": "PROPOSED",
-      "priority": "P2",
-      "owner": "art",
-      "dependencies": [],
-      "contract": "100% distributed asset entries have author/source/rights/hash; no placeholder in release, all content graph refs and locales valid.",
-      "acceptance": "validator + manifest review + approved art samples",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: validator + manifest review + approved art samples",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-11",
-      "title": "Измеримый паритет",
-      "source": "PROPOSED",
-      "priority": "P4",
-      "owner": "product",
-      "dependencies": [],
-      "contract": "All scoped mandatory observed features mapped to test and approved difference; deterministic projection match, statistical equivalence and geometry/motion thresholds agreed before runs. No percentage without denominator.",
-      "acceptance": "R01–R08, parity matrix, independently approved criteria, human QA",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: R01–R08, parity matrix, independently approved criteria, human QA",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-12",
-      "title": "Простота UX",
-      "source": "PROPOSED",
-      "priority": "P2",
-      "owner": "UX",
-      "dependencies": [],
-      "contract": "Proposed ≥8/10 new test users finish first order+renovation without external guidance, no ambiguous action or repeated confirmation; measure errors and time, no invented data.",
-      "acceptance": "10+ target users, task protocol and recordings with consent; owner acceptance",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: 10+ target users, task protocol and recordings with consent; owner acceptance",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-13",
-      "title": "Энергопотребление и стабильность",
-      "source": "PROPOSED",
-      "priority": "P5",
-      "owner": "QA",
-      "dependencies": [],
-      "contract": "Provisional 15min typical session, no thermal warning/crash, battery drain ≤ agreed device baseline + 20%; repeat 3 runs, ambient temp and brightness fixed.",
-      "acceptance": "native power/frame instrumentation; background resume, WebView context loss",
-      "product_status": "PLANNED",
-      "spike_status": "PLANNED",
-      "verification": "PLANNED: native power/frame instrumentation; background resume, WebView context loss",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "NFR-14",
-      "title": "Визуальное качество первого игрового среза",
-      "source": "OWNER/PROPOSED",
-      "priority": "P0",
-      "owner": "product/art",
-      "dependencies": [],
-      "contract": "Самостоятельная иллюстрированная мобильная игра в едином художественном стиле; первый интерактивный срез поля и чайной по Art Bible, без технической эстетики, финальных заглушек или копирования референса. Независимая визуальная приёмка обязательна до масштабирования реализации и контента.",
-      "acceptance": "На фактических снимках и в интерактивном прогоне все обязательные критерии Art Bible выполнены, независимый рецензент не находит блокирующих дефектов, владелец явно принимает визуальное направление; отдельно сохраняются результаты функциональных и mobile gates.",
-      "product_status": "PARTIAL",
-      "spike_status": "PLANNED",
-      "verification": "Actual browser/screenshots + independent visual review + owner approval; docs/09_ART_BIBLE.md",
-      "blocker": "Visual slice, independent review and explicit owner approval pending",
-      "evidence_locator": null,
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    },
-    {
-      "id": "FR-35",
-      "title": "Гостевые заказы: новые клиенты и продолжение",
-      "source": "O04/PROPOSED",
-      "priority": "P3",
-      "owner": "story",
-      "dependencies": [
-        "FR-09",
-        "FR-19"
-      ],
-      "contract": "Новым клиентам нужны собственные задания, а не переименованные прежние. Каждый гость — данные контента: портрет, причина прихода, манера речи и ответ после выдачи. Порядок клиентов детерминирован и не зависит от анимации, FPS или открытых экранов; заказ выполним в момент выдачи; хотя бы один гость возвращается с продолжением прошлой просьбы. Портрет — объявленная ссылка контента без особых случаев в CSS и presentation. Отказ без предметов, однократная выплата и перезапуск с активным заказом сохраняются; прежние награды и прогресс не пересчитываются.",
-      "acceptance": "Given завершённая прежняя глава или новый старт, when играть от появления гостя до выдачи заказа, then гость с собственным портретом и речью выдаёт выполнимый заказ, награда ровно одна, продолжение прошлой просьбы доступно, а ранее заработанные награды и прогресс сохранены.",
-      "product_status": "PARTIAL",
-      "spike_status": "PARTIAL",
-      "verification": "npm run test; python3 tests/guest_e2e.py",
-      "blocker": "Игровая часть пройдена. Портреты Юнь и Бо — временные векторные (VIS-11), растровая генерация в среде недоступна.",
-      "evidence_locator": "tests/guests.test.mjs; tests/guest_e2e.py; docs/PLAYER_FEEDBACK.md",
-      "tested_revision": null,
-      "user_acceptance": "NOT_RUN"
-    }
-  ],
-  "tasks": [
-    {
-      "id": "T-A1",
-      "priority": "P0",
-      "owner": "engineering",
-      "requirements": [
-        "NFR-01",
-        "NFR-09",
-        "FR-33"
-      ],
-      "dependencies": [],
-      "deliverable": "Build, typecheck, fitness, content checks",
-      "acceptance": "Build, typecheck, fitness, content checks",
-      "verification": "npm ci; npm run typecheck; npm run lint; npm run check:content; npm run build",
-      "status": "VALIDATED",
-      "blocker": null,
-      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
-      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
-    },
-    {
-      "id": "T-A2",
-      "priority": "P0",
-      "owner": "core",
-      "requirements": [
-        "FR-03",
-        "FR-04",
-        "FR-05",
-        "FR-06",
-        "NFR-02"
-      ],
-      "dependencies": [],
-      "deliverable": "Deterministic core, negative actions, oracle and mutation probe",
-      "acceptance": "Deterministic core, negative actions, oracle and mutation probe",
-      "verification": "npm run test; python3 scripts/mutation.py",
-      "status": "VALIDATED",
-      "blocker": null,
-      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
-      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
-    },
-    {
-      "id": "T-A3",
-      "priority": "P0",
-      "owner": "economy",
-      "requirements": [
-        "FR-09",
-        "FR-10",
-        "FR-12",
-        "FR-13"
-      ],
-      "dependencies": [],
-      "deliverable": "Synthetic generator/order/timer and HUD",
-      "acceptance": "Synthetic generator/order/timer and HUD",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "VALIDATED",
-      "blocker": null,
-      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
-      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
-    },
-    {
-      "id": "T-A4",
-      "priority": "P0",
-      "owner": "platform",
-      "requirements": [
-        "FR-01",
-        "FR-24",
-        "NFR-07"
-      ],
-      "dependencies": [],
-      "deliverable": "SavePort + IDB + reload and race tests",
-      "acceptance": "SavePort + IDB + reload and race tests",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "VALIDATED",
-      "blocker": null,
-      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
-      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
-    },
-    {
-      "id": "T-A5",
-      "priority": "P0",
-      "owner": "QA",
-      "requirements": [
-        "FR-04",
-        "FR-26",
-        "FR-32",
-        "NFR-06"
-      ],
-      "dependencies": [],
-      "deliverable": "4 viewports, keyboard/touch, actual screenshot inspection",
-      "acceptance": "4 viewports, keyboard/touch, actual screenshot inspection",
-      "verification": "npm run test:e2e",
-      "status": "VALIDATED",
-      "blocker": null,
-      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
-      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
-    },
-    {
-      "id": "T-A6",
-      "priority": "P0",
-      "owner": "engineering",
-      "requirements": [
-        "NFR-03",
-        "NFR-04",
-        "FR-34"
-      ],
-      "dependencies": [],
-      "deliverable": "Renderer experiment and mobile comparison",
-      "acceptance": "Renderer experiment and mobile comparison",
-      "verification": "ADR-001 common workload",
-      "status": "PARTIAL",
-      "blocker": "physical target measurements in Chrome and WebView pending",
-      "evidence_locator": "docs/adr/001-renderer.md; docs/measurements/73e4b31/webview.json; docs/measurements/e539214/touch.json; docs/measurements/b9e1bfc/android-display.json",
-      "tested_revision": "73e4b31a9fbf9a4c0151e27c37706d138eea39da"
-    },
-    {
-      "id": "T-A7",
-      "priority": "P0",
-      "owner": "product",
-      "requirements": [
-        "NFR-11"
-      ],
-      "dependencies": [],
-      "deliverable": "Reference/TZ/trace integrity",
-      "acceptance": "Reference/TZ/trace integrity",
-      "verification": "npm run report; R01–R08",
-      "status": "PARTIAL",
-      "blocker": "controlled R01–R08 observations with identified installed build pending",
-      "evidence_locator": "docs/research/REFERENCE.md (S15–S16); docs/research/observations.json (O13–O16)",
-      "tested_revision": "8c287615cf20f728794ac2d5cda32094a0639e8d"
-    },
-    {
-      "id": "T-A8",
-      "priority": "P0",
-      "owner": "engineering",
-      "requirements": [
-        "NFR-09"
-      ],
-      "dependencies": [],
-      "deliverable": "Local git + clean bundle/source archive",
-      "acceptance": "Local git + clean bundle/source archive",
-      "verification": "git status; git bundle verify; clean extract tests",
-      "status": "VALIDATED",
-      "blocker": null,
-      "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
-      "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
-    },
-    {
-      "id": "T-FR-01",
-      "priority": "P1",
-      "owner": "platform",
-      "requirements": [
-        "FR-01"
-      ],
-      "dependencies": [
-        "T-FR-24"
-      ],
-      "deliverable": "Запуск и возобновление",
-      "acceptance": "Given валидное сохранение и пропущенный дедлайн, when reload/resume, then тот же board/order/balance с разрешённым восстановлением; при ошибке показывается recovery без overwrite.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-02",
-      "priority": "P1",
-      "owner": "UX",
-      "requirements": [
-        "FR-02"
-      ],
-      "dependencies": [
-        "T-FR-01",
-        "T-FR-03",
-        "T-FR-04",
-        "T-FR-09",
-        "T-FR-10"
-      ],
-      "deliverable": "Обучение первому циклу",
-      "acceptance": "Given новый профиль, when выполнить первый цикл с одним перерывом, then игрок видит только актуальную подсказку и получает каждую награду один раз.",
-      "verification": "PLANNED: scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-03",
-      "priority": "P1",
-      "owner": "core",
-      "requirements": [
-        "FR-03"
-      ],
-      "dependencies": [
-        "T-FR-24"
-      ],
-      "deliverable": "Поле и состояние клеток",
-      "acceptance": "Given фиксированная конфигурация, when загрузить, then все клетки/предметы совпадают с projection; locked/overflow не меняют баланс или IDs.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-04",
-      "priority": "P1",
-      "owner": "core",
-      "requirements": [
-        "FR-04"
-      ],
-      "dependencies": [
-        "T-FR-03"
-      ],
-      "deliverable": "Объединение предметов",
-      "acceptance": "Given два одинаковых не-max и другая пара, when drop, then valid создаёт один next, invalid ничего не меняет; replay одной revision не дублирует.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-05",
-      "priority": "P1",
-      "owner": "core",
-      "requirements": [
-        "FR-05"
-      ],
-      "dependencies": [
-        "T-FR-03",
-        "T-FR-04"
-      ],
-      "deliverable": "Перенос, отмена и lock/unlock",
-      "acceptance": "Given occupied/empty/locked/max and stale gesture, when move/cancel, then соблюдается таблица переходов R02, нет потерянных items.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-06",
-      "priority": "P1",
-      "owner": "economy",
-      "requirements": [
-        "FR-06"
-      ],
-      "dependencies": [
-        "T-FR-03"
-      ],
-      "deliverable": "Генераторы и RNG",
-      "acceptance": "Given charge and free cell, when generate, then ровно один валидный item, точные расходы; при full/zero/cooldown состояние unchanged; replay по seed/clock равен.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-07",
-      "priority": "P3",
-      "owner": "content",
-      "requirements": [
-        "FR-07"
-      ],
-      "dependencies": [
-        "T-FR-04",
-        "T-FR-06"
-      ],
-      "deliverable": "Цепочки и special items",
-      "acceptance": "Given полный утверждённый каталог, when валидировать и пройти каждое ребро, then нет циклов, dangling refs и невозможных переходов; special cases R06 покрыты.",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-08",
-      "priority": "P3",
-      "owner": "core",
-      "requirements": [
-        "FR-08"
-      ],
-      "dependencies": [
-        "T-FR-03",
-        "T-FR-07"
-      ],
-      "deliverable": "Инвентарь, удаление и переполнение",
-      "acceptance": "Given полный склад/поле, when transfer/sell/cancel, then атомарно изменяются только разрешённые записи, ID не дублируется и расход/награда один раз.",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "status": "PARTIAL",
-      "blocker": "Проверена самостоятельная первая глава. Полный каталог и параметры оригинальной версии требуют последующих исследований.",
-      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
-      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
-    },
-    {
-      "id": "T-FR-09",
-      "priority": "P1",
-      "owner": "core",
-      "requirements": [
-        "FR-09"
-      ],
-      "dependencies": [
-        "T-FR-03",
-        "T-FR-04"
-      ],
-      "deliverable": "Заказы: представление и eligibility",
-      "acceptance": "Given разные количества требуемых предметов, when board меняется, then готовность соответствует multiset, без учёта одного item дважды.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PARTIAL",
-      "blocker": "Гость и речь — данные заказа, готовность по multiset проверена unit и реальной игрой. Условия выбора R05 открыты.",
-      "evidence_locator": "tests/guests.test.mjs; tests/guest_e2e.py",
-      "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
-    },
-    {
-      "id": "T-FR-10",
-      "priority": "P1",
-      "owner": "core",
-      "requirements": [
-        "FR-10"
-      ],
-      "dependencies": [
-        "T-FR-09"
-      ],
-      "deliverable": "Выдача заказа",
-      "acceptance": "Given ready/not ready и stale повтор, when complete, then exact item/coin/XP delta один раз или unchanged; после reload заказ завершён.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PARTIAL",
-      "blocker": "Отказ без предметов, расход только нужных ID, однократная выплата, STALE и несостоявшийся save проверены. XP открыт.",
-      "evidence_locator": "tests/guests.test.mjs; tests/guest_e2e.py",
-      "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
-    },
-    {
-      "id": "T-FR-11",
-      "priority": "P1",
-      "owner": "economy",
-      "requirements": [
-        "FR-11"
-      ],
-      "dependencies": [
-        "T-FR-09",
-        "T-FR-10"
-      ],
-      "deliverable": "Обновление и выбор заказов",
-      "acceptance": "Given этап прогрессии и набор завершений, when refresh/order completion, then допустимые новые требования, без duplicated IDs; R05 воспроизводим.",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-12",
-      "priority": "P1",
-      "owner": "economy",
-      "requirements": [
-        "FR-12"
-      ],
-      "dependencies": [
-        "T-FR-06"
-      ],
-      "deliverable": "Энергия, заряд и дедлайны",
-      "acceptance": "Given exact boundary, foreground/background/rollback, when time advances or command, then не превышен cap, начислено ровно разрешённое, ноль расходов при failure.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-13",
-      "priority": "P1",
-      "owner": "economy",
-      "requirements": [
-        "FR-13"
-      ],
-      "dependencies": [
-        "T-FR-10",
-        "T-FR-12"
-      ],
-      "deliverable": "Валюты и баланс",
-      "acceptance": "Given источник/расход и insufficient balance, when transact, then exact delta, неотрицательный баланс, атомарность, replay не удваивает.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-14",
-      "priority": "P3",
-      "owner": "content",
-      "requirements": [
-        "FR-14"
-      ],
-      "dependencies": [
-        "T-FR-07",
-        "T-FR-10"
-      ],
-      "deliverable": "Коллекции и discovery",
-      "acceptance": "Given неоткрытый tier и повторное discovery, when merge/claim, then прогресс и награда обновляются один раз по policy.",
-      "verification": "PLANNED: scenario in acceptance",
-      "status": "PARTIAL",
-      "blocker": "Проверена самостоятельная первая глава. Полный каталог и параметры оригинальной версии требуют последующих исследований.",
-      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
-      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
-    },
-    {
-      "id": "T-FR-15",
-      "priority": "P3",
-      "owner": "progression",
-      "requirements": [
-        "FR-15"
-      ],
-      "dependencies": [
-        "T-FR-10",
-        "T-FR-13"
-      ],
-      "deliverable": "Уровни, XP и unlocks",
-      "acceptance": "Given level threshold−1/at/above, when reward, then доступ изменяется согласно графу и rewards once; no dead-end.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PARTIAL",
-      "blocker": "Авторский граф и XP проверены unit и реальной игрой; подтверждённые пороги Merge Teahouse и гейтящие unlocks не реализованы.",
-      "evidence_locator": "external evidence receipt for tested Git SHA",
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-16",
-      "priority": "P3",
-      "owner": "economy",
-      "requirements": [
-        "FR-16"
-      ],
-      "dependencies": [
-        "T-FR-11",
-        "T-FR-12",
-        "T-FR-15"
-      ],
-      "deliverable": "Темп прогрессии и цели",
-      "acceptance": "Given approved reference sample, when симулировать и играть фиксированные milestones, then метрики попадают в заранее утверждённые интервалы; расхождения записаны.",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-17",
-      "priority": "P3",
-      "owner": "room",
-      "requirements": [
-        "FR-17"
-      ],
-      "dependencies": [
-        "T-FR-10",
-        "T-FR-13",
-        "T-FR-15"
-      ],
-      "deliverable": "Восстановление чайной",
-      "acceptance": "Given eligible task and enough coins, when commit, then один completed task/изменённая комната/точный расход, reload сохраняет; insufficient no change.",
-      "verification": "PLANNED: scenario in acceptance",
-      "status": "PARTIAL",
-      "blocker": "Проверена самостоятельная первая глава. Полный каталог и параметры оригинальной версии требуют последующих исследований.",
-      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
-      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
-    },
-    {
-      "id": "T-FR-18",
-      "priority": "P3",
-      "owner": "room",
-      "requirements": [
-        "FR-18"
-      ],
-      "dependencies": [
-        "T-FR-17"
-      ],
-      "deliverable": "Декорации и камера",
-      "acceptance": "Given unlocked slot with variants, when choose/confirm/change and reload, then совпадают variant/placement и cost policy; invalid overlap rejected.",
-      "verification": "PLANNED: scenario in acceptance",
-      "status": "PARTIAL",
-      "blocker": "Один настраиваемый прилавок, три варианта после второго ремонта. Свободное размещение, остальные комнаты и камера открыты.",
-      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
-      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
-    },
-    {
-      "id": "T-FR-19",
-      "priority": "P3",
-      "owner": "story",
-      "requirements": [
-        "FR-19"
-      ],
-      "dependencies": [
-        "T-FR-15",
-        "T-FR-17"
-      ],
-      "deliverable": "Сюжетные главы и диалоги",
-      "acceptance": "Given eligible chapter and mid-dialog interruption, when advance/return, then правильный checkpoint и next node; unreachable branches выявляются validation.",
-      "verification": "PLANNED: scenario in acceptance",
-      "status": "PARTIAL",
-      "blocker": "Пять гостей с речью и ответом, возврат с продолжением и сохранение позиции проверены. Следующие главы и выбор в диалоге открыты.",
-      "evidence_locator": "tests/guest_e2e.py",
-      "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
-    },
-    {
-      "id": "T-FR-20",
-      "priority": "P3",
-      "owner": "story",
-      "requirements": [
-        "FR-20"
-      ],
-      "dependencies": [
-        "T-FR-19"
-      ],
-      "deliverable": "Персонажи, отношения и выбор",
-      "acceptance": "Given two permitted choices, when choose/reload, then branch/relationship state conforms approved graph; отсутствуют невалидные переходы.",
-      "verification": "PLANNED: scenario in acceptance",
-      "status": "PARTIAL",
-      "blocker": "Пять персонажей с собственным портретом и манерой речи, проверены валидатором. Choice/relationship не реализованы; портреты Юнь и Бо временные (VIS-11).",
-      "evidence_locator": "tests/guests.test.mjs; docs/PLAYER_FEEDBACK.md",
-      "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
-    },
-    {
-      "id": "T-FR-21",
-      "priority": "P4",
-      "owner": "events",
-      "requirements": [
-        "FR-21"
-      ],
-      "dependencies": [
-        "T-FR-04",
-        "T-FR-10",
-        "T-FR-14",
-        "T-FR-15"
-      ],
-      "deliverable": "События: отдельное поле",
-      "acceptance": "Given active Kite-like event, when order→event merge→return, then event reward once, основной board unchanged except explicit transfer; expired event denies new claims per policy.",
-      "verification": "PLANNED: scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-22",
-      "priority": "P4",
-      "owner": "events",
-      "requirements": [
-        "FR-22"
-      ],
-      "dependencies": [
-        "T-FR-14",
-        "T-FR-18",
-        "T-FR-21"
-      ],
-      "deliverable": "События: очки, обмен, карты",
-      "acceptance": "Given threshold and deadline, when redeem/claim twice/restart, then one reward, balance correct, permanent decor retained, unavailable exchange rejected.",
-      "verification": "PLANNED: scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-23",
-      "priority": "P4",
-      "owner": "events",
-      "requirements": [
-        "FR-23"
-      ],
-      "dependencies": [
-        "T-FR-21",
-        "T-FR-22"
-      ],
-      "deliverable": "События: календарь и ежедневные/соревновательные механики",
-      "acceptance": "Given boundary before/at/after deadline, when resume/claim, then deterministic lifecycle; no event leakage or duplicate reward, calendar matches approved schedule.",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-24",
-      "priority": "P1",
-      "owner": "platform",
-      "requirements": [
-        "FR-24"
-      ],
-      "dependencies": [],
-      "deliverable": "Сохранение, reload, восстановление",
-      "acceptance": "Given existing save, stale writer, corruption or quota, when write/reload, then committed state preserved, rejected changes not published, explicit recovery.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-25",
-      "priority": "P5",
-      "owner": "platform",
-      "requirements": [
-        "FR-25"
-      ],
-      "dependencies": [
-        "T-FR-24"
-      ],
-      "deliverable": "Офлайн и прерывания",
-      "acceptance": "Given offline after install and background/kill, when open and act, then board/reward preserved; network-required action fails without loss, no double claim.",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "status": "PARTIAL",
-      "blocker": "Офлайн-запуск и force-stop проверены на Android эмуляторе. Нативный экран перекрыт системным ANR, физические устройства и iOS остаются открыты.",
-      "evidence_locator": "docs/measurements/5fbab81/android.md",
-      "tested_revision": "5fbab81b54464429a0da8c4acd49c97f2d99231a"
-    },
-    {
-      "id": "T-FR-26",
-      "priority": "P2",
-      "owner": "UX",
-      "requirements": [
-        "FR-26"
-      ],
-      "dependencies": [
-        "T-FR-01"
-      ],
-      "deliverable": "Настройки, звук, доступность",
-      "acceptance": "Given long labels, muted/reduced motion and keyboard, when operate/resume, then feedback remains understandable, settings preserved, no clipped text.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PARTIAL",
-      "blocker": "Отдельная запись настроек, работающий звук (3 процедурных сигнала), принудительный reduced motion, панель с клавиатуры и одним пальцем, сохранение после reload и дефолты при порче проверены unit и реальной игрой. Язык реализован в FR-31. Звук — образец до FR-32; музыка и haptics не реализованы.",
-      "evidence_locator": "external evidence receipt for tested Git SHA",
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-27",
-      "priority": "P5",
-      "owner": "platform",
-      "requirements": [
-        "FR-27"
-      ],
-      "dependencies": [
-        "T-FR-24"
-      ],
-      "deliverable": "Поддержка и приватность",
-      "acceptance": "Given отказ consent/запрос удаления/ошибка, when use, then policy honored and gameplay accessible where possible, no secret logs; review against release jurisdiction.",
-      "verification": "PLANNED: scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-28",
-      "priority": "P6",
-      "owner": "server",
-      "requirements": [
-        "FR-28"
-      ],
-      "dependencies": [
-        "T-FR-24",
-        "T-FR-27"
-      ],
-      "deliverable": "Аккаунт и синхронизация (условно)",
-      "acceptance": "Given two devices/revoked session/conflict, when sync, then deterministic conflict policy, no loss/replay, authenticated authorized mutations; threat model.",
-      "verification": "PLANNED: R01–R08 / scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-29",
-      "priority": "P6",
-      "owner": "server",
-      "requirements": [
-        "FR-29"
-      ],
-      "dependencies": [
-        "T-FR-13",
-        "T-FR-28"
-      ],
-      "deliverable": "Магазин и покупки (условно)",
-      "acceptance": "Given sandbox duplicate/pending/refund receipt, when validate, then entitled once or revoke according policy, no client-only credit, clear outcome.",
-      "verification": "PLANNED: scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-30",
-      "priority": "P6",
-      "owner": "server",
-      "requirements": [
-        "FR-30"
-      ],
-      "dependencies": [
-        "T-FR-13",
-        "T-FR-27",
-        "T-FR-28"
-      ],
-      "deliverable": "Реклама и награды (условно)",
-      "acceptance": "Given no fill/cancel/duplicate completion, when attempt, then reward once only if eligible, no mandatory ad to recover loss, privacy observed.",
-      "verification": "PLANNED: scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-31",
-      "priority": "P2",
-      "owner": "content",
-      "requirements": [
-        "FR-31"
-      ],
-      "dependencies": [],
-      "deliverable": "Локализация и контентные версии",
-      "acceptance": "Given all locale keys and long RU strings, when switch and reload, then no missing keys/clipping, narrative grammar reviewed, progress unchanged.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PARTIAL",
-      "blocker": "Ключи интерфейса и контента, EN-таблица, плюрализация 1/2/5, fallback, переключатель без reload, хранение в настройках вне прогресса, отсутствие кириллицы в EN и вёрстка 320 px/×1.5 проверены unit и реальной игрой. «Narrative grammar reviewed» носителем и приёмка владельца открыты.",
-      "evidence_locator": "docs/visual-audit/review-9ba1901/OWNER_RU.md; tests/localization.test.mjs; tests/localization_e2e.py",
-      "tested_revision": "9ba190184805d096c8c45a2c5a5059d8fb3e17a8"
-    },
-    {
-      "id": "T-FR-32",
-      "priority": "P2",
-      "owner": "art",
-      "requirements": [
-        "FR-32"
-      ],
-      "dependencies": [
-        "T-FR-03",
-        "T-FR-04"
-      ],
-      "deliverable": "Арт, анимация и аудио",
-      "acceptance": "Given fixed game scene, when merge/drag/cancel/change room/reduced motion, then animation feedback within approved budgets, same domain deltas, art rights complete.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-33",
-      "priority": "P2",
-      "owner": "content",
-      "requirements": [
-        "FR-33"
-      ],
-      "dependencies": [
-        "T-FR-03",
-        "T-FR-04"
-      ],
-      "deliverable": "Инструменты контентного производства",
-      "acceptance": "Given new chain and room variant, when add via config+assets, then validation/preview/build/tests succeed with no reducer edits; generated files not hand edited.",
-      "verification": "npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-FR-34",
-      "priority": "P5",
-      "owner": "platform",
-      "requirements": [
-        "FR-34"
-      ],
-      "dependencies": [
-        "T-FR-24",
-        "T-FR-25",
-        "T-FR-32"
-      ],
-      "deliverable": "Мобильная упаковка",
-      "acceptance": "Given agreed Android/iOS device matrix, when install/launch/background/reload, then core flows work, performance budgets and storage tests pass.",
-      "verification": "PLANNED: scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-NFR-01",
-      "priority": "P0",
-      "owner": "engineering",
-      "requirements": [
-        "NFR-01"
-      ],
-      "dependencies": [],
-      "deliverable": "Единый владелец состояния",
-      "acceptance": "fitness + review + replay; inspect architecture each change",
-      "verification": "npm run lint; npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-NFR-02",
-      "priority": "P0",
-      "owner": "engineering",
-      "requirements": [
-        "NFR-02"
-      ],
-      "dependencies": [],
-      "deliverable": "Детерминизм и атомарность",
-      "acceptance": "unit/property/differential and storage E2E",
-      "verification": "npm run lint; npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-NFR-03",
-      "priority": "P2",
-      "owner": "QA",
-      "requirements": [
-        "NFR-03"
-      ],
-      "dependencies": [],
-      "deliverable": "Производительность кадра",
-      "acceptance": "native profiling p95 and dropped frames, fixed build/scene",
-      "verification": "PLANNED: native profiling p95 and dropped frames, fixed build/scene",
-      "status": "PLANNED",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-NFR-04",
-      "priority": "P2",
-      "owner": "QA",
-      "requirements": [
-        "NFR-04"
-      ],
-      "dependencies": [],
-      "deliverable": "Отзывчивость ввода",
-      "acceptance": "high-speed capture/performance markers, touch/mouse",
-      "verification": "PLANNED: high-speed capture/performance markers, touch/mouse",
-      "status": "PLANNED",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-NFR-05",
-      "priority": "P5",
-      "owner": "QA",
-      "requirements": [
-        "NFR-05"
-      ],
-      "dependencies": [],
-      "deliverable": "Запуск и память",
-      "acceptance": "actual Android/iOS traces, offline and resource-load cases; revise budgets with owner",
-      "verification": "PLANNED: actual Android/iOS traces, offline and resource-load cases; revise budgets with owner",
-      "status": "PLANNED",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-NFR-06",
-      "priority": "P2",
-      "owner": "UX",
-      "requirements": [
-        "NFR-06"
-      ],
-      "dependencies": [],
-      "deliverable": "Адаптация экрана и доступность",
-      "acceptance": "Playwright geometry/screenshots + real device, keyboard/accessibility audit",
-      "verification": "PLANNED: Playwright geometry/screenshots + real device, keyboard/accessibility audit",
-      "status": "PLANNED",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-NFR-07",
-      "priority": "P1",
-      "owner": "platform",
-      "requirements": [
-        "NFR-07"
-      ],
-      "dependencies": [],
-      "deliverable": "Сохранность данных",
-      "acceptance": "IDB E2E multi-tab/quota/crash, device tests; save schema fixtures",
-      "verification": "npm run lint; npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-NFR-08",
-      "priority": "P5",
-      "owner": "security",
-      "requirements": [
-        "NFR-08"
-      ],
-      "dependencies": [],
-      "deliverable": "Безопасность и приватность",
-      "acceptance": "secret/dependency scan, security review, sandbox replay, data-flow audit",
-      "verification": "PLANNED: secret/dependency scan, security review, sandbox replay, data-flow audit",
-      "status": "PLANNED",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-NFR-09",
-      "priority": "P0",
-      "owner": "engineering",
-      "requirements": [
-        "NFR-09"
-      ],
-      "dependencies": [],
-      "deliverable": "Воспроизводимость разработки",
-      "acceptance": "npm ci, tsc, build, tests, CI logs; compare installed versions",
-      "verification": "npm run lint; npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-NFR-10",
-      "priority": "P2",
-      "owner": "art",
-      "requirements": [
-        "NFR-10"
-      ],
-      "dependencies": [],
-      "deliverable": "Качество контента и права",
-      "acceptance": "validator + manifest review + approved art samples",
-      "verification": "PLANNED: validator + manifest review + approved art samples",
-      "status": "PLANNED",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-NFR-11",
-      "priority": "P4",
-      "owner": "product",
-      "requirements": [
-        "NFR-11"
-      ],
-      "dependencies": [],
-      "deliverable": "Измеримый паритет",
-      "acceptance": "R01–R08, parity matrix, independently approved criteria, human QA",
-      "verification": "PLANNED: R01–R08, parity matrix, independently approved criteria, human QA",
-      "status": "PLANNED",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-NFR-12",
-      "priority": "P2",
-      "owner": "UX",
-      "requirements": [
-        "NFR-12"
-      ],
-      "dependencies": [],
-      "deliverable": "Простота UX",
-      "acceptance": "10+ target users, task protocol and recordings with consent; owner acceptance",
-      "verification": "PLANNED: 10+ target users, task protocol and recordings with consent; owner acceptance",
-      "status": "PLANNED",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "id": "T-NFR-13",
-      "priority": "P5",
-      "owner": "QA",
-      "requirements": [
-        "NFR-13"
-      ],
-      "dependencies": [],
-      "deliverable": "Энергопотребление и стабильность",
-      "acceptance": "native power/frame instrumentation; background resume, WebView context loss",
-      "verification": "PLANNED: native power/frame instrumentation; background resume, WebView context loss",
-      "status": "PLANNED",
-      "blocker": "full product/device/browser/reference validation outstanding",
-      "evidence_locator": null,
-      "tested_revision": null
-    },
-    {
-      "priority": "P0",
-      "requirements": [
-        "NFR-14"
-      ],
-      "status": "PARTIAL",
-      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
-      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f",
-      "id": "T-VISUAL-SLICE",
-      "owner": "art/UX",
-      "dependencies": [],
-      "deliverable": "Интерактивный первый срез: игровое поле и чайная",
-      "acceptance": "Полная обязательная визуальная рубрика Art Bible; проверенный реальный UI, снимки и фактические сценарии, права на ассеты.",
-      "verification": "Actual browser/screenshots + functional regression + rights review",
-      "blocker": "Поле, две цепочки по пять ступеней, три гостя, четыре состояния комнаты, шесть заказов, кладовая. Подтверждение коммерческих прав и owner review открыты."
-    },
-    {
-      "priority": "P0",
-      "requirements": [
-        "NFR-14"
-      ],
-      "status": "PARTIAL",
-      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
-      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f",
-      "id": "T-VISUAL-GATE",
-      "owner": "product/independent QA",
-      "dependencies": [
-        "T-VISUAL-SLICE"
-      ],
-      "deliverable": "Независимая визуальная оценка и решение владельца",
-      "acceptance": "На фактических снимках и в интерактивном прогоне все обязательные критерии Art Bible выполнены, независимый рецензент не находит блокирующих дефектов, владелец явно принимает визуальное направление; отдельно сохраняются результаты функциональных и mobile gates.",
-      "verification": "Actual browser/screenshots + independent visual review + owner approval; docs/09_ART_BIBLE.md",
-      "blocker": "Независимые ревью нашли и перепроверили V05/V06. Явное решение владельца, мобильная оценка и правовая проверка открыты."
-    },
-    {
-      "id": "T-FR-35",
-      "priority": "P3",
-      "owner": "story",
-      "requirements": [
-        "FR-35"
-      ],
-      "dependencies": [
-        "T-FR-09",
-        "T-FR-19"
-      ],
-      "deliverable": "Новые гости с собственными заказами и возвратом с продолжением",
-      "acceptance": "Given завершённая прежняя глава или новый старт, when играть от появления гостя до выдачи заказа, then гость с собственным портретом и речью выдаёт выполнимый заказ, награда ровно одна, продолжение прошлой просьбы доступно, а ранее заработанные награды и прогресс сохранены.",
-      "verification": "npm run test; python3 tests/guest_e2e.py",
-      "status": "PARTIAL",
-      "blocker": "Реальная игра и миграция проверены; растровые портреты и явная приёмка владельца открыты.",
-      "evidence_locator": "tests/guest_e2e.py; tests/guests.test.mjs; docs/PLAYER_FEEDBACK.md PF-02",
-      "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
-    }
-  ]
+ "version": 3,
+ "scope": "product contract candidate; not user accepted; executed evidence separate keyed by full Git SHA",
+ "requirements": [
+  {
+   "id": "FR-01",
+   "title": "Запуск и возобновление",
+   "source": "O08/PROPOSED",
+   "priority": "P1",
+   "owner": "platform",
+   "dependencies": [
+    "FR-24"
+   ],
+   "contract": "При открытии приложение валидирует контент и сохранение, восстанавливает последнее подтверждённое состояние и актуальные дедлайны. При первом запуске создаёт профиль только если записи действительно нет. Ошибка загрузки или неизвестная версия не сбрасывает прогресс.",
+   "acceptance": "Given валидное сохранение и пропущенный дедлайн, when reload/resume, then тот же board/order/balance с разрешённым восстановлением; при ошибке показывается recovery без overwrite.",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-02",
+   "title": "Обучение первому циклу",
+   "source": "O01/INFERRED",
+   "priority": "P1",
+   "owner": "UX",
+   "dependencies": [
+    "FR-01",
+    "FR-03",
+    "FR-04",
+    "FR-09",
+    "FR-10"
+   ],
+   "contract": "Новый игрок получает контекстные подсказки для merge → заказа → ремонта; завершённый шаг фиксируется, прерывание возобновляет нужный шаг. Не блокировать уже понятное действие лишней модальностью. Ремонт на раннем вертикальном срезе использует контракт FR-17, полная room graph позже.",
+   "acceptance": "Given новый профиль, when выполнить первый цикл с одним перерывом, then игрок видит только актуальную подсказку и получает каждую награду один раз.",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-03",
+   "title": "Поле и состояние клеток",
+   "source": "O02/O11/SOURCE_BASED+UNKNOWN",
+   "priority": "P1",
+   "owner": "core",
+   "dependencies": [
+    "FR-24"
+   ],
+   "contract": "Доска определена контентом (размер, типы клеток, initial items). Отображает занятые, пустые, ограниченные клетки и доступность; размер оригинала после R02. На границах и полном поле не теряет предметы.",
+   "acceptance": "Given фиксированная конфигурация, when загрузить, then все клетки/предметы совпадают с projection; locked/overflow не меняют баланс или IDs.",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-04",
+   "title": "Объединение предметов",
+   "source": "O01/O11/SOURCE_BASED+UNKNOWN",
+   "priority": "P1",
+   "owner": "core",
+   "dependencies": [
+    "FR-03"
+   ],
+   "contract": "Совместимые предметы переходят по разрешённому ребру chain; две исходные сущности расходуются, новый предмет занимает целевую клетку; несовместимые/max tier/отмена сохраняют исходное состояние. Правила special merges уточняются R02.",
+   "acceptance": "Given два одинаковых не-max и другая пара, when drop, then valid создаёт один next, invalid ничего не меняет; replay одной revision не дублирует.",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-05",
+   "title": "Перенос, отмена и lock/unlock",
+   "source": "O09/O11/UNKNOWN",
+   "priority": "P1",
+   "owner": "core",
+   "dependencies": [
+    "FR-03",
+    "FR-04"
+   ],
+   "contract": "Перенос в свободную доступную клетку сохраняет identity, drag outside/cancel не меняет модель. Swap, undo и разблокировка только после подтверждения/утверждения rules. Нет ручной синхронизации.",
+   "acceptance": "Given occupied/empty/locked/max and stale gesture, when move/cancel, then соблюдается таблица переходов R02, нет потерянных items.",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-06",
+   "title": "Генераторы и RNG",
+   "source": "O11/UNKNOWN",
+   "priority": "P1",
+   "owner": "economy",
+   "dependencies": [
+    "FR-03"
+   ],
+   "contract": "По действию на доступный генератор создаётся предмет из versioned loot table, списывается цена и заряд атомарно; полный board, недостаток энергии или cooldown — отказ. Условия открытия, веса, multipliers по R03/R04.",
+   "acceptance": "Given charge and free cell, when generate, then ровно один валидный item, точные расходы; при full/zero/cooldown состояние unchanged; replay по seed/clock равен.",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-07",
+   "title": "Цепочки и special items",
+   "source": "O09/O11/UNKNOWN",
+   "priority": "P3",
+   "owner": "content",
+   "dependencies": [
+    "FR-04",
+    "FR-06"
+   ],
+   "contract": "Весь обнаруженный каталог levels, generators, special items, lock/ice/bubble mechanics; уникальные id, tier, assets и merge graph. Не вводить неподтверждённую механику как факт.",
+   "acceptance": "Given полный утверждённый каталог, when валидировать и пройти каждое ребро, then нет циклов, dangling refs и невозможных переходов; special cases R06 покрыты.",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-08",
+   "title": "Инвентарь, удаление и переполнение",
+   "source": "O09/O11/UNKNOWN",
+   "priority": "P3",
+   "owner": "core",
+   "dependencies": [
+    "FR-03",
+    "FR-07"
+   ],
+   "contract": "Перемещение board↔storage сохраняет instance ID; ёмкости и стоимость расширения параметризованы. Продажа/удаление/undo согласно исследованной политике, необратимое действие ясно. При full/ошибке нет потери.",
+   "acceptance": "Given полный склад/поле, when transfer/sell/cancel, then атомарно изменяются только разрешённые записи, ID не дублируется и расход/награда один раз.",
+   "product_status": "PARTIAL",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-09",
+   "title": "Заказы: представление и eligibility",
+   "source": "O01/O02/SOURCE_BASED",
+   "priority": "P1",
+   "owner": "core",
+   "dependencies": [
+    "FR-03",
+    "FR-04"
+   ],
+   "contract": "Лента заказов показывает гостя, multiset требований, награду и готовность. Набор и выбор по level/story policy из R05; недоступный заказ не выглядит готовым.",
+   "acceptance": "Given разные количества требуемых предметов, when board меняется, then готовность соответствует multiset, без учёта одного item дважды.",
+   "product_status": "PARTIAL",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e",
+   "blocker": "Гость, речь и готовность по multiset реализованы; выбор заказов R05 и production-параметры открыты.",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-10",
+   "title": "Выдача заказа",
+   "source": "O01/SOURCE_BASED",
+   "priority": "P1",
+   "owner": "core",
+   "dependencies": [
+    "FR-09"
+   ],
+   "contract": "Команда completion проверяет eligibility и расходуемые IDs, атомарно потребляет их и начисляет награду; animation после commit, повтор по order ID/revision не повторяет. При ошибке save не расходует предметы.",
+   "acceptance": "Given ready/not ready и stale повтор, when complete, then exact item/coin/XP delta один раз или unchanged; после reload заказ завершён.",
+   "product_status": "PARTIAL",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e",
+   "blocker": "Отказ, расход ID, однократная выплата, STALE и несостоявшийся save проверены; XP заказа выводится из progress и проверен unit/E2E; production-параметры открыты.",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-11",
+   "title": "Обновление и выбор заказов",
+   "source": "O11/UNKNOWN",
+   "priority": "P1",
+   "owner": "economy",
+   "dependencies": [
+    "FR-09",
+    "FR-10"
+   ],
+   "contract": "Из versioned policy создаются последующие заказы по prerequisites и контексту; отмена, смена, таймер только по evidence/решению. Не создавать невозможные обязательные заказы или незакрываемые блокировки без policy.",
+   "acceptance": "Given этап прогрессии и набор завершений, when refresh/order completion, then допустимые новые требования, без duplicated IDs; R05 воспроизводим.",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-12",
+   "title": "Энергия, заряд и дедлайны",
+   "source": "O02/O09/OBSERVED+UNKNOWN",
+   "priority": "P1",
+   "owner": "economy",
+   "dependencies": [
+    "FR-06"
+   ],
+   "contract": "Отображение баланса и причины расхода; recovery через deadlines, cap/charges/cooldown, explicit clock. Большие скачки и rollback обрабатываются по policy; платный баланс не доверяется клиенту.",
+   "acceptance": "Given exact boundary, foreground/background/rollback, when time advances or command, then не превышен cap, начислено ровно разрешённое, ноль расходов при failure.",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e; tests/energy_e2e.py",
+   "blocker": "Презентационная часть сделана и проверена (4e24950): причина отказа при нехватке энергии, тикающий отсчёт до следующей единицы, скрытие отсчёта на cap, самостоятельный возврат управления, RU/EN; tests/energy_e2e.py, полный прогон 52 PASS. Экономические параметры (cap 60, интервал 30 с, стоимость) не менялись и остаются AUTHOR_DECISION — нужны R01–R08 или решение владельца, поэтому product_status остаётся PLANNED.",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-13",
+   "title": "Валюты и баланс",
+   "source": "O02/O01/OBSERVED+SOURCE_BASED",
+   "priority": "P1",
+   "owner": "economy",
+   "dependencies": [
+    "FR-10",
+    "FR-12"
+   ],
+   "contract": "Целочисленные валюты и ledger sources/sinks; связать заказы с ремонтом и progression. Premium currency, цены, multiplier, daily reward только после R03/R05/R06 и решения. Отказ при недостатке без частичного расхода.",
+   "acceptance": "Given источник/расход и insufficient balance, when transact, then exact delta, неотрицательный баланс, атомарность, replay не удваивает.",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-14",
+   "title": "Коллекции и discovery",
+   "source": "O05/O07/SOURCE_BASED",
+   "priority": "P3",
+   "owner": "content",
+   "dependencies": [
+    "FR-07",
+    "FR-10"
+   ],
+   "contract": "Каталог открытых tiers/sets, отображение прогресса; награда за критерий открытия фиксируется по уникальному milestone, не повторяется после reload; состояние скрытых предметов не раскрывает лишнего.",
+   "acceptance": "Given неоткрытый tier и повторное discovery, when merge/claim, then прогресс и награда обновляются один раз по policy.",
+   "product_status": "PARTIAL",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-15",
+   "title": "Уровни, XP и unlocks",
+   "source": "O01/O02/SOURCE_BASED",
+   "priority": "P3",
+   "owner": "progression",
+   "dependencies": [
+    "FR-10",
+    "FR-13"
+   ],
+   "contract": "Versioned graph уровня/репутации, XP thresholds и prerequisites; открыть соответствующие generators, rooms, orders, mechanics. Не выдумывать точные пороги; blocked prerequisite виден игроку.",
+   "acceptance": "Given level threshold−1/at/above, when reward, then доступ изменяется согласно графу и rewards once; no dead-end.",
+   "product_status": "PARTIAL",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e (tests/progression.test.mjs; tests/progression_e2e.py)",
+   "blocker": "Граф уровней, XP, однократность и миграция проверены; пороги — авторское решение (AUTHOR_DECISION), паритет с Merge Teahouse (R02/R05/R06) открыт; unlocks только пояснения, гейты не реализованы.",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit + real browser scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-16",
+   "title": "Темп прогрессии и цели",
+   "source": "O09/O12/UNKNOWN",
+   "priority": "P3",
+   "owner": "economy",
+   "dependencies": [
+    "FR-11",
+    "FR-12",
+    "FR-15"
+   ],
+   "contract": "Прогрессия связывает циклы с понятными ближайшими целями. Сравнить time/orders/energy per milestone по cohort; не вводить artificial waits или платный барьер без approved policy.",
+   "acceptance": "Given approved reference sample, when симулировать и играть фиксированные milestones, then метрики попадают в заранее утверждённые интервалы; расхождения записаны.",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-17",
+   "title": "Восстановление чайной",
+   "source": "O03/O01/SOURCE_BASED",
+   "priority": "P3",
+   "owner": "room",
+   "dependencies": [
+    "FR-10",
+    "FR-13",
+    "FR-15"
+   ],
+   "contract": "Room graph и задачи ремонта, prerequisites, стоимость, награда. Выбор доступной задачи, атомарная оплата и смена scene state; выход/прерывание не дублируют ремонт.",
+   "acceptance": "Given eligible task and enough coins, when commit, then один completed task/изменённая комната/точный расход, reload сохраняет; insufficient no change.",
+   "product_status": "PARTIAL",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-18",
+   "title": "Декорации и камера",
+   "source": "O03/O06/SOURCE_BASED+OBSERVED",
+   "priority": "P3",
+   "owner": "room",
+   "dependencies": [
+    "FR-17"
+   ],
+   "contract": "Сцена с изометрической композицией, depth sorting, slots и variants; три варианта мебели там, где подтверждено; preview и сохранение выбора, camera/long press по R07. Нет потери ранее earned decor.",
+   "acceptance": "Given unlocked slot with variants, when choose/confirm/change and reload, then совпадают variant/placement и cost policy; invalid overlap rejected.",
+   "product_status": "PARTIAL",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-19",
+   "title": "Сюжетные главы и диалоги",
+   "source": "O04/SOURCE_BASED",
+   "priority": "P3",
+   "owner": "story",
+   "dependencies": [
+    "FR-15",
+    "FR-17"
+   ],
+   "contract": "Собственный сюжет исторической чайной и второй возможности, оригинальные имена/тексты/сцены; версионируемые nodes, unlocks, checkpoints; темп выхода глав — продуктовый план, не гарантия расписания оригинала.",
+   "acceptance": "Given eligible chapter and mid-dialog interruption, when advance/return, then правильный checkpoint и next node; unreachable branches выявляются validation.",
+   "product_status": "PARTIAL",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-20",
+   "title": "Персонажи, отношения и выбор",
+   "source": "O04/O09/INFERRED",
+   "priority": "P3",
+   "owner": "story",
+   "dependencies": [
+    "FR-19"
+   ],
+   "contract": "Оригинальные персонажи с согласованным визуалом. Choice/relationship affinity только если подтверждено или принято владельцем; choice consequences прозрачны, повторное открытие не удваивает reward.",
+   "acceptance": "Given two permitted choices, when choose/reload, then branch/relationship state conforms approved graph; отсутствуют невалидные переходы.",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-21",
+   "title": "События: отдельное поле",
+   "source": "O05/SOURCE_BASED",
+   "priority": "P4",
+   "owner": "events",
+   "dependencies": [
+    "FR-04",
+    "FR-10",
+    "FR-14",
+    "FR-15"
+   ],
+   "contract": "Event definition: eligibility, start/end, отдельные pieces/board, reward milestones. Заказ даёт event piece по policy, merge и random bonus только в event context; переход назад сохраняет main board.",
+   "acceptance": "Given active Kite-like event, when order→event merge→return, then event reward once, основной board unchanged except explicit transfer; expired event denies new claims per policy.",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-22",
+   "title": "События: очки, обмен, карты",
+   "source": "O06/O07/SOURCE_BASED",
+   "priority": "P4",
+   "owner": "events",
+   "dependencies": [
+    "FR-14",
+    "FR-18",
+    "FR-21"
+   ],
+   "contract": "Event points → декорации, фазы, карточные наборы и milestones; permanent earned decor сохраняется после окончания. Для River Town-like template 9 фаз как reference example, не универсальная константа.",
+   "acceptance": "Given threshold and deadline, when redeem/claim twice/restart, then one reward, balance correct, permanent decor retained, unavailable exchange rejected.",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-23",
+   "title": "События: календарь и ежедневные/соревновательные механики",
+   "source": "O07/O09/UNKNOWN",
+   "priority": "P4",
+   "owner": "events",
+   "dependencies": [
+    "FR-21",
+    "FR-22"
+   ],
+   "contract": "Версионированный календарь, time zone and event end policy; daily tasks/competition only after confirmation and authorization. Чёткий remaining time и переход после завершения.",
+   "acceptance": "Given boundary before/at/after deadline, when resume/claim, then deterministic lifecycle; no event leakage or duplicate reward, calendar matches approved schedule.",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-24",
+   "title": "Сохранение, reload, восстановление",
+   "source": "O08/PROPOSED",
+   "priority": "P1",
+   "owner": "platform",
+   "dependencies": [],
+   "contract": "Одна durable запись по schema/content version и revision; CAS между вкладками; migration, corruption fail closed; restore/export/recovery для production; нет молчаливого reset. Foundation до FR-01; тестовые модели остальных функций интегрируются без циклической зависимости.",
+   "acceptance": "Given existing save, stale writer, corruption or quota, when write/reload, then committed state preserved, rejected changes not published, explicit recovery.",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-25",
+   "title": "Офлайн и прерывания",
+   "source": "O08/UNKNOWN+PROPOSED",
+   "priority": "P5",
+   "owner": "platform",
+   "dependencies": [
+    "FR-24"
+   ],
+   "contract": "Для локального продукта играть без сети после установки ресурсов; suspension/reload/OS kill восстанавливают последний committed state; network-only функции сообщают ограничение. Не обещать offline shell до реализации.",
+   "acceptance": "Given offline after install and background/kill, when open and act, then board/reward preserved; network-required action fails without loss, no double claim.",
+   "product_status": "PARTIAL",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-26",
+   "title": "Настройки, звук, доступность",
+   "source": "O10/PROPOSED",
+   "priority": "P2",
+   "owner": "UX",
+   "dependencies": [
+    "FR-01"
+   ],
+   "contract": "Язык, звук/музыка, reduced motion и при необходимости haptics, безопасный back; доступные controls/labels, понятная ошибка. Хранить preferences отдельно от progress, без technical toggles.",
+   "acceptance": "Given long labels, muted/reduced motion and keyboard, when operate/resume, then feedback remains understandable, settings preserved, no clipped text.",
+   "product_status": "PARTIAL",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e (tests/preferences.test.mjs; tests/settings_e2e.py)",
+   "blocker": "Настройки, звук, reduced motion, отдельное хранилище, клавиатура и раскладка проверены unit и реальной игрой; язык реализован в FR-31. Звук — собственный образец, ждёт решения владельца (FR-32); музыка и haptics не реализованы.",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit + real browser scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-27",
+   "title": "Поддержка и приватность",
+   "source": "O08/PROPOSED",
+   "priority": "P5",
+   "owner": "platform",
+   "dependencies": [
+    "FR-24"
+   ],
+   "contract": "Понятный help/recovery путь, data minimization, consent и privacy policy для фактических данных; export/delete where applicable, no sensitive telemetry, diagnostics opt-in.",
+   "acceptance": "Given отказ consent/запрос удаления/ошибка, when use, then policy honored and gameplay accessible where possible, no secret logs; review against release jurisdiction.",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-28",
+   "title": "Аккаунт и синхронизация (условно)",
+   "source": "O08/UNKNOWN",
+   "priority": "P6",
+   "owner": "server",
+   "dependencies": [
+    "FR-24",
+    "FR-27"
+   ],
+   "contract": "Только после authorization. Device linking, auth/session/recovery and cloud sync; server authoritative economy, version conflict policy, no client balance trust. Не создавать backend для текущего офлайна.",
+   "acceptance": "Given two devices/revoked session/conflict, when sync, then deterministic conflict policy, no loss/replay, authenticated authorized mutations; threat model.",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-29",
+   "title": "Магазин и покупки (условно)",
+   "source": "O08/SOURCE_BASED",
+   "priority": "P6",
+   "owner": "server",
+   "dependencies": [
+    "FR-13",
+    "FR-28"
+   ],
+   "contract": "Только после решения владельца, price disclosure and platform purchase sandbox; server verified receipts, idempotent entitlements, pending/cancel/refund/restore; не приобретать реальные товары в spike.",
+   "acceptance": "Given sandbox duplicate/pending/refund receipt, when validate, then entitled once or revoke according policy, no client-only credit, clear outcome.",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-30",
+   "title": "Реклама и награды (условно)",
+   "source": "O08/SOURCE_BASED",
+   "priority": "P6",
+   "owner": "server",
+   "dependencies": [
+    "FR-13",
+    "FR-27",
+    "FR-28"
+   ],
+   "contract": "Rewarded ads/other ads only if approved; consent, availability, frequency, no deceptive triggers, reward only on verified completion according risk; failure/cancel not charged.",
+   "acceptance": "Given no fill/cancel/duplicate completion, when attempt, then reward once only if eligible, no mandatory ad to recover loss, privacy observed.",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-31",
+   "title": "Локализация и контентные версии",
+   "source": "O12/SOURCE_BASED",
+   "priority": "P2",
+   "owner": "content",
+   "dependencies": [],
+   "contract": "RU/EN initial, eventual other supported reference languages after decision. String keys, pluralization, gender/context, fonts, fallback and migration; no copied dialogue. Content version pinned to save and migration graph. Схемы и language pipeline готовы раньше полной сюжетной реализации.",
+   "acceptance": "Given all locale keys and long RU strings, when switch and reload, then no missing keys/clipping, narrative grammar reviewed, progress unchanged.",
+   "product_status": "PARTIAL",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e (tests/localization.test.mjs; tests/localization_e2e.py; tests/preferences.test.mjs)",
+   "blocker": "RU/EN через ключи; EN — авторская таблица, не копия. Плюрализация по правилам языка, fallback на RU, язык — поле отдельной записи настроек (schema 1, аддитивное), схема и версия контента прогресса не менялись. Проверено unit и реальной игрой: переключение RU↔EN без reload, сохранение и восстановление после reload, изоляция от очистки прогресса, отсутствие кириллицы в EN, 320 px/×1.5 в обоих языках, клавиатура. Обзор «narrative grammar reviewed» носителем — NOT_RUN; приёмка владельца — NOT_RUN; другие языки не заявлены.",
+   "evidence_locator": "docs/visual-audit/review-9ba1901/OWNER_RU.md; external evidence receipt for tested Git SHA",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-32",
+   "title": "Арт, анимация и аудио",
+   "source": "O10/OBSERVED+SOURCE_BASED",
+   "priority": "P2",
+   "owner": "art",
+   "dependencies": [
+    "FR-03",
+    "FR-04"
+   ],
+   "contract": "Original coherent style, sprite atlases, independent visual-only motion, sound cues, room/character assets and rights. Quality sample approved before scale; placeholder never accepted as final.",
+   "acceptance": "Given fixed game scene, when merge/drag/cancel/change room/reduced motion, then animation feedback within approved budgets, same domain deltas, art rights complete.",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-33",
+   "title": "Инструменты контентного производства",
+   "source": "PROPOSED",
+   "priority": "P2",
+   "owner": "content",
+   "dependencies": [
+    "FR-03",
+    "FR-04"
+   ],
+   "contract": "Single versioned source; CLI validates schemas/graph/assets/rights and builds derived atlas/catalog; preview and test chain, no forced manual scene editor. Optional editor only measured. Полный каталог FR-07 создаётся после этого pipeline.",
+   "acceptance": "Given new chain and room variant, when add via config+assets, then validation/preview/build/tests succeed with no reducer edits; generated files not hand edited.",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; npm run test:e2e",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-34",
+   "title": "Мобильная упаковка",
+   "source": "PROPOSED",
+   "priority": "P5",
+   "owner": "platform",
+   "dependencies": [
+    "FR-24",
+    "FR-25",
+    "FR-32"
+   ],
+   "contract": "Capacitor candidate after renderer/device evidence; build Android/iOS with safe areas, orientation, lifecycle, audio/haptics, storage migration. No signing/deploy without authority.",
+   "acceptance": "Given agreed Android/iOS device matrix, when install/launch/background/reload, then core flows work, performance budgets and storage tests pass.",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: scenario in acceptance",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-01",
+   "title": "Единый владелец состояния",
+   "source": "PROPOSED",
+   "priority": "P0",
+   "owner": "engineering",
+   "dependencies": [],
+   "contract": "Все mutation через typed command/reducer, publish after save; 0 external core imports/second store; no per-entity polling.",
+   "acceptance": "fitness + review + replay; inspect architecture each change",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run lint; npm run test; npm run test:e2e",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": "external evidence receipt for tested Git SHA; limited scope",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-02",
+   "title": "Детерминизм и атомарность",
+   "source": "PROPOSED",
+   "priority": "P0",
+   "owner": "engineering",
+   "dependencies": [],
+   "contract": "100% specified deterministic transitions on fixed seed/clock; rejection unchanged; transaction invariants I01–I12.",
+   "acceptance": "unit/property/differential and storage E2E",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run lint; npm run test; npm run test:e2e",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": "external evidence receipt for tested Git SHA; limited scope",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-03",
+   "title": "Производительность кадра",
+   "source": "PROPOSED",
+   "priority": "P2",
+   "owner": "QA",
+   "dependencies": [],
+   "contract": "Provisional p95 ≤16.7 ms at 60Hz target mid device, ≤33.3ms weaker tier; 2-min board+room stress 200 sprites/20 animations; define device before gate.",
+   "acceptance": "native profiling p95 and dropped frames, fixed build/scene",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: native profiling p95 and dropped frames, fixed build/scene",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-04",
+   "title": "Отзывчивость ввода",
+   "source": "PROPOSED",
+   "priority": "P2",
+   "owner": "QA",
+   "dependencies": [],
+   "contract": "p95 pointer-to-visible-feedback ≤100ms on agreed device, 50 interactions per state; merge durations per UX spec.",
+   "acceptance": "high-speed capture/performance markers, touch/mouse",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: high-speed capture/performance markers, touch/mouse",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-05",
+   "title": "Запуск и память",
+   "source": "PROPOSED",
+   "priority": "P5",
+   "owner": "QA",
+   "dependencies": [],
+   "contract": "Provisional cold start ≤3s warm installed assets on mid device, p95 of 20 starts; PSS/RSS ≤300 MiB in typical 15min session, no monotonic growth >10% after warmup.",
+   "acceptance": "actual Android/iOS traces, offline and resource-load cases; revise budgets with owner",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: actual Android/iOS traces, offline and resource-load cases; revise budgets with owner",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-06",
+   "title": "Адаптация экрана и доступность",
+   "source": "PROPOSED",
+   "priority": "P2",
+   "owner": "UX",
+   "dependencies": [],
+   "contract": "360×800,390×844,430×932,768×1024,320×740; no horizontal overflow/clipping; controls ≥44 CSS px except approved board constraints; contrast and focus, 150% text.",
+   "acceptance": "Playwright geometry/screenshots + real device, keyboard/accessibility audit",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: Playwright geometry/screenshots + real device, keyboard/accessibility audit",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-07",
+   "title": "Сохранность данных",
+   "source": "PROPOSED",
+   "priority": "P1",
+   "owner": "platform",
+   "dependencies": [],
+   "contract": "0 silent reset or duplicate commits in specified fault suite; 100% supported migrations, corruption fail closed; physical kill/eviction and recovery verified separately.",
+   "acceptance": "IDB E2E multi-tab/quota/crash, device tests; save schema fixtures",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run lint; npm run test; npm run test:e2e",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": "external evidence receipt for tested Git SHA; limited scope",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-08",
+   "title": "Безопасность и приватность",
+   "source": "PROPOSED",
+   "priority": "P5",
+   "owner": "security",
+   "dependencies": [],
+   "contract": "0 unresolved critical/high findings in approved release threat model; no secrets/PII in logs; server-authoritative commercial transactions; permission/consent.",
+   "acceptance": "secret/dependency scan, security review, sandbox replay, data-flow audit",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: secret/dependency scan, security review, sandbox replay, data-flow audit",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-09",
+   "title": "Воспроизводимость разработки",
+   "source": "PROPOSED",
+   "priority": "P0",
+   "owner": "engineering",
+   "dependencies": [],
+   "contract": "Pinned node/compiler/dependency lock, clean clone build/test, CI same commands; textual implementation; no Unity/mandatory editor.",
+   "acceptance": "npm ci, tsc, build, tests, CI logs; compare installed versions",
+   "product_status": "PLANNED",
+   "spike_status": "PARTIAL",
+   "verification": "npm run lint; npm run test; npm run test:e2e",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": "external evidence receipt for tested Git SHA; limited scope",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-10",
+   "title": "Качество контента и права",
+   "source": "PROPOSED",
+   "priority": "P2",
+   "owner": "art",
+   "dependencies": [],
+   "contract": "100% distributed asset entries have author/source/rights/hash; no placeholder in release, all content graph refs and locales valid.",
+   "acceptance": "validator + manifest review + approved art samples",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: validator + manifest review + approved art samples",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-11",
+   "title": "Измеримый паритет",
+   "source": "PROPOSED",
+   "priority": "P4",
+   "owner": "product",
+   "dependencies": [],
+   "contract": "All scoped mandatory observed features mapped to test and approved difference; deterministic projection match, statistical equivalence and geometry/motion thresholds agreed before runs. No percentage without denominator.",
+   "acceptance": "R01–R08, parity matrix, independently approved criteria, human QA",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: R01–R08, parity matrix, independently approved criteria, human QA",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-12",
+   "title": "Простота UX",
+   "source": "PROPOSED",
+   "priority": "P2",
+   "owner": "UX",
+   "dependencies": [],
+   "contract": "Proposed ≥8/10 new test users finish first order+renovation without external guidance, no ambiguous action or repeated confirmation; measure errors and time, no invented data.",
+   "acceptance": "10+ target users, task protocol and recordings with consent; owner acceptance",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: 10+ target users, task protocol and recordings with consent; owner acceptance",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-13",
+   "title": "Энергопотребление и стабильность",
+   "source": "PROPOSED",
+   "priority": "P5",
+   "owner": "QA",
+   "dependencies": [],
+   "contract": "Provisional 15min typical session, no thermal warning/crash, battery drain ≤ agreed device baseline + 20%; repeat 3 runs, ambient temp and brightness fixed.",
+   "acceptance": "native power/frame instrumentation; background resume, WebView context loss",
+   "product_status": "PLANNED",
+   "spike_status": "PLANNED",
+   "verification": "PLANNED: native power/frame instrumentation; background resume, WebView context loss",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "NFR-14",
+   "title": "Визуальное качество первого игрового среза",
+   "source": "OWNER/PROPOSED",
+   "priority": "P0",
+   "owner": "product/art",
+   "dependencies": [],
+   "contract": "Самостоятельная иллюстрированная мобильная игра в едином художественном стиле; первый интерактивный срез поля и чайной по Art Bible, без технической эстетики, финальных заглушек или копирования референса. Независимая визуальная приёмка обязательна до масштабирования реализации и контента.",
+   "acceptance": "На фактических снимках и в интерактивном прогоне все обязательные критерии Art Bible выполнены, независимый рецензент не находит блокирующих дефектов, владелец явно принимает визуальное направление; отдельно сохраняются результаты функциональных и mobile gates.",
+   "product_status": "PARTIAL",
+   "spike_status": "PLANNED",
+   "verification": "Actual browser/screenshots + independent visual review + owner approval; docs/09_ART_BIBLE.md",
+   "blocker": "Visual slice, independent review and explicit owner approval pending",
+   "evidence_locator": null,
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  },
+  {
+   "id": "FR-35",
+   "title": "Гостевые заказы: новые клиенты и продолжение",
+   "source": "O04/PROPOSED",
+   "priority": "P3",
+   "owner": "story",
+   "dependencies": [
+    "FR-09",
+    "FR-19"
+   ],
+   "contract": "Новым клиентам нужны собственные задания, а не переименованные прежние. Каждый гость — данные контента: портрет, причина прихода, манера речи и ответ после выдачи. Порядок клиентов детерминирован и не зависит от анимации, FPS или открытых экранов; заказ выполним в момент выдачи; хотя бы один гость возвращается с продолжением прошлой просьбы. Портрет — объявленная ссылка контента без особых случаев в CSS и presentation. Отказ без предметов, однократная выплата и перезапуск с активным заказом сохраняются; прежние награды и прогресс не пересчитываются.",
+   "acceptance": "Given завершённая прежняя глава или новый старт, when играть от появления гостя до выдачи заказа, then гость с собственным портретом и речью выдаёт выполнимый заказ, награда ровно одна, продолжение прошлой просьбы доступно, а ранее заработанные награды и прогресс сохранены.",
+   "product_status": "PARTIAL",
+   "spike_status": "PARTIAL",
+   "verification": "npm run test; python3 tests/guest_e2e.py",
+   "blocker": "Игровая часть пройдена. Портреты Юнь и Бо — временные векторные (VIS-11), растровая генерация в среде недоступна.",
+   "evidence_locator": "tests/guests.test.mjs; tests/guest_e2e.py; docs/PLAYER_FEEDBACK.md",
+   "tested_revision": null,
+   "user_acceptance": "NOT_RUN"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "T-A1",
+   "priority": "P0",
+   "owner": "engineering",
+   "requirements": [
+    "NFR-01",
+    "NFR-09",
+    "FR-33"
+   ],
+   "dependencies": [],
+   "deliverable": "Build, typecheck, fitness, content checks",
+   "acceptance": "Build, typecheck, fitness, content checks",
+   "verification": "npm ci; npm run typecheck; npm run lint; npm run check:content; npm run build",
+   "status": "VALIDATED",
+   "blocker": null,
+   "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+   "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
+  },
+  {
+   "id": "T-A2",
+   "priority": "P0",
+   "owner": "core",
+   "requirements": [
+    "FR-03",
+    "FR-04",
+    "FR-05",
+    "FR-06",
+    "NFR-02"
+   ],
+   "dependencies": [],
+   "deliverable": "Deterministic core, negative actions, oracle and mutation probe",
+   "acceptance": "Deterministic core, negative actions, oracle and mutation probe",
+   "verification": "npm run test; python3 scripts/mutation.py",
+   "status": "VALIDATED",
+   "blocker": null,
+   "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+   "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
+  },
+  {
+   "id": "T-A3",
+   "priority": "P0",
+   "owner": "economy",
+   "requirements": [
+    "FR-09",
+    "FR-10",
+    "FR-12",
+    "FR-13"
+   ],
+   "dependencies": [],
+   "deliverable": "Synthetic generator/order/timer and HUD",
+   "acceptance": "Synthetic generator/order/timer and HUD",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "VALIDATED",
+   "blocker": null,
+   "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+   "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
+  },
+  {
+   "id": "T-A4",
+   "priority": "P0",
+   "owner": "platform",
+   "requirements": [
+    "FR-01",
+    "FR-24",
+    "NFR-07"
+   ],
+   "dependencies": [],
+   "deliverable": "SavePort + IDB + reload and race tests",
+   "acceptance": "SavePort + IDB + reload and race tests",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "VALIDATED",
+   "blocker": null,
+   "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+   "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
+  },
+  {
+   "id": "T-A5",
+   "priority": "P0",
+   "owner": "QA",
+   "requirements": [
+    "FR-04",
+    "FR-26",
+    "FR-32",
+    "NFR-06"
+   ],
+   "dependencies": [],
+   "deliverable": "4 viewports, keyboard/touch, actual screenshot inspection",
+   "acceptance": "4 viewports, keyboard/touch, actual screenshot inspection",
+   "verification": "npm run test:e2e",
+   "status": "VALIDATED",
+   "blocker": null,
+   "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+   "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
+  },
+  {
+   "id": "T-A6",
+   "priority": "P0",
+   "owner": "engineering",
+   "requirements": [
+    "NFR-03",
+    "NFR-04",
+    "FR-34"
+   ],
+   "dependencies": [],
+   "deliverable": "Renderer experiment and mobile comparison",
+   "acceptance": "Renderer experiment and mobile comparison",
+   "verification": "ADR-001 common workload",
+   "status": "PARTIAL",
+   "blocker": "physical target measurements in Chrome and WebView pending",
+   "evidence_locator": "docs/adr/001-renderer.md; docs/measurements/73e4b31/webview.json; docs/measurements/e539214/touch.json; docs/measurements/b9e1bfc/android-display.json",
+   "tested_revision": "73e4b31a9fbf9a4c0151e27c37706d138eea39da"
+  },
+  {
+   "id": "T-A7",
+   "priority": "P0",
+   "owner": "product",
+   "requirements": [
+    "NFR-11"
+   ],
+   "dependencies": [],
+   "deliverable": "Reference/TZ/trace integrity",
+   "acceptance": "Reference/TZ/trace integrity",
+   "verification": "npm run report; R01–R08",
+   "status": "PARTIAL",
+   "blocker": "controlled R01–R08 observations with identified installed build pending",
+   "evidence_locator": "docs/research/REFERENCE.md (S15–S16); docs/research/observations.json (O13–O16)",
+   "tested_revision": "8c287615cf20f728794ac2d5cda32094a0639e8d"
+  },
+  {
+   "id": "T-A8",
+   "priority": "P0",
+   "owner": "engineering",
+   "requirements": [
+    "NFR-09"
+   ],
+   "dependencies": [],
+   "deliverable": "Local git + clean bundle/source archive",
+   "acceptance": "Local git + clean bundle/source archive",
+   "verification": "git status; git bundle verify; clean extract tests",
+   "status": "VALIDATED",
+   "blocker": null,
+   "evidence_locator": "docs/measurements/c1d4de3/desktop.json and docs/adr/001-renderer.md",
+   "tested_revision": "c1d4de391ccb254e8a2026702a17dd0353d5afe7"
+  },
+  {
+   "id": "T-FR-01",
+   "priority": "P1",
+   "owner": "platform",
+   "requirements": [
+    "FR-01"
+   ],
+   "dependencies": [
+    "T-FR-24"
+   ],
+   "deliverable": "Запуск и возобновление",
+   "acceptance": "Given валидное сохранение и пропущенный дедлайн, when reload/resume, then тот же board/order/balance с разрешённым восстановлением; при ошибке показывается recovery без overwrite.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-02",
+   "priority": "P1",
+   "owner": "UX",
+   "requirements": [
+    "FR-02"
+   ],
+   "dependencies": [
+    "T-FR-01",
+    "T-FR-03",
+    "T-FR-04",
+    "T-FR-09",
+    "T-FR-10"
+   ],
+   "deliverable": "Обучение первому циклу",
+   "acceptance": "Given новый профиль, when выполнить первый цикл с одним перерывом, then игрок видит только актуальную подсказку и получает каждую награду один раз.",
+   "verification": "PLANNED: scenario in acceptance",
+   "status": "PLANNED",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-03",
+   "priority": "P1",
+   "owner": "core",
+   "requirements": [
+    "FR-03"
+   ],
+   "dependencies": [
+    "T-FR-24"
+   ],
+   "deliverable": "Поле и состояние клеток",
+   "acceptance": "Given фиксированная конфигурация, when загрузить, then все клетки/предметы совпадают с projection; locked/overflow не меняют баланс или IDs.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-04",
+   "priority": "P1",
+   "owner": "core",
+   "requirements": [
+    "FR-04"
+   ],
+   "dependencies": [
+    "T-FR-03"
+   ],
+   "deliverable": "Объединение предметов",
+   "acceptance": "Given два одинаковых не-max и другая пара, when drop, then valid создаёт один next, invalid ничего не меняет; replay одной revision не дублирует.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-05",
+   "priority": "P1",
+   "owner": "core",
+   "requirements": [
+    "FR-05"
+   ],
+   "dependencies": [
+    "T-FR-03",
+    "T-FR-04"
+   ],
+   "deliverable": "Перенос, отмена и lock/unlock",
+   "acceptance": "Given occupied/empty/locked/max and stale gesture, when move/cancel, then соблюдается таблица переходов R02, нет потерянных items.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-06",
+   "priority": "P1",
+   "owner": "economy",
+   "requirements": [
+    "FR-06"
+   ],
+   "dependencies": [
+    "T-FR-03"
+   ],
+   "deliverable": "Генераторы и RNG",
+   "acceptance": "Given charge and free cell, when generate, then ровно один валидный item, точные расходы; при full/zero/cooldown состояние unchanged; replay по seed/clock равен.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-07",
+   "priority": "P3",
+   "owner": "content",
+   "requirements": [
+    "FR-07"
+   ],
+   "dependencies": [
+    "T-FR-04",
+    "T-FR-06"
+   ],
+   "deliverable": "Цепочки и special items",
+   "acceptance": "Given полный утверждённый каталог, when валидировать и пройти каждое ребро, then нет циклов, dangling refs и невозможных переходов; special cases R06 покрыты.",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "status": "PLANNED",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-08",
+   "priority": "P3",
+   "owner": "core",
+   "requirements": [
+    "FR-08"
+   ],
+   "dependencies": [
+    "T-FR-03",
+    "T-FR-07"
+   ],
+   "deliverable": "Инвентарь, удаление и переполнение",
+   "acceptance": "Given полный склад/поле, when transfer/sell/cancel, then атомарно изменяются только разрешённые записи, ID не дублируется и расход/награда один раз.",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "status": "PARTIAL",
+   "blocker": "Проверена самостоятельная первая глава. Полный каталог и параметры оригинальной версии требуют последующих исследований.",
+   "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
+   "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
+  },
+  {
+   "id": "T-FR-09",
+   "priority": "P1",
+   "owner": "core",
+   "requirements": [
+    "FR-09"
+   ],
+   "dependencies": [
+    "T-FR-03",
+    "T-FR-04"
+   ],
+   "deliverable": "Заказы: представление и eligibility",
+   "acceptance": "Given разные количества требуемых предметов, when board меняется, then готовность соответствует multiset, без учёта одного item дважды.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PARTIAL",
+   "blocker": "Гость и речь — данные заказа, готовность по multiset проверена unit и реальной игрой. Условия выбора R05 открыты.",
+   "evidence_locator": "tests/guests.test.mjs; tests/guest_e2e.py",
+   "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
+  },
+  {
+   "id": "T-FR-10",
+   "priority": "P1",
+   "owner": "core",
+   "requirements": [
+    "FR-10"
+   ],
+   "dependencies": [
+    "T-FR-09"
+   ],
+   "deliverable": "Выдача заказа",
+   "acceptance": "Given ready/not ready и stale повтор, when complete, then exact item/coin/XP delta один раз или unchanged; после reload заказ завершён.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PARTIAL",
+   "blocker": "Отказ без предметов, расход только нужных ID, однократная выплата, STALE и несостоявшийся save проверены. XP открыт.",
+   "evidence_locator": "tests/guests.test.mjs; tests/guest_e2e.py",
+   "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
+  },
+  {
+   "id": "T-FR-11",
+   "priority": "P1",
+   "owner": "economy",
+   "requirements": [
+    "FR-11"
+   ],
+   "dependencies": [
+    "T-FR-09",
+    "T-FR-10"
+   ],
+   "deliverable": "Обновление и выбор заказов",
+   "acceptance": "Given этап прогрессии и набор завершений, when refresh/order completion, then допустимые новые требования, без duplicated IDs; R05 воспроизводим.",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "status": "PLANNED",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-12",
+   "priority": "P1",
+   "owner": "economy",
+   "requirements": [
+    "FR-12"
+   ],
+   "dependencies": [
+    "T-FR-06"
+   ],
+   "deliverable": "Энергия, заряд и дедлайны",
+   "acceptance": "Given exact boundary, foreground/background/rollback, when time advances or command, then не превышен cap, начислено ровно разрешённое, ноль расходов при failure.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-13",
+   "priority": "P1",
+   "owner": "economy",
+   "requirements": [
+    "FR-13"
+   ],
+   "dependencies": [
+    "T-FR-10",
+    "T-FR-12"
+   ],
+   "deliverable": "Валюты и баланс",
+   "acceptance": "Given источник/расход и insufficient balance, when transact, then exact delta, неотрицательный баланс, атомарность, replay не удваивает.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-14",
+   "priority": "P3",
+   "owner": "content",
+   "requirements": [
+    "FR-14"
+   ],
+   "dependencies": [
+    "T-FR-07",
+    "T-FR-10"
+   ],
+   "deliverable": "Коллекции и discovery",
+   "acceptance": "Given неоткрытый tier и повторное discovery, when merge/claim, then прогресс и награда обновляются один раз по policy.",
+   "verification": "PLANNED: scenario in acceptance",
+   "status": "PARTIAL",
+   "blocker": "Проверена самостоятельная первая глава. Полный каталог и параметры оригинальной версии требуют последующих исследований.",
+   "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
+   "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
+  },
+  {
+   "id": "T-FR-15",
+   "priority": "P3",
+   "owner": "progression",
+   "requirements": [
+    "FR-15"
+   ],
+   "dependencies": [
+    "T-FR-10",
+    "T-FR-13"
+   ],
+   "deliverable": "Уровни, XP и unlocks",
+   "acceptance": "Given level threshold−1/at/above, when reward, then доступ изменяется согласно графу и rewards once; no dead-end.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PARTIAL",
+   "blocker": "Авторский граф и XP проверены unit и реальной игрой; подтверждённые пороги Merge Teahouse и гейтящие unlocks не реализованы.",
+   "evidence_locator": "external evidence receipt for tested Git SHA",
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-16",
+   "priority": "P3",
+   "owner": "economy",
+   "requirements": [
+    "FR-16"
+   ],
+   "dependencies": [
+    "T-FR-11",
+    "T-FR-12",
+    "T-FR-15"
+   ],
+   "deliverable": "Темп прогрессии и цели",
+   "acceptance": "Given approved reference sample, when симулировать и играть фиксированные milestones, then метрики попадают в заранее утверждённые интервалы; расхождения записаны.",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "status": "PLANNED",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-17",
+   "priority": "P3",
+   "owner": "room",
+   "requirements": [
+    "FR-17"
+   ],
+   "dependencies": [
+    "T-FR-10",
+    "T-FR-13",
+    "T-FR-15"
+   ],
+   "deliverable": "Восстановление чайной",
+   "acceptance": "Given eligible task and enough coins, when commit, then один completed task/изменённая комната/точный расход, reload сохраняет; insufficient no change.",
+   "verification": "PLANNED: scenario in acceptance",
+   "status": "PARTIAL",
+   "blocker": "Проверена самостоятельная первая глава. Полный каталог и параметры оригинальной версии требуют последующих исследований.",
+   "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
+   "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
+  },
+  {
+   "id": "T-FR-18",
+   "priority": "P3",
+   "owner": "room",
+   "requirements": [
+    "FR-18"
+   ],
+   "dependencies": [
+    "T-FR-17"
+   ],
+   "deliverable": "Декорации и камера",
+   "acceptance": "Given unlocked slot with variants, when choose/confirm/change and reload, then совпадают variant/placement и cost policy; invalid overlap rejected.",
+   "verification": "PLANNED: scenario in acceptance",
+   "status": "PARTIAL",
+   "blocker": "Один настраиваемый прилавок, три варианта после второго ремонта. Свободное размещение, остальные комнаты и камера открыты.",
+   "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
+   "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
+  },
+  {
+   "id": "T-FR-19",
+   "priority": "P3",
+   "owner": "story",
+   "requirements": [
+    "FR-19"
+   ],
+   "dependencies": [
+    "T-FR-15",
+    "T-FR-17"
+   ],
+   "deliverable": "Сюжетные главы и диалоги",
+   "acceptance": "Given eligible chapter and mid-dialog interruption, when advance/return, then правильный checkpoint и next node; unreachable branches выявляются validation.",
+   "verification": "PLANNED: scenario in acceptance",
+   "status": "PARTIAL",
+   "blocker": "Пять гостей с речью и ответом, возврат с продолжением и сохранение позиции проверены. Следующие главы и выбор в диалоге открыты.",
+   "evidence_locator": "tests/guest_e2e.py",
+   "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
+  },
+  {
+   "id": "T-FR-20",
+   "priority": "P3",
+   "owner": "story",
+   "requirements": [
+    "FR-20"
+   ],
+   "dependencies": [
+    "T-FR-19"
+   ],
+   "deliverable": "Персонажи, отношения и выбор",
+   "acceptance": "Given two permitted choices, when choose/reload, then branch/relationship state conforms approved graph; отсутствуют невалидные переходы.",
+   "verification": "PLANNED: scenario in acceptance",
+   "status": "PARTIAL",
+   "blocker": "Пять персонажей с собственным портретом и манерой речи, проверены валидатором. Choice/relationship не реализованы; портреты Юнь и Бо временные (VIS-11).",
+   "evidence_locator": "tests/guests.test.mjs; docs/PLAYER_FEEDBACK.md",
+   "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
+  },
+  {
+   "id": "T-FR-21",
+   "priority": "P4",
+   "owner": "events",
+   "requirements": [
+    "FR-21"
+   ],
+   "dependencies": [
+    "T-FR-04",
+    "T-FR-10",
+    "T-FR-14",
+    "T-FR-15"
+   ],
+   "deliverable": "События: отдельное поле",
+   "acceptance": "Given active Kite-like event, when order→event merge→return, then event reward once, основной board unchanged except explicit transfer; expired event denies new claims per policy.",
+   "verification": "PLANNED: scenario in acceptance",
+   "status": "PLANNED",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-22",
+   "priority": "P4",
+   "owner": "events",
+   "requirements": [
+    "FR-22"
+   ],
+   "dependencies": [
+    "T-FR-14",
+    "T-FR-18",
+    "T-FR-21"
+   ],
+   "deliverable": "События: очки, обмен, карты",
+   "acceptance": "Given threshold and deadline, when redeem/claim twice/restart, then one reward, balance correct, permanent decor retained, unavailable exchange rejected.",
+   "verification": "PLANNED: scenario in acceptance",
+   "status": "PLANNED",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-23",
+   "priority": "P4",
+   "owner": "events",
+   "requirements": [
+    "FR-23"
+   ],
+   "dependencies": [
+    "T-FR-21",
+    "T-FR-22"
+   ],
+   "deliverable": "События: календарь и ежедневные/соревновательные механики",
+   "acceptance": "Given boundary before/at/after deadline, when resume/claim, then deterministic lifecycle; no event leakage or duplicate reward, calendar matches approved schedule.",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "status": "PLANNED",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-24",
+   "priority": "P1",
+   "owner": "platform",
+   "requirements": [
+    "FR-24"
+   ],
+   "dependencies": [],
+   "deliverable": "Сохранение, reload, восстановление",
+   "acceptance": "Given existing save, stale writer, corruption or quota, when write/reload, then committed state preserved, rejected changes not published, explicit recovery.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-25",
+   "priority": "P5",
+   "owner": "platform",
+   "requirements": [
+    "FR-25"
+   ],
+   "dependencies": [
+    "T-FR-24"
+   ],
+   "deliverable": "Офлайн и прерывания",
+   "acceptance": "Given offline after install and background/kill, when open and act, then board/reward preserved; network-required action fails without loss, no double claim.",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "status": "PARTIAL",
+   "blocker": "Офлайн-запуск и force-stop проверены на Android эмуляторе. Нативный экран перекрыт системным ANR, физические устройства и iOS остаются открыты.",
+   "evidence_locator": "docs/measurements/5fbab81/android.md",
+   "tested_revision": "5fbab81b54464429a0da8c4acd49c97f2d99231a"
+  },
+  {
+   "id": "T-FR-26",
+   "priority": "P2",
+   "owner": "UX",
+   "requirements": [
+    "FR-26"
+   ],
+   "dependencies": [
+    "T-FR-01"
+   ],
+   "deliverable": "Настройки, звук, доступность",
+   "acceptance": "Given long labels, muted/reduced motion and keyboard, when operate/resume, then feedback remains understandable, settings preserved, no clipped text.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PARTIAL",
+   "blocker": "Отдельная запись настроек, работающий звук (3 процедурных сигнала), принудительный reduced motion, панель с клавиатуры и одним пальцем, сохранение после reload и дефолты при порче проверены unit и реальной игрой. Язык реализован в FR-31. Звук — образец до FR-32; музыка и haptics не реализованы.",
+   "evidence_locator": "external evidence receipt for tested Git SHA",
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-27",
+   "priority": "P5",
+   "owner": "platform",
+   "requirements": [
+    "FR-27"
+   ],
+   "dependencies": [
+    "T-FR-24"
+   ],
+   "deliverable": "Поддержка и приватность",
+   "acceptance": "Given отказ consent/запрос удаления/ошибка, when use, then policy honored and gameplay accessible where possible, no secret logs; review against release jurisdiction.",
+   "verification": "PLANNED: scenario in acceptance",
+   "status": "PLANNED",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-28",
+   "priority": "P6",
+   "owner": "server",
+   "requirements": [
+    "FR-28"
+   ],
+   "dependencies": [
+    "T-FR-24",
+    "T-FR-27"
+   ],
+   "deliverable": "Аккаунт и синхронизация (условно)",
+   "acceptance": "Given two devices/revoked session/conflict, when sync, then deterministic conflict policy, no loss/replay, authenticated authorized mutations; threat model.",
+   "verification": "PLANNED: R01–R08 / scenario in acceptance",
+   "status": "PLANNED",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-29",
+   "priority": "P6",
+   "owner": "server",
+   "requirements": [
+    "FR-29"
+   ],
+   "dependencies": [
+    "T-FR-13",
+    "T-FR-28"
+   ],
+   "deliverable": "Магазин и покупки (условно)",
+   "acceptance": "Given sandbox duplicate/pending/refund receipt, when validate, then entitled once or revoke according policy, no client-only credit, clear outcome.",
+   "verification": "PLANNED: scenario in acceptance",
+   "status": "PLANNED",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-30",
+   "priority": "P6",
+   "owner": "server",
+   "requirements": [
+    "FR-30"
+   ],
+   "dependencies": [
+    "T-FR-13",
+    "T-FR-27",
+    "T-FR-28"
+   ],
+   "deliverable": "Реклама и награды (условно)",
+   "acceptance": "Given no fill/cancel/duplicate completion, when attempt, then reward once only if eligible, no mandatory ad to recover loss, privacy observed.",
+   "verification": "PLANNED: scenario in acceptance",
+   "status": "PLANNED",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-31",
+   "priority": "P2",
+   "owner": "content",
+   "requirements": [
+    "FR-31"
+   ],
+   "dependencies": [],
+   "deliverable": "Локализация и контентные версии",
+   "acceptance": "Given all locale keys and long RU strings, when switch and reload, then no missing keys/clipping, narrative grammar reviewed, progress unchanged.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PARTIAL",
+   "blocker": "Ключи интерфейса и контента, EN-таблица, плюрализация 1/2/5, fallback, переключатель без reload, хранение в настройках вне прогресса, отсутствие кириллицы в EN и вёрстка 320 px/×1.5 проверены unit и реальной игрой. «Narrative grammar reviewed» носителем и приёмка владельца открыты.",
+   "evidence_locator": "docs/visual-audit/review-9ba1901/OWNER_RU.md; tests/localization.test.mjs; tests/localization_e2e.py",
+   "tested_revision": "9ba190184805d096c8c45a2c5a5059d8fb3e17a8"
+  },
+  {
+   "id": "T-FR-32",
+   "priority": "P2",
+   "owner": "art",
+   "requirements": [
+    "FR-32"
+   ],
+   "dependencies": [
+    "T-FR-03",
+    "T-FR-04"
+   ],
+   "deliverable": "Арт, анимация и аудио",
+   "acceptance": "Given fixed game scene, when merge/drag/cancel/change room/reduced motion, then animation feedback within approved budgets, same domain deltas, art rights complete.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-33",
+   "priority": "P2",
+   "owner": "content",
+   "requirements": [
+    "FR-33"
+   ],
+   "dependencies": [
+    "T-FR-03",
+    "T-FR-04"
+   ],
+   "deliverable": "Инструменты контентного производства",
+   "acceptance": "Given new chain and room variant, when add via config+assets, then validation/preview/build/tests succeed with no reducer edits; generated files not hand edited.",
+   "verification": "npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "reference parameters and production implementation pending",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-FR-34",
+   "priority": "P5",
+   "owner": "platform",
+   "requirements": [
+    "FR-34"
+   ],
+   "dependencies": [
+    "T-FR-24",
+    "T-FR-25",
+    "T-FR-32"
+   ],
+   "deliverable": "Мобильная упаковка",
+   "acceptance": "Given agreed Android/iOS device matrix, when install/launch/background/reload, then core flows work, performance budgets and storage tests pass.",
+   "verification": "PLANNED: scenario in acceptance",
+   "status": "PLANNED",
+   "blocker": "reference/implementation/owner approval as applicable",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-NFR-01",
+   "priority": "P0",
+   "owner": "engineering",
+   "requirements": [
+    "NFR-01"
+   ],
+   "dependencies": [],
+   "deliverable": "Единый владелец состояния",
+   "acceptance": "fitness + review + replay; inspect architecture each change",
+   "verification": "npm run lint; npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-NFR-02",
+   "priority": "P0",
+   "owner": "engineering",
+   "requirements": [
+    "NFR-02"
+   ],
+   "dependencies": [],
+   "deliverable": "Детерминизм и атомарность",
+   "acceptance": "unit/property/differential and storage E2E",
+   "verification": "npm run lint; npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-NFR-03",
+   "priority": "P2",
+   "owner": "QA",
+   "requirements": [
+    "NFR-03"
+   ],
+   "dependencies": [],
+   "deliverable": "Производительность кадра",
+   "acceptance": "native profiling p95 and dropped frames, fixed build/scene",
+   "verification": "PLANNED: native profiling p95 and dropped frames, fixed build/scene",
+   "status": "PLANNED",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-NFR-04",
+   "priority": "P2",
+   "owner": "QA",
+   "requirements": [
+    "NFR-04"
+   ],
+   "dependencies": [],
+   "deliverable": "Отзывчивость ввода",
+   "acceptance": "high-speed capture/performance markers, touch/mouse",
+   "verification": "PLANNED: high-speed capture/performance markers, touch/mouse",
+   "status": "PLANNED",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-NFR-05",
+   "priority": "P5",
+   "owner": "QA",
+   "requirements": [
+    "NFR-05"
+   ],
+   "dependencies": [],
+   "deliverable": "Запуск и память",
+   "acceptance": "actual Android/iOS traces, offline and resource-load cases; revise budgets with owner",
+   "verification": "PLANNED: actual Android/iOS traces, offline and resource-load cases; revise budgets with owner",
+   "status": "PLANNED",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-NFR-06",
+   "priority": "P2",
+   "owner": "UX",
+   "requirements": [
+    "NFR-06"
+   ],
+   "dependencies": [],
+   "deliverable": "Адаптация экрана и доступность",
+   "acceptance": "Playwright geometry/screenshots + real device, keyboard/accessibility audit",
+   "verification": "PLANNED: Playwright geometry/screenshots + real device, keyboard/accessibility audit",
+   "status": "PLANNED",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-NFR-07",
+   "priority": "P1",
+   "owner": "platform",
+   "requirements": [
+    "NFR-07"
+   ],
+   "dependencies": [],
+   "deliverable": "Сохранность данных",
+   "acceptance": "IDB E2E multi-tab/quota/crash, device tests; save schema fixtures",
+   "verification": "npm run lint; npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-NFR-08",
+   "priority": "P5",
+   "owner": "security",
+   "requirements": [
+    "NFR-08"
+   ],
+   "dependencies": [],
+   "deliverable": "Безопасность и приватность",
+   "acceptance": "secret/dependency scan, security review, sandbox replay, data-flow audit",
+   "verification": "PLANNED: secret/dependency scan, security review, sandbox replay, data-flow audit",
+   "status": "PLANNED",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-NFR-09",
+   "priority": "P0",
+   "owner": "engineering",
+   "requirements": [
+    "NFR-09"
+   ],
+   "dependencies": [],
+   "deliverable": "Воспроизводимость разработки",
+   "acceptance": "npm ci, tsc, build, tests, CI logs; compare installed versions",
+   "verification": "npm run lint; npm run test; npm run test:e2e",
+   "status": "PLANNED",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-NFR-10",
+   "priority": "P2",
+   "owner": "art",
+   "requirements": [
+    "NFR-10"
+   ],
+   "dependencies": [],
+   "deliverable": "Качество контента и права",
+   "acceptance": "validator + manifest review + approved art samples",
+   "verification": "PLANNED: validator + manifest review + approved art samples",
+   "status": "PLANNED",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-NFR-11",
+   "priority": "P4",
+   "owner": "product",
+   "requirements": [
+    "NFR-11"
+   ],
+   "dependencies": [],
+   "deliverable": "Измеримый паритет",
+   "acceptance": "R01–R08, parity matrix, independently approved criteria, human QA",
+   "verification": "PLANNED: R01–R08, parity matrix, independently approved criteria, human QA",
+   "status": "PLANNED",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-NFR-12",
+   "priority": "P2",
+   "owner": "UX",
+   "requirements": [
+    "NFR-12"
+   ],
+   "dependencies": [],
+   "deliverable": "Простота UX",
+   "acceptance": "10+ target users, task protocol and recordings with consent; owner acceptance",
+   "verification": "PLANNED: 10+ target users, task protocol and recordings with consent; owner acceptance",
+   "status": "PLANNED",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "id": "T-NFR-13",
+   "priority": "P5",
+   "owner": "QA",
+   "requirements": [
+    "NFR-13"
+   ],
+   "dependencies": [],
+   "deliverable": "Энергопотребление и стабильность",
+   "acceptance": "native power/frame instrumentation; background resume, WebView context loss",
+   "verification": "PLANNED: native power/frame instrumentation; background resume, WebView context loss",
+   "status": "PLANNED",
+   "blocker": "full product/device/browser/reference validation outstanding",
+   "evidence_locator": null,
+   "tested_revision": null
+  },
+  {
+   "priority": "P0",
+   "requirements": [
+    "NFR-14"
+   ],
+   "status": "PARTIAL",
+   "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
+   "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f",
+   "id": "T-VISUAL-SLICE",
+   "owner": "art/UX",
+   "dependencies": [],
+   "deliverable": "Интерактивный первый срез: игровое поле и чайная",
+   "acceptance": "Полная обязательная визуальная рубрика Art Bible; проверенный реальный UI, снимки и фактические сценарии, права на ассеты.",
+   "verification": "Actual browser/screenshots + functional regression + rights review",
+   "blocker": "Поле, две цепочки по пять ступеней, три гостя, четыре состояния комнаты, шесть заказов, кладовая. Подтверждение коммерческих прав и owner review открыты."
+  },
+  {
+   "priority": "P0",
+   "requirements": [
+    "NFR-14"
+   ],
+   "status": "PARTIAL",
+   "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
+   "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f",
+   "id": "T-VISUAL-GATE",
+   "owner": "product/independent QA",
+   "dependencies": [
+    "T-VISUAL-SLICE"
+   ],
+   "deliverable": "Независимая визуальная оценка и решение владельца",
+   "acceptance": "На фактических снимках и в интерактивном прогоне все обязательные критерии Art Bible выполнены, независимый рецензент не находит блокирующих дефектов, владелец явно принимает визуальное направление; отдельно сохраняются результаты функциональных и mobile gates.",
+   "verification": "Actual browser/screenshots + independent visual review + owner approval; docs/09_ART_BIBLE.md",
+   "blocker": "Независимые ревью нашли и перепроверили V05/V06. Явное решение владельца, мобильная оценка и правовая проверка открыты."
+  },
+  {
+   "id": "T-FR-35",
+   "priority": "P3",
+   "owner": "story",
+   "requirements": [
+    "FR-35"
+   ],
+   "dependencies": [
+    "T-FR-09",
+    "T-FR-19"
+   ],
+   "deliverable": "Новые гости с собственными заказами и возвратом с продолжением",
+   "acceptance": "Given завершённая прежняя глава или новый старт, when играть от появления гостя до выдачи заказа, then гость с собственным портретом и речью выдаёт выполнимый заказ, награда ровно одна, продолжение прошлой просьбы доступно, а ранее заработанные награды и прогресс сохранены.",
+   "verification": "npm run test; python3 tests/guest_e2e.py",
+   "status": "PARTIAL",
+   "blocker": "Реальная игра и миграция проверены; растровые портреты и явная приёмка владельца открыты.",
+   "evidence_locator": "tests/guest_e2e.py; tests/guests.test.mjs; docs/PLAYER_FEEDBACK.md PF-02",
+   "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
+  }
+ ]
 }
