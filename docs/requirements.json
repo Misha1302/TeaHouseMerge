@@ -1247,7 +1247,7 @@
       "status": "PARTIAL",
       "blocker": "Гость и речь — данные заказа, готовность по multiset проверена unit и реальной игрой. Условия выбора R05 открыты.",
       "evidence_locator": "tests/guests.test.mjs; tests/guest_e2e.py",
-      "tested_revision": null
+      "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
     },
     {
       "id": "T-FR-10",
@@ -1265,7 +1265,7 @@
       "status": "PARTIAL",
       "blocker": "Отказ без предметов, расход только нужных ID, однократная выплата, STALE и несостоявшийся save проверены. XP открыт.",
       "evidence_locator": "tests/guests.test.mjs; tests/guest_e2e.py",
-      "tested_revision": null
+      "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
     },
     {
       "id": "T-FR-11",
@@ -1436,7 +1436,7 @@
       "status": "PARTIAL",
       "blocker": "Пять гостей с речью и ответом, возврат с продолжением и сохранение позиции проверены. Следующие главы и выбор в диалоге открыты.",
       "evidence_locator": "tests/guest_e2e.py",
-      "tested_revision": null
+      "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
     },
     {
       "id": "T-FR-20",
@@ -1454,7 +1454,7 @@
       "status": "PARTIAL",
       "blocker": "Пять персонажей с собственным портретом и манерой речи, проверены валидатором. Choice/relationship не реализованы; портреты Юнь и Бо временные (VIS-11).",
       "evidence_locator": "tests/guests.test.mjs; docs/PLAYER_FEEDBACK.md",
-      "tested_revision": null
+      "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
     },
     {
       "id": "T-FR-21",
@@ -1976,8 +1976,8 @@
       "verification": "npm run test; python3 tests/guest_e2e.py",
       "status": "PARTIAL",
       "blocker": "Реальная игра и миграция проверены; растровые портреты и явная приёмка владельца открыты.",
-      "evidence_locator": "tests/guest_e2e.py; docs/PLAYER_FEEDBACK.md",
-      "tested_revision": null
+      "evidence_locator": "tests/guest_e2e.py; tests/guests.test.mjs; docs/PLAYER_FEEDBACK.md PF-02",
+      "tested_revision": "28e34826f4d01c6fd61230365169c2e8e0048e78"
     }
   ]
 }

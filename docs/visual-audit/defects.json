@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "candidateRevision": "local-uncommitted",
+  "candidateRevision": "28e34826f4d01c6fd61230365169c2e8e0048e78",
   "baselineRevision": "c5461ef43abb90022e197be24997cba5528d6c1b",
   "defects": [
     {
