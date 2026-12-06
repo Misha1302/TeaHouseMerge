@@ -1657,8 +1657,8 @@
       "verification": "npm run test; npm run test:e2e",
       "status": "PARTIAL",
       "blocker": "Ключи интерфейса и контента, EN-таблица, плюрализация 1/2/5, fallback, переключатель без reload, хранение в настройках вне прогресса, отсутствие кириллицы в EN и вёрстка 320 px/×1.5 проверены unit и реальной игрой. «Narrative grammar reviewed» носителем и приёмка владельца открыты.",
-      "evidence_locator": "tests/localization.test.mjs; tests/localization_e2e.py; docs/workstreams/FR-31-localization.md",
-      "tested_revision": null
+      "evidence_locator": "docs/visual-audit/review-9ba1901/OWNER_RU.md; tests/localization.test.mjs; tests/localization_e2e.py",
+      "tested_revision": "9ba190184805d096c8c45a2c5a5059d8fb3e17a8"
     },
     {
       "id": "T-FR-32",
