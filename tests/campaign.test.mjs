@@ -52,11 +52,20 @@ test('secondary generator deterministic and isolated; discard frees cell without
 });
 test('configuration validates and unreachable repairs or invalid save economy are rejected',()=>{
     validateDefinition(d);
-    assert.throws(()=>validateDefinition({...d,campaign:{...d.campaign,repairs:[{...d.campaign.repairs[0],cost:13}]}}));
-    assert.throws(()=>validateDefinition({...d,campaign:{...d.campaign,orders:[d.order,d.order]}}));
-    assert.throws(()=>validateDefinition({...d,campaign:{...d.campaign,repairs:[{...d.campaign.repairs[0],unlock:[29,29]}]}}));
+    // Each mutation must fail for the rule it is meant to exercise. The earlier versions of the
+    // repair assertions replaced the whole repairs array with one element, which broke the decoration
+    // anchor count first, so both failed with 'invalid decoration definitions' and the repair rules
+    // themselves were never executed. Assert the message, not just that something threw.
+    const repair = (i, patch) => ({...d, campaign: {...d.campaign, repairs: d.campaign.repairs.map((r, j) => (j === i ? {...r, ...patch} : r))}});
+    assert.throws(()=>validateDefinition(repair(0, {cost: 13})), /campaign repair/,
+        'an unaffordable repair must be refused by the repair rule');
+    assert.throws(()=>validateDefinition({...d, campaign: {...d.campaign, orders: [d.order, d.order]}}), /campaign orders/);
+    assert.throws(()=>validateDefinition(repair(0, {unlock: [29, 29]})), /campaign unlock/,
+        'a doubly-unlocked cell must be refused by the unlock rule');
+    assert.throws(()=>validateDefinition(repair(0, {unlock: [0]})), /campaign unlock/,
+        'unlocking a cell that is not blocked must be refused');
     assert.equal(act(base(),{type:'generate',generator:'unknown'}).reason,'CONFIG');
-    assert.throws(()=>validateState({...base(),coins:1},d));
+    assert.throws(()=>validateState({...base(),coins:1},d), /invalid campaign economy/);
     assert.throws(()=>validateState({...base(),progress:{orders:0,repairs:1,line:0}},d));
 });
 test('entire campaign solvable with deterministic play, six orders, three repairs, all cells unlocked',()=>{
