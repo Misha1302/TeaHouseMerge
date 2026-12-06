@@ -1358,8 +1358,8 @@
    "verification": "npm run test; npm run test:e2e",
    "status": "PARTIAL",
    "blocker": "Авторский граф и XP проверены unit и реальной игрой; подтверждённые пороги Merge Teahouse и гейтящие unlocks не реализованы.",
-   "evidence_locator": "external evidence receipt for tested Git SHA",
-   "tested_revision": null
+   "evidence_locator": "docs/visual-audit/review-8969630/OWNER_RU.md; tests/progression.test.mjs; tests/progression_e2e.py",
+   "tested_revision": "896963072290bf9a9b01b0886246babdd011f89b"
   },
   {
    "id": "T-FR-16",
@@ -1565,8 +1565,8 @@
    "verification": "npm run test; npm run test:e2e",
    "status": "PARTIAL",
    "blocker": "Отдельная запись настроек, работающий звук (3 процедурных сигнала), принудительный reduced motion, панель с клавиатуры и одним пальцем, сохранение после reload и дефолты при порче проверены unit и реальной игрой. Язык реализован в FR-31. Звук — образец до FR-32; музыка и haptics не реализованы.",
-   "evidence_locator": "external evidence receipt for tested Git SHA",
-   "tested_revision": null
+   "evidence_locator": "docs/visual-audit/review-ecd03fe/OWNER_RU.md; tests/preferences.test.mjs; tests/settings_e2e.py",
+   "tested_revision": "ecd03feb3ca9c7bea97372cea8c3d8d2e9f19d93"
   },
   {
    "id": "T-FR-27",
