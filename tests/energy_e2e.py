@@ -147,8 +147,35 @@ def english_side(browser, url):
         print("PASS FR-12 English: reason and countdown translated, hint corrected", flush=True)
 
 
+def both_makers_explain(browser, url):
+    """E1 for the second maker too: setAffordable is applied to both, so both must explain.
+
+    One button proving the rule does not prove the other: they are separate elements with
+    separate costs, and a future edit could easily patch one and miss the other.
+    """
+    with game(browser, 390, 844, True, virtual_timers=True) as page:
+        page.goto(url)
+        expect(page.locator("#app")).not_to_have_attribute("inert", "")
+        set_energy(page, 0)
+        for selector in ("#generate", "#generate-secondary"):
+            state = page.locator(selector).evaluate(
+                "b => ({aria: b.getAttribute('aria-disabled'), native: b.disabled})"
+            )
+            assert state["aria"] == "true", f"E1 {selector} not marked unusable: {state}"
+            assert state["native"] is False, (
+                f"E1 {selector} is natively disabled, so a click cannot carry the reason: {state}"
+            )
+            page.locator(selector).click(force=True)
+            page.wait_for_timeout(350)
+            message = page.locator("#message").inner_text()
+            assert re.search(r"[Ээ]нерг|[Ee]nergy", message), f"E1 {selector} refusal unnamed: {message!r}"
+            assert page.locator("#energy").inner_text() == "0", f"E1 {selector} refusal spent energy"
+        print("PASS FR-12 both makers name the reason and spend nothing when refused", flush=True)
+
+
 def runs(browser, url):
     no_energy_first_click(browser, url)
+    both_makers_explain(browser, url)
     refill_is_visible_and_ticks(browser, url)
     recovery_returns_control(browser, url)
     no_countdown_at_cap(browser, url)
