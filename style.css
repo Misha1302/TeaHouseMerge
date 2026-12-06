@@ -161,3 +161,8 @@ main:has(#room-view:not([hidden])) h1{font-size:23px}
 .decor-option[data-choice="none"][aria-pressed="true"]{border-color:#57804f;background:#e3e7ba}
 #decor-message{min-height:1em}
 @media(max-width:360px){#decor-dialog{padding:12px}.decor-head h2{font-size:20px}.decor-option{font-size:11px}#decor-control{padding:3px 9px 8px;gap:6px}}
+#save-recovery{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#save-recovery[hidden],#save-recovery button[hidden],#save-recovery-note[hidden]{display:none}
+#save-recovery button{min-height:44px;background:#365b46;color:#fff1c7;border:1px solid #9c976a;border-radius:8px;padding:8px 12px;font-size:14px}
+#save-recovery button:focus-visible{outline:2px solid #fff1c7;outline-offset:2px}
+#save-recovery-note{flex-basis:100%;margin:0;font-size:13px;color:#e3ddbd}

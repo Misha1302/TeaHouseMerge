@@ -4,7 +4,7 @@ import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, c
 import { campaign as d } from '../content/campaign.js';
 import { guestIdByName, itemKey, orderTitleKey, orderSpeechKey, orderReplyKey, guestNameKey, repairTitleKey, repairRoomKey, repairDialogueKey, collectionKey, decorKey, levelKey, unlockKey, dialogueSpeaker } from '../content/locales.js';
 import { createTranslator } from './i18n.js';
-import { openSave } from '../platform/storage.js';
+import { openSave, SaveError, SAVE_CONTENT } from '../platform/storage.js';
 import { Session } from '../platform/session.js';
 import { openPreferences, normalizePreferences, DEFAULT_PREFERENCES, type Preferences, type PreferencesPort } from '../platform/preferences.js';
 import { Signals } from './audio.js';
@@ -23,6 +23,7 @@ let discardPending: {cell:number;revision:number} | null = null;
 const pantryOpen = el<HTMLButtonElement>('pantry-open'), pantryStore = el<HTMLButtonElement>('pantry-store'), pantryClose = el<HTMLButtonElement>('pantry-close');
 let session: Session;
 let recovery = false;
+let saves: Awaited<ReturnType<typeof openSave>> | null = null;
 let timer: number | undefined;
 let messageTimer: number | undefined;
 let selected: { cell: number; revision: number } | null = null;
@@ -516,8 +517,44 @@ settingsDialog.addEventListener('close', () => {
     if (!recovery) settingsOpen.focus();
 });
 
-function showMessage(text: string, persistent = false) {
-    window.clearTimeout(messageTimer);
+// FR-24: a record this version cannot read is not an access problem, and it must not be a
+// dead end. The controls live in the header, outside #app, because #app is inert here.
+function offerRecovery() {
+    const box = el('save-recovery');
+    const copy = el<HTMLButtonElement>('save-copy');
+    const reset = el<HTMLButtonElement>('save-reset');
+    const confirm = el<HTMLButtonElement>('save-reset-confirm');
+    const note = el('save-recovery-note');
+    box.hidden = false;
+    copy.onclick = async () => {
+        if (!saves) return;
+        const raw = await saves.readRaw();
+        const blob = new Blob([JSON.stringify(raw, null, 1)], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'teahouse-save.json';
+        link.click();
+        URL.revokeObjectURL(link.href);
+    };
+    reset.onclick = () => {
+        // Arming is not deleting: the copy stays available until the player confirms.
+        note.textContent = tr.t('ui.saveResetNote');
+        note.hidden = false;
+        confirm.hidden = false;
+        reset.hidden = true;
+        confirm.focus();
+    };
+    confirm.onclick = async () => {
+        if (!saves) return;
+        confirm.disabled = true;
+        await saves.reset();
+        note.textContent = tr.t('ui.saveResetDone');
+        // R4: the app never reloads on its own; the player decides when to enter the new profile.
+        el('settings-open').focus();
+    };
+}
+
+function showMessage(text: string, persistent = false) {    window.clearTimeout(messageTimer);
     message.textContent = persistent || (!pantryDialog.open && !collectionDialog.open && !decorDialog.open && !settingsDialog.open) ? text : '';
     el('decor-message').textContent = decorDialog.open ? text : '';
     el('collection-message').textContent = collectionDialog.open ? text : '';
@@ -794,9 +831,8 @@ async function boot() {
     document.addEventListener('pointerdown', unlockAudio, true);
     document.addEventListener('keydown', unlockAudio, true);
     try {
-        const saves = await openSave(d, 'teahouse-garden');
-        session = new Session(await saves.loadOrCreate(initial(d, Date.now())), d, saves);
-        session.subscribe(render);
+        saves = await openSave(d, 'teahouse-garden');
+        session = new Session(await saves.loadOrCreate(initial(d, Date.now())), d, saves);        session.subscribe(render);
         gen.onclick = () => void dispatch({ type: 'generate' });
         secondary.onclick = () => void dispatch({ type: 'generate', generator: 'secondary' });
         activateOrder(order, () => void dispatch({ type: 'order' }));
@@ -881,7 +917,14 @@ async function boot() {
         collectionOpen.disabled = false;
     } catch (e) {
         console.error(e);
-        showMessage(tr.t('ui.saveUnavailable'), true);
+        // FR-24: access and content are different problems with different remedies.
+        const cause = e instanceof SaveError ? e.cause : null;
+        if (cause === SAVE_CONTENT) {
+            showMessage(tr.t('ui.saveUnreadable'), true);
+            offerRecovery();
+        } else {
+            showMessage(tr.t('ui.saveUnavailable'), true);
+        }
     }
 }
 void boot();
