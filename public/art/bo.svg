@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384" width="384" height="384" role="img" aria-label="Промежуточный векторный портрет гостя Бо, лодочника с пристани">
+<title>Бо — промежуточный векторный портрет</title>
+<defs>
+<linearGradient id="bg" x1=".2" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#7c7a5c"/><stop offset=".45" stop-color="#4a5847"/><stop offset="1" stop-color="#232f28"/></linearGradient>
+<linearGradient id="skin" x1=".15" y1=".05" x2=".9" y2="1"><stop offset="0" stop-color="#e6b684"/><stop offset=".4" stop-color="#c89158"/><stop offset=".8" stop-color="#a06b3d"/><stop offset="1" stop-color="#7d4f2c"/></linearGradient>
+<linearGradient id="skinShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a30" stop-opacity="0"/><stop offset="1" stop-color="#6d441f" stop-opacity=".5"/></linearGradient>
+<linearGradient id="coat" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#61707a"/><stop offset=".5" stop-color="#39494f"/><stop offset="1" stop-color="#1c272d"/></linearGradient>
+<linearGradient id="hair" x1=".2" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#453a31"/><stop offset=".55" stop-color="#2a221d"/><stop offset="1" stop-color="#14100d"/></linearGradient>
+<radialGradient id="sun" cx=".84" cy=".06" r=".85"><stop offset="0" stop-color="#ffd88f" stop-opacity=".6"/><stop offset=".45" stop-color="#ffc878" stop-opacity=".13"/><stop offset="1" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".42" r=".78"><stop offset=".5" stop-opacity="0"/><stop offset="1" stop-color="#121a17" stop-opacity=".65"/></radialGradient>
+<filter id="mist"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<rect width="384" height="384" fill="url(#bg)"/>
+<!-- blurred river morning: water band, one moored boat, one far bank -->
+<g opacity=".36" filter="url(#mist)">
+<path d="M0 168h384v16H0z" fill="#87947a"/>
+<path d="M0 212h384v52H0z" fill="#2f4239"/>
+<path d="M196 158h74l-17 36h-40z" fill="#4a3826"/>
+<rect x="230" y="112" width="6" height="48" fill="#4a3826"/>
+<path d="M20 236q26-16 56 0q30 16 56 0" stroke="#22322b" stroke-width="6" fill="none"/>
+</g>
+<rect width="384" height="384" fill="url(#sun)"/>
+<!-- Broad working shoulders -->
+<path d="M0 384c12-68 60-116 112-134l160 0c52 18 100 66 112 134z" fill="url(#coat)"/>
+<g stroke="#101a1e" stroke-width="2.6" opacity=".35" fill="none">
+<path d="M50 384c4-44 16-70 28-90M104 384c2-48 10-78 18-98M280 384c-2-48-10-78-18-98M334 384c-4-44-16-70-28-90"/>
+</g>
+<!-- cream linen collar crossing the chest -->
+<path d="M112 250c24 34 50 50 80 50s56-16 80-50l-24-18c-15 22-34 32-56 32s-41-10-56-32z" fill="#ddd0ac"/>
+<path d="M126 266c20 20 42 32 66 32s46-12 66-32l-11-9c-15 15-34 24-55 24s-40-9-55-24z" fill="#b7a681"/>
+<!-- rope coiled over the near shoulder, thick and readable -->
+<path d="M78 258c28 34 50 72 56 126h36c-6-60-32-100-64-132z" fill="none" stroke="#c09a5c" stroke-width="15" stroke-dasharray="6 8"/>
+<path d="M78 258c28 34 50 72 56 126" fill="none" stroke="#e2c184" stroke-width="4.5" stroke-dasharray="6 8"/>
+<!-- Head, turned slightly toward his own left -->
+<g transform="translate(-6 0)">
+<!-- hair mass and neck -->
+<ellipse cx="196" cy="172" rx="86" ry="86" fill="url(#hair)"/>
+<path d="M172 268h48v28h-48z" fill="#9c6539"/>
+<path d="M172 268h48v10h-48z" fill="#7d4f2c"/>
+<!-- face: strong square jaw, warm -->
+<path d="M124 182c0-48 30-78 70-78s68 30 68 78c0 58-30 90-68 90s-70-32-70-90z" fill="url(#skin)"/>
+<path d="M124 182c0-48 30-78 70-78s68 30 68 78c0 58-30 90-68 90s-70-32-70-90z" fill="url(#skinShade)"/>
+<!-- cheekbone modelling and one sun-side highlight -->
+<ellipse cx="156" cy="220" rx="19" ry="14" fill="#c86a44" opacity=".18"/>
+<ellipse cx="244" cy="214" rx="16" ry="12" fill="#ffe0a8" opacity=".22"/>
+<!-- cropped dark hair with a defined hairline and sideburn -->
+<path d="M118 184c-8-56 30-92 78-92s80 36 74 92c-10-22-22-36-38-43-13 11-26 16-42 16s-28-5-38-11c-16 8-24 22-34 38z" fill="url(#hair)"/>
+<path d="M126 152c18-20 44-30 72-27-24 9-44 24-58 45z" fill="#5a4a3d" opacity=".55"/>
+<path d="M258 176c8 6 12 16 12 28-6-6-10-16-12-28z" fill="#14100d"/>
+<!-- near ear -->
+<ellipse cx="124" cy="206" rx="10" ry="16" fill="#a06b3d"/>
+<!-- heavy brows -->
+<path d="M136 166q26-13 52-4M204 162q26-9 52 4" stroke="#241d18" stroke-width="10" fill="none" stroke-linecap="round"/>
+<!-- eyes: steady, narrow, with a low eyelid -->
+<path d="M136 194q26-14 50 0q-26 14-50 0z" fill="#f5e6ce"/>
+<path d="M204 194q26-14 50 0q-26 14-50 0z" fill="#f5e6ce"/>
+<circle cx="161" cy="193" r="10.5" fill="#3f2c1c"/><circle cx="229" cy="193" r="10.5" fill="#3f2c1c"/>
+<circle cx="158" cy="189" r="3.6" fill="#fff5e2"/><circle cx="226" cy="189" r="3.6" fill="#fff5e2"/>
+<path d="M136 194q26-14 50 0" stroke="#2b211b" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+<path d="M204 194q26-14 50 0" stroke="#2b211b" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+<!-- weather creases at the eyes and bridge of nose -->
+<g stroke="#8f5f34" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7">
+<path d="M124 200l-12-5M124 208l-13 4M270 200l12-5M270 208l13 4M192 176q-6 8-4 18M192 176q6 8 4 18"/>
+</g>
+<!-- broad nose with a lit bridge -->
+<path d="M196 200l-14 34q14 12 28 0z" fill="#ad6e3e"/>
+<path d="M194 204l-8 28h10z" fill="#e2ab74" opacity=".75"/>
+<path d="M183 232q13 9 26 0" stroke="#7d4a25" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<!-- stubble -->
+<g fill="#6a5340" opacity=".5"><circle cx="156" cy="250" r="2.4"/><circle cx="168" cy="258" r="2.4"/><circle cx="181" cy="264" r="2.4"/><circle cx="196" cy="266" r="2.4"/><circle cx="211" cy="264" r="2.4"/><circle cx="224" cy="257" r="2.4"/><circle cx="236" cy="248" r="2.4"/><circle cx="146" cy="240" r="2.4"/><circle cx="246" cy="240" r="2.4"/></g>
+<!-- mouth: set, faint grin -->
+<path d="M160 246q36 14 72 0" stroke="#4c281d" stroke-width="6.4" fill="none" stroke-linecap="round"/>
+<path d="M166 244q30 6 60 0" stroke="#8d5a3f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<!-- red neckerchief: warm accent that sits below the jaw, not over it -->
+<path d="M158 276q38 20 76 0l-10 26c-18 10-38 10-56 0z" fill="#b8452f"/>
+<path d="M158 276q38 20 76 0" stroke="#8a2f20" stroke-width="3.4" fill="none"/>
+</g>
+<!-- oar: held behind the far shoulder, angled, not touching the face -->
+<path d="M362 96l-64 108" stroke="#8a6134" stroke-width="16" stroke-linecap="round"/>
+<path d="M362 96l-64 108" stroke="#c39150" stroke-width="6" stroke-linecap="round"/>
+<path d="M300 200l-16 27" stroke="#6d4a25" stroke-width="16" stroke-linecap="round"/>
+<rect width="384" height="384" fill="url(#vig)"/>
+</svg>

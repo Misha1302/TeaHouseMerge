@@ -197,6 +197,38 @@
       "origin": "Generated in TeaHouseMerge art iteration 2026-12-05; no external game assets supplied",
       "placeholder": false,
       "rightsStatus": "PENDING_OWNER_AND_LEGAL_REVIEW"
+    },
+    {
+      "path": "public/art/yun.svg",
+      "source": "assets/art/source/yun.svg",
+      "sourceSha256": "ebba44d38c0422ee52d6be619cee87b0b47d6413b147dfc99442f35476195460",
+      "sha256": "ebba44d38c0422ee52d6be619cee87b0b47d6413b147dfc99442f35476195460",
+      "bytes": 6699,
+      "dimensions": [
+        384,
+        384
+      ],
+      "role": "Interim vector guest portrait: Yun, village herbalist",
+      "author": "Authored by hand in this repository (vector)",
+      "origin": "Authored in TeaHouseMerge client iteration 2026-12-06; no external image assets used",
+      "placeholder": true,
+      "rightsStatus": "PENDING_OWNER_AND_LEGAL_REVIEW"
+    },
+    {
+      "path": "public/art/bo.svg",
+      "source": "assets/art/source/bo.svg",
+      "sourceSha256": "c1af5193d62eee755c0eeac80f93d5336d16def4fdfecd08660a3a856e597d56",
+      "sha256": "c1af5193d62eee755c0eeac80f93d5336d16def4fdfecd08660a3a856e597d56",
+      "bytes": 6744,
+      "dimensions": [
+        384,
+        384
+      ],
+      "role": "Interim vector guest portrait: Bo, boatman from the wharf",
+      "author": "Authored by hand in this repository (vector)",
+      "origin": "Authored in TeaHouseMerge client iteration 2026-12-06; no external image assets used",
+      "placeholder": true,
+      "rightsStatus": "PENDING_OWNER_AND_LEGAL_REVIEW"
     }
   ],
   "generatedCss": {

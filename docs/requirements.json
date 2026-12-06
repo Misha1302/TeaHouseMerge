@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "scope": "product contract candidate; not user accepted; executed evidence separate keyed by full Git SHA",
   "requirements": [
     {
@@ -173,10 +173,10 @@
       ],
       "contract": "Лента заказов показывает гостя, multiset требований, награду и готовность. Набор и выбор по level/story policy из R05; недоступный заказ не выглядит готовым.",
       "acceptance": "Given разные количества требуемых предметов, when board меняется, then готовность соответствует multiset, без учёта одного item дважды.",
-      "product_status": "PLANNED",
+      "product_status": "PARTIAL",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "reference parameters and production implementation pending",
+      "blocker": "Гость, речь и готовность по multiset реализованы; выбор заказов R05 и production-параметры открыты.",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -192,10 +192,10 @@
       ],
       "contract": "Команда completion проверяет eligibility и расходуемые IDs, атомарно потребляет их и начисляет награду; animation после commit, повтор по order ID/revision не повторяет. При ошибке save не расходует предметы.",
       "acceptance": "Given ready/not ready и stale повтор, when complete, then exact item/coin/XP delta один раз или unchanged; после reload заказ завершён.",
-      "product_status": "PLANNED",
+      "product_status": "PARTIAL",
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e",
-      "blocker": "reference parameters and production implementation pending",
+      "blocker": "Отказ, расход ID, однократная выплата и STALE проверены; XP и production-параметры открыты.",
       "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
@@ -912,6 +912,26 @@
       "evidence_locator": null,
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "FR-35",
+      "title": "Гостевые заказы: новые клиенты и продолжение",
+      "source": "O04/PROPOSED",
+      "priority": "P3",
+      "owner": "story",
+      "dependencies": [
+        "FR-09",
+        "FR-19"
+      ],
+      "contract": "Новым клиентам нужны собственные задания, а не переименованные прежние. Каждый гость — данные контента: портрет, причина прихода, манера речи и ответ после выдачи. Порядок клиентов детерминирован и не зависит от анимации, FPS или открытых экранов; заказ выполним в момент выдачи; хотя бы один гость возвращается с продолжением прошлой просьбы. Портрет — объявленная ссылка контента без особых случаев в CSS и presentation. Отказ без предметов, однократная выплата и перезапуск с активным заказом сохраняются; прежние награды и прогресс не пересчитываются.",
+      "acceptance": "Given завершённая прежняя глава или новый старт, when играть от появления гостя до выдачи заказа, then гость с собственным портретом и речью выдаёт выполнимый заказ, награда ровно одна, продолжение прошлой просьбы доступно, а ранее заработанные награды и прогресс сохранены.",
+      "product_status": "PARTIAL",
+      "spike_status": "PARTIAL",
+      "verification": "npm run test; python3 tests/guest_e2e.py",
+      "blocker": "Игровая часть пройдена. Портреты Юнь и Бо — временные векторные (VIS-11), растровая генерация в среде недоступна.",
+      "evidence_locator": "tests/guests.test.mjs; tests/guest_e2e.py; docs/PLAYER_FEEDBACK.md",
+      "tested_revision": null,
+      "user_acceptance": "NOT_RUN"
     }
   ],
   "tasks": [
@@ -1224,9 +1244,9 @@
       "deliverable": "Заказы: представление и eligibility",
       "acceptance": "Given разные количества требуемых предметов, when board меняется, then готовность соответствует multiset, без учёта одного item дважды.",
       "verification": "npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": null,
+      "status": "PARTIAL",
+      "blocker": "Гость и речь — данные заказа, готовность по multiset проверена unit и реальной игрой. Условия выбора R05 открыты.",
+      "evidence_locator": "tests/guests.test.mjs; tests/guest_e2e.py",
       "tested_revision": null
     },
     {
@@ -1242,9 +1262,9 @@
       "deliverable": "Выдача заказа",
       "acceptance": "Given ready/not ready и stale повтор, when complete, then exact item/coin/XP delta один раз или unchanged; после reload заказ завершён.",
       "verification": "npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": null,
+      "status": "PARTIAL",
+      "blocker": "Отказ без предметов, расход только нужных ID, однократная выплата, STALE и несостоявшийся save проверены. XP открыт.",
+      "evidence_locator": "tests/guests.test.mjs; tests/guest_e2e.py",
       "tested_revision": null
     },
     {
@@ -1414,9 +1434,9 @@
       "acceptance": "Given eligible chapter and mid-dialog interruption, when advance/return, then правильный checkpoint и next node; unreachable branches выявляются validation.",
       "verification": "PLANNED: scenario in acceptance",
       "status": "PARTIAL",
-      "blocker": "Проверена самостоятельная первая глава. Полный каталог и параметры оригинальной версии требуют последующих исследований.",
-      "evidence_locator": "docs/visual-audit/review-cee6249/OWNER_RU.md",
-      "tested_revision": "cee624918a15e651665262f30f533ffa5f37ff0f"
+      "blocker": "Пять гостей с речью и ответом, возврат с продолжением и сохранение позиции проверены. Следующие главы и выбор в диалоге открыты.",
+      "evidence_locator": "tests/guest_e2e.py",
+      "tested_revision": null
     },
     {
       "id": "T-FR-20",
@@ -1431,9 +1451,9 @@
       "deliverable": "Персонажи, отношения и выбор",
       "acceptance": "Given two permitted choices, when choose/reload, then branch/relationship state conforms approved graph; отсутствуют невалидные переходы.",
       "verification": "PLANNED: scenario in acceptance",
-      "status": "PLANNED",
-      "blocker": "reference/implementation/owner approval as applicable",
-      "evidence_locator": null,
+      "status": "PARTIAL",
+      "blocker": "Пять персонажей с собственным портретом и манерой речи, проверены валидатором. Choice/relationship не реализованы; портреты Юнь и Бо временные (VIS-11).",
+      "evidence_locator": "tests/guests.test.mjs; docs/PLAYER_FEEDBACK.md",
       "tested_revision": null
     },
     {
@@ -1939,6 +1959,25 @@
       "acceptance": "На фактических снимках и в интерактивном прогоне все обязательные критерии Art Bible выполнены, независимый рецензент не находит блокирующих дефектов, владелец явно принимает визуальное направление; отдельно сохраняются результаты функциональных и mobile gates.",
       "verification": "Actual browser/screenshots + independent visual review + owner approval; docs/09_ART_BIBLE.md",
       "blocker": "Независимые ревью нашли и перепроверили V05/V06. Явное решение владельца, мобильная оценка и правовая проверка открыты."
+    },
+    {
+      "id": "T-FR-35",
+      "priority": "P3",
+      "owner": "story",
+      "requirements": [
+        "FR-35"
+      ],
+      "dependencies": [
+        "T-FR-09",
+        "T-FR-19"
+      ],
+      "deliverable": "Новые гости с собственными заказами и возвратом с продолжением",
+      "acceptance": "Given завершённая прежняя глава или новый старт, when играть от появления гостя до выдачи заказа, then гость с собственным портретом и речью выдаёт выполнимый заказ, награда ровно одна, продолжение прошлой просьбы доступно, а ранее заработанные награды и прогресс сохранены.",
+      "verification": "npm run test; python3 tests/guest_e2e.py",
+      "status": "PARTIAL",
+      "blocker": "Реальная игра и миграция проверены; растровые портреты и явная приёмка владельца открыты.",
+      "evidence_locator": "tests/guest_e2e.py; docs/PLAYER_FEEDBACK.md",
+      "tested_revision": null
     }
   ]
 }

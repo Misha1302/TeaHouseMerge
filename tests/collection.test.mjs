@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {initial,reduce,chain,collectionReady,validateState,validateDefinition} from '../dist/core/model.js';
-import {decode} from '../dist/core/save.js';
+import {decode,definitionAt} from '../dist/core/save.js';
 import {campaign as d} from '../dist/content/campaign.js';
 import {Session} from '../dist/platform/session.js';
 const base=()=>initial(d,1000);
@@ -44,8 +44,7 @@ test('milestone claim unique once and ledger exact, stale replay and failed save
     assert.throws(()=>validateState({...n,discovery:{...n.discovery,claimed:['tea-chain','tea-chain']}},d));
 });
 test('garden-2 migration uses only certain evidence, preserved state and no reward or inferred predecessors',()=>{
-    const {collections,...campaign}=d.campaign;
-    const legacy={...d,version:'garden-2',campaign};
+    const legacy=definitionAt(d,'garden-2');
     let s=initial(legacy,1000);
     s=ok(act(s,{type:'move',from:0,to:1},legacy));
     s=ok(act(s,{type:'order'},legacy));
@@ -54,7 +53,7 @@ test('garden-2 migration uses only certain evidence, preserved state and no rewa
     s=validateState({...s,board:s.board.map((i,n)=>n===0?{id:s.nextId,kind:'tea-set'}:i),nextId:s.nextId+1},legacy);
     const n=decode(JSON.parse(JSON.stringify(s)),d);
     const {discovery,...rest}=n;
-    assert.deepEqual(rest,{...s,content:'garden-3'});
+    assert.deepEqual(rest,{...s,content:'garden-4',orderDone:false});
     assert.equal(discovery.history,'partial');
     assert.deepEqual(discovery.claimed,[]);
     assert.ok(discovery.known.includes('cup')); // fulfilled order consumed it

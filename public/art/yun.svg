@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384" width="384" height="384" role="img" aria-label="Промежуточный векторный портрет гостьи Юнь, деревенской травницы">
+<title>Юнь — промежуточный векторный портрет</title>
+<!-- Designed for the 57×64 px in-game frame: silhouette, face and one accent must
+     survive at that size, so no detail sits on top of the face. -->
+<defs>
+<linearGradient id="bg" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#8a7549"/><stop offset=".5" stop-color="#5b5035"/><stop offset="1" stop-color="#342d1d"/></linearGradient>
+<linearGradient id="skin" x1=".12" y1=".08" x2=".88" y2="1"><stop offset="0" stop-color="#f9deb8"/><stop offset=".4" stop-color="#eabc8b"/><stop offset=".78" stop-color="#cb9259"/><stop offset="1" stop-color="#a2703f"/></linearGradient>
+<linearGradient id="coat" x1="0" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#79965f"/><stop offset=".45" stop-color="#47613f"/><stop offset="1" stop-color="#213928"/></linearGradient>
+<linearGradient id="scarf" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#d47756"/><stop offset=".55" stop-color="#a74e35"/><stop offset="1" stop-color="#7a3223"/></linearGradient>
+<linearGradient id="hair" x1=".15" y1="0" x2=".45" y2="1"><stop offset="0" stop-color="#f0ede1"/><stop offset=".5" stop-color="#c8c5b8"/><stop offset="1" stop-color="#8b887d"/></linearGradient>
+<radialGradient id="key" cx=".22" cy=".07" r=".9"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".5"/><stop offset=".5" stop-color="#ffd79a" stop-opacity=".1"/><stop offset="1" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".44" r=".8"><stop offset=".52" stop-opacity="0"/><stop offset="1" stop-color="#1c1608" stop-opacity=".6"/></radialGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<rect width="384" height="384" fill="url(#bg)"/>
+<!-- Blurred interior: round window and one shelf line, nothing rectangular -->
+<g opacity=".34" filter="url(#soft)">
+<circle cx="196" cy="80" r="62" fill="#a9bc8d"/>
+<circle cx="196" cy="80" r="62" fill="none" stroke="#5b4a2c" stroke-width="9"/>
+<path d="M196 18v124M134 80h124" stroke="#5b4a2c" stroke-width="9"/>
+<path d="M40 126q68-18 136 0M210 140q64-16 128 0" stroke="#6b5734" stroke-width="11" fill="none" opacity=".65"/>
+</g>
+<rect width="384" height="384" fill="url(#key)"/>
+<!-- Shoulders: quilted jacket, wide low trapezoid -->
+<path d="M6 384c12-66 60-114 112-132l148 0c52 18 100 66 112 132z" fill="url(#coat)"/>
+<g stroke="#182b1e" stroke-width="2.4" opacity=".3" fill="none">
+<path d="M52 384c2-40 12-66 24-86M104 384c0-44 8-74 16-94M280 384c0-44-8-74-16-94M332 384c-2-40-12-66-24-86M84 326h216M72 360h240"/>
+</g>
+<!-- Rust collar band and cream under-shirt: the chest accent that reads at 57 px -->
+<path d="M116 256c22 32 46 48 76 48s54-16 76-48l-24-18c-14 22-32 32-52 32s-38-10-52-32z" fill="url(#scarf)"/>
+<path d="M150 242l42 64 42-64-20-11-22 38-22-38z" fill="#f8eed2"/>
+<!-- Herb bundle: vertical stems tied with a band. Grouped verticals read as a bundle
+     at 57 px; individual flat leaves had read as spoons. -->
+<g transform="translate(20 40)">
+<g stroke="#6f9355" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M66 300v-58"/><path d="M78 300v-62"/><path d="M90 300v-58"/><path d="M102 300v-50"/>
+</g>
+<g fill="#8fb26f">
+<path d="M66 242c-9-5-14-13-13-22 10 2 17 9 19 18z"/>
+<path d="M78 238c-6-8-7-17-3-25 8 6 12 15 11 24z"/>
+<path d="M90 242c-2-10 1-18 8-23 5 9 5 18 1 25z"/>
+<path d="M102 250c2-9 8-15 17-16-2 10-8 17-16 20z"/>
+</g>
+<g fill="#adc98c">
+<path d="M66 244c-5-3-8-8-8-13 6 1 10 5 11 10z"/>
+<path d="M90 244c0-6 2-11 6-14 3 5 3 11 1 15z"/>
+</g>
+<rect x="62" y="288" width="44" height="11" rx="3" fill="#c19a5c"/>
+<rect x="62" y="288" width="44" height="4" rx="2" fill="#dcc08a"/>
+</g>
+<!-- Head: pale silver hair mass first, so nothing overlaps the painted face afterwards -->
+<g>
+<ellipse cx="190" cy="180" rx="86" ry="92" fill="url(#hair)"/>
+<!-- No bun or pin: at the 57×64 px game size that detail collapsed into a spoon
+     shape over the cheek, so the headscarf carries the silhouette instead. -->
+<!-- face -->
+<path d="M130 194c0-54 28-84 62-84s60 30 60 84c0 60-27 94-60 94s-62-34-62-94z" fill="url(#skin)"/>
+<!-- far ear only, partly hidden -->
+<ellipse cx="254" cy="212" rx="9" ry="15" fill="#c08a5c"/>
+<!-- headscarf: crown band over the hair, one tail over the far shoulder -->
+<path d="M190 84c-55 0-93 37-95 89 7-33 23-56 47-70 14 6 30 9 48 9s34-3 48-9c24 14 40 37 47 70-2-52-40-89-95-89z" fill="url(#scarf)"/>
+<path d="M278 176c15 21 20 49 14 77-9-18-21-32-35-40z" fill="#7f3728"/>
+<path d="M274 166c13 8 23 20 29 34-11-4-23-10-33-18z" fill="#d47756"/>
+<!-- cheek blush and a soft jaw shade; no shapes crossing the features -->
+<ellipse cx="156" cy="236" rx="19" ry="14" fill="#ef7f5e" opacity=".14"/>
+<ellipse cx="226" cy="240" rx="17" ry="12" fill="#9c6538" opacity=".18"/>
+<!-- brows -->
+<path d="M142 182q23-13 46-3M198 179q23-10 46 2" stroke="#a6a195" stroke-width="8" fill="none" stroke-linecap="round"/>
+<!-- eyes -->
+<path d="M144 204q21-17 42 0q-21 17-42 0z" fill="#f9efdb"/>
+<path d="M198 204q21-17 42 0q-21 17-42 0z" fill="#f9efdb"/>
+<circle cx="165" cy="203" r="10" fill="#573b22"/><circle cx="219" cy="203" r="10" fill="#573b22"/>
+<circle cx="162" cy="199" r="3.5" fill="#fff9ea"/><circle cx="216" cy="199" r="3.5" fill="#fff9ea"/>
+<path d="M144 204q21-17 42 0" stroke="#3a2716" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M198 204q21-17 42 0" stroke="#3a2716" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<!-- age lines -->
+<g stroke="#bd8a5d" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75">
+<path d="M134 210l-11-5M134 217l-12 3M248 210l11-5M248 217l12 3M160 148q30-11 60 0"/>
+</g>
+<!-- nose -->
+<path d="M192 208l-11 32q11 10 22 0z" fill="#cf9868"/>
+<path d="M190 212l-6 26h8z" fill="#f2ca9d" opacity=".8"/>
+<path d="M181 240q11 8 22 0" stroke="#a06b44" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<!-- warm smile -->
+<path d="M160 256q32 30 62 0q-30 38-62 0z" fill="#7b3a30"/>
+<path d="M166 259q26 8 51 0" stroke="#fbf4e3" stroke-width="5.2" fill="none"/>
+<g stroke="#c08a5c" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".85">
+<path d="M156 244q-7 13-2 24M224 244q7 13 2 24"/>
+</g>
+</g>
+<!-- Light: lit edge on the near cheek, shade on the far side -->
+<path d="M136 194c0-54 28-84 62-84l-9 10c-26 9-41 36-41 73 0 58 23 90 52 94l-2 0c-33 0-62-34-62-94z" fill="#fff2d6" opacity=".3"/>
+<rect width="384" height="384" fill="url(#vig)"/>
+</svg>

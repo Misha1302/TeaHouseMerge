@@ -15,9 +15,11 @@
 </header>
 <div id="app" inert>
 <section id="board-view">
-  <div class="order-panel"><div class="portrait" aria-hidden="true"></div>
+  <div id="guest-reaction" role="status" aria-live="polite" hidden><span id="reaction-face" aria-hidden="true"></span><div><b id="reaction-guest"></b><p id="reaction-text"></p></div></div>
+  <div class="order-panel"><div class="portrait" id="order-portrait" aria-hidden="true"></div>
   <div class="order-copy"><div class="caption">Гость · <span id="order-guest"></span></div><h2 id="order-name">Заказ</h2><span id="order-state"></span></div>
-  <div class="order-action"><div id="order-items"></div><button id="order" disabled>Выдать</button></div></div>
+  <div class="order-action"><div id="order-items"></div><button id="order" disabled>Выдать</button></div>
+  <p id="order-speech"></p></div>
   <div class="play">
     <div class="board-title"><h2>Чайный стол</h2><span>Заказ <b id="order-progress"></b></span></div>
     <div class="board-frame"><div id="board" aria-label="Игровое поле"></div></div>

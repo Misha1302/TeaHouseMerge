@@ -104,6 +104,7 @@ def complete_campaign(browser, url):
     with game(browser,390,844,False,record_video=True,virtual_timers=True) as page:
         page.goto(url)
         energy(page,60)
+        database="teahouse-garden"
         def locations(kind):
             return [int(x) for x in page.locator(f'#board [data-kind="{kind}"]').evaluate_all("nodes=>nodes.map(x=>x.dataset.cell)")]
         def spawn(kind):
@@ -131,7 +132,8 @@ def complete_campaign(browser, url):
         def ensure(kind):
             while not locations(kind): build_one(kind)
         orders=[(["cup"],12),(["bun"],18),(["pot","dough"],24),(["tea-tray","pastry"],36),
-                (["tea-set","cake"],60),(["cup","bun"],20)]
+                (["tea-set","cake"],60),(["cup","bun"],20),(["cup","dough"],28),
+                (["bun","tea-tray"],46),(["pot","pastry"],54)]
         repair_costs={1:12,3:36,5:60}
         balance=0
         for n,(kinds,reward) in enumerate(orders,1):
@@ -167,10 +169,10 @@ def complete_campaign(browser, url):
                 page.locator("#tab-board").press("Enter")
         expect(page.locator("#order-name")).to_have_text("Все заказы выполнены")
         expect(page.locator("#order")).to_be_disabled()
-        coins(page,62)
+        coins(page,190)
         assert page.locator(".cell.locked").count()==0
         page.reload()
-        coins(page,62)
+        coins(page,190)
         expect(page.locator("#order-name")).to_have_text("Все заказы выполнены")
         page.locator("#tab-room").press("Enter")
         expect(page.locator("#room-scene")).to_have_attribute("data-stage","3")
@@ -182,19 +184,19 @@ def complete_campaign(browser, url):
         tea=page.locator('[data-collection-id="tea-chain"]')
         bakery=page.locator('[data-collection-id="bakery-chain"]')
         tea.press("Enter")
-        coins(page,72)
+        coins(page,200)
         expect(tea).to_be_disabled()
         bakery.press("Enter")
-        coins(page,82)
+        coins(page,210)
         expect(bakery).to_be_disabled()
         page.screenshot(path=str(OUT / "campaign-collection-claimed.png"),full_page=True)
         page.reload()
-        coins(page,82)
+        coins(page,210)
         page.locator("#collection-open").press("Enter")
         expect(tea).to_be_disabled()
         expect(bakery).to_be_disabled()
     print("PASS album full discovery and both claims exactly once across reload",flush=True)
-    print("PASS full campaign via real UI: all six orders, three repairs, final balance 62, all cells unlocked, reload",flush=True)
+    print("PASS full campaign via real UI: all nine orders, three repairs, final balance 190, all cells unlocked, reload",flush=True)
 
 def pantry_flow(browser,url):
     with game(browser,390,844,True,record_video=True) as page:

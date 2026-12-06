@@ -96,7 +96,7 @@ def webp(image, output, limit, square=False):
 def build(out, allow_missing=False):
     out.mkdir(parents=True, exist_ok=True)
     entries = []
-    def add(src, filename, role, transform):
+    def add(src, filename, role, transform, dimensions=None):
         file = SOURCE / src
         if not file.exists():
             if allow_missing:
@@ -105,11 +105,12 @@ def build(out, allow_missing=False):
             raise FileNotFoundError(file)
         path = out / filename
         transform(file, path)
-        with Image.open(path) as im:
-            width, height = im.size
+        if dimensions is None:
+            with Image.open(path) as im:
+                dimensions = list(im.size)
         entries.append(dict(path=f"public/art/{filename}", source=f"assets/art/source/{src}",
                             sourceSha256=digest(file), sha256=digest(path), bytes=path.stat().st_size,
-                            dimensions=[width,height], role=role, author="ImageGen (OpenAI), project-directed original concept",
+                            dimensions=list(dimensions), role=role, author="ImageGen (OpenAI), project-directed original concept",
                             origin="Generated in TeaHouseMerge art iteration 2026-12-05; no external game assets supplied",
                             placeholder=False, rightsStatus="PENDING_OWNER_AND_LEGAL_REVIEW"))
     add("decor.png", "decor.webp", "Three tabletop decorations: vase, bonsai, crane", decorations)
@@ -126,6 +127,19 @@ def build(out, allow_missing=False):
             half=im.width//2
             webp(im.crop((i*half,0,(i+1)*half,im.height)),p,384,True)
         add("guests.png",f"{name}.webp",f"Original guest portrait: {name}",portrait)
+    # Two additional guests are hand-authored vector portraits: the raster generation
+    # service was unavailable (credential rejected), so the method changed rather than
+    # shipping recoloured copies of an existing face. Labelled as interim art.
+    for name, role in (("yun","Interim vector guest portrait: Yun, village herbalist"),
+                       ("bo","Interim vector guest portrait: Bo, boatman from the wharf")):
+        def vector(f,p):
+            text=f.read_text(encoding="utf-8")
+            if not text.lstrip().startswith("<svg") or 'viewBox="0 0 384 384"' not in text:
+                raise ValueError(f"{name}: expected a 384x384 SVG document")
+            p.write_text(text,encoding="utf-8")
+        add(f"{name}.svg",f"{name}.svg",role,vector,dimensions=(384,384))
+        entries[-1].update(author="Authored by hand in this repository (vector)", placeholder=True,
+                           origin="Authored in TeaHouseMerge client iteration 2026-12-06; no external image assets used")
     css = [".item-art { display: inline-block; aspect-ratio: 1; background-image: url('./items.webp'); background-repeat: no-repeat; background-size: 400% 300%; flex-shrink: 0; }"]
     for i,item in enumerate(IDS):
         css.append(f'[data-art="{item}"] {{ background-position: {(i%4)*100/3:.6f}% {(i//4)*50}% ; }}')

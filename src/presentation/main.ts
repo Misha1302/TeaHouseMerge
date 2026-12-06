@@ -1,7 +1,7 @@
 import { activateOrder } from './activate.js';
 import { animateCommitted } from './feedback.js';
 import { errors } from './messages.js';
-import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, moveReason, chain, collectionReady, decorUnlocked, type Command } from '../core/model.js';
+import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, currentGuest, moveReason, chain, collectionReady, decorUnlocked, type Command } from '../core/model.js';
 import { campaign as d } from '../content/campaign.js';
 import { openSave } from '../platform/storage.js';
 import { Session } from '../platform/session.js';
@@ -43,6 +43,14 @@ function itemArt(kind: string) {
     span.setAttribute('aria-hidden', 'true');
     return span;
 }
+// A portrait is a stable content reference; SVG guests and raster guests differ only
+// by URL, so no guest is special-cased in CSS or presentation logic.
+const ART_BASE = '/art/';
+function setPortrait(element: HTMLElement, portrait: string) {
+    element.dataset.portrait = portrait;
+    const url = `url("${ART_BASE}${portrait}")`;
+    if (element.style.backgroundImage !== url) element.style.backgroundImage = url;
+}
 function view(room: boolean) {
     el('board-view').hidden = room;
     el('room-view').hidden = !room;
@@ -56,10 +64,12 @@ function render() {
     const active = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.cell : undefined;
     el('energy').textContent = String(s.energy);
     el('coins').textContent = String(s.coins);
-    const current = currentOrder(s, d), eligible = ready(s, d);
+    const current = currentOrder(s, d), eligible = ready(s, d), guest = currentGuest(s, d);
     el('order-name').textContent = current?.title ?? 'Все заказы выполнены';
     el('order-guest').textContent = current?.guest ?? 'Мэй';
     el('order-guest').dataset.guest = current?.guest ?? 'Мэй';
+    el('order-speech').textContent = current?.speech ?? (progress.orders >= d.campaign.orders.length ? 'Гости разошлись до завтра. Чайная закрыта.' : '');
+    setPortrait(el('order-portrait'), guest?.portrait ?? 'host.webp');
     el('order-progress').textContent = `${Math.min(progress.orders + 1, d.campaign.orders.length)} / ${d.campaign.orders.length}`;
     el('order-state').textContent = !current ? 'Выполнены' : eligible ? 'Готов к выдаче' : 'Подготовьте заказ';
     order.disabled = !eligible;
@@ -115,7 +125,10 @@ function render() {
     el('room-name').textContent = progress.repairs === 0 ? 'Заброшенная чайная' : d.campaign.repairs[progress.repairs - 1]!.room;
     roomScene.dataset.stage = String(progress.repairs);
     renderDecor();
-    document.querySelector<HTMLElement>('.story-face')!.dataset.guest = dialogue?.split(':')[0] ?? 'Мэй';
+    const speaker = dialogue?.split(':')[0] ?? 'Мэй';
+    const storyFace = document.querySelector<HTMLElement>('.story-face')!;
+    storyFace.dataset.guest = speaker;
+    setPortrait(storyFace, d.campaign.guests.find(g => g.name === speaker)?.portrait ?? 'host.webp');
     el('dialogue').textContent = dialogue ?? (task ? (unlocked ? 'Пора обновить чайную!' : `Выполните ${task.afterOrders} заказов, чтобы продолжить.`) : 'Чайная снова открыта!');
     nextDialogue.hidden = !dialogue;
     nextDialogue.disabled = !dialogue;
@@ -299,6 +312,24 @@ function schedule() {
     }
 }
 
+// The served guest answers on the board screen itself: who came, what was asked and
+// whether it was accepted. Presentation-only; the reward always came from the commit.
+let reactionTimer: number | undefined;
+function showReaction(guestName: string, portrait: string, text: string) {
+    const panel = el('guest-reaction');
+    el('reaction-guest').textContent = guestName;
+    // The guest speaks in their own words; the amount is stated once, by the system toast.
+    el('reaction-text').textContent = text;
+    setPortrait(el('reaction-face'), portrait);
+    panel.hidden = false;
+    window.clearTimeout(reactionTimer);
+    reactionTimer = window.setTimeout(() => hideReaction(), 8000);
+}
+function hideReaction() {
+    window.clearTimeout(reactionTimer);
+    el('guest-reaction').hidden = true;
+}
+
 type Input =
     | { type: 'move'; from: number; to: number }
     | { type: 'generate'; generator?: 'secondary' }
@@ -312,10 +343,16 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
     if (recovery) return;
     const previous = session.snapshot;
     const previousOrder = currentOrder(previous, d);
+    const previousGuest = currentGuest(previous, d);
     const result = await session.dispatch({ ...input, revision, now: Date.now() } as Command);
     if (result.ok) {
         animateCommitted(previous, result.state, result.effect, d);
         if (result.effect === 'decorate' && decorDialog.open) decorDialog.close();
+        if (result.effect === 'order' && previousOrder) {
+            // One reward is already committed; show exactly that guest's reaction once.
+            showReaction(previousOrder.guest ?? 'Мэй', previousGuest?.portrait ?? 'host.webp',
+                previousOrder.reply ?? 'Спасибо!');
+        }
         const discovered = (result.state.discovery?.known.length ?? 0) > (previous.discovery?.known.length ?? 0);
         const feedback = {
             merge: discovered ? 'Новая находка в альбоме!' : 'Получен новый предмет!',

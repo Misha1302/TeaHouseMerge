@@ -98,6 +98,6 @@ test('entire campaign solvable with deterministic play, six orders, three repair
             while(currentDialogue(s,d))s=ok(act(s,{type:'dialogue'}));
         }
     }
-    assert.equal(s.progress.orders,6);assert.equal(s.progress.repairs,3);assert.equal(s.coins,62);
+    assert.equal(s.progress.orders,9);assert.equal(s.progress.repairs,3);assert.equal(s.coins,190);
     assert.equal(d.blocked.some(i=>locked(s,d,i)),false);
 });

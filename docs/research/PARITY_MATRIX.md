@@ -38,3 +38,4 @@
 | O10 S01,S02,S05,S06 | Арт, анимация и аудио | FR-32 | O10/OBSERVED+SOURCE_BASED | Product PLANNED; spike PARTIAL | R08; NOT_RUN; synthetic or absent, difference unapproved |
 | PROPOSED (not reference claim) | Инструменты контентного производства | FR-33 | PROPOSED | Product PLANNED; spike PARTIAL | owner acceptance; NOT_RUN; synthetic or absent, difference unapproved |
 | PROPOSED (not reference claim) | Мобильная упаковка | FR-34 | PROPOSED | Product PLANNED; spike PLANNED | owner acceptance; NOT_RUN; synthetic or absent, difference unapproved |
+| O04 S01,S02, PF-02 (player feedback) | Новые клиенты с собственными заданиями | FR-35 | O04/PROPOSED | Product PARTIAL; spike PARTIAL | Игровая часть пройдена browser E2E; растровые портреты и приёмка владельца открыты |

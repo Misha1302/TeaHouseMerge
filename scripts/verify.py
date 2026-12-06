@@ -35,7 +35,7 @@ try:
 finally:
     srv.terminate()
     srv.wait(timeout=5)
-run('browser',['npm','run','test:e2e'],'4 viewport interactions, actual IndexedDB reload and CAS, touch/key, screenshots')
+run('browser',['npm','run','test:e2e'],'4 viewport interactions, actual IndexedDB reload and CAS, touch/key, nine-order campaign, new guests and old-save migration, screenshots')
 run('git-clean',['git','diff','--check'],'no whitespace errors; clean committed revision')
 assert get('git','rev-parse','HEAD')==sha and not get('git','status','--porcelain')
 status={r['id']:r['observed'] for r in checks};task_results={

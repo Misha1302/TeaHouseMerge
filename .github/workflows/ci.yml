@@ -26,6 +26,9 @@ jobs:
           python3 scripts/art_pipeline.py --verify
           python3 tests/art_gallery.py
           python3 tests/feedback_e2e.py
+      - name: New guests, dialogue and old-save migration
+        run: python3 tests/guest_e2e.py 2>&1 | tee evidence/guests.log
+        shell: bash
       - name: Renderer smoke (diagnostic timing)
         run: |
           python3 scripts/renderer_benchmark.py --seconds 2 --warmup 1 --input-actions 60 2>&1 | tee evidence/renderer-smoke.log

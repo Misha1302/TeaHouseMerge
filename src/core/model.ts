@@ -3,14 +3,15 @@ export type Item = {
     readonly kind: string;
 };
 type Generator = { readonly cost: number; readonly outputs: readonly { readonly kind: string; readonly weight: number }[] };
-export type Order = { readonly id: string; readonly needs: readonly string[]; readonly reward: number; readonly guest?: string; readonly title?: string };
+export type Order = { readonly id: string; readonly needs: readonly string[]; readonly reward: number; readonly guest?: string; readonly title?: string; readonly speech?: string; readonly reply?: string };
+export type Guest = { readonly id: string; readonly name: string; readonly portrait: string };
 export type Renovation = { readonly title: string; readonly room: string; readonly cost: number; readonly afterOrders: number; readonly unlock: readonly number[]; readonly dialogue: readonly string[] };
 export type Collection = { readonly id: string; readonly title: string; readonly root: string; readonly reward: number };
 export type Discovery = { readonly known: readonly string[]; readonly claimed: readonly string[]; readonly history: 'complete' | 'partial' };
 export type Decoration = { readonly id: string; readonly title: string };
 export type DecorAnchor = { readonly stage: number; readonly x: number; readonly y: number; readonly width: number };
 export type Decorations = { readonly afterRepair: number; readonly options: readonly Decoration[]; readonly anchors: readonly DecorAnchor[] };
-export type Campaign = { readonly orders: readonly Order[]; readonly secondary: Generator; readonly repairs: readonly Renovation[]; readonly pantrySlots?: number; readonly collections?: readonly Collection[]; readonly decorations?: Decorations };
+export type Campaign = { readonly orders: readonly Order[]; readonly secondary: Generator; readonly repairs: readonly Renovation[]; readonly guests?: readonly Guest[]; readonly pantrySlots?: number; readonly collections?: readonly Collection[]; readonly decorations?: Decorations };
 export type Progress = { readonly orders: number; readonly repairs: number; readonly line: number };
 export type Definition = {
     readonly version: string;
@@ -131,7 +132,15 @@ export function validateDefinition(d: Definition): void {
     if (d.initial.some(k => k !== null && !has(k)) || !nat(d.generator.cost) || d.generator.cost < 1 || d.generator.cost > d.economy.cap || !nat(d.economy.cap) || !nat(d.economy.interval) || d.economy.interval < 1 || !nat(weights) || weights < 1 || d.generator.outputs.some(o => !has(o.kind) || !nat(o.weight) || o.weight < 1) || !d.order.id || !d.order.needs.length || d.order.needs.some(k => !has(k)) || !nat(d.order.reward))
         throw Error('invalid content');
     if (d.campaign) {
-        const { orders, secondary, repairs, pantrySlots, collections, decorations } = d.campaign;
+        const { orders, secondary, repairs, guests, pantrySlots, collections, decorations } = d.campaign;
+        if (guests) {
+            if (!guests.length || new Set(guests.map(g => g.id)).size !== guests.length || new Set(guests.map(g => g.name)).size !== guests.length ||
+                guests.some(g => !g.id || !g.name || !g.portrait || !/^[a-z0-9][a-z0-9.-]*$/.test(g.portrait)))
+                throw Error('campaign guests');
+            const names = new Set(guests.map(g => g.name));
+            if (orders.some(o => !o.guest || !names.has(o.guest))) throw Error('order guest');
+        }
+        if (orders.some(o => (o.speech !== undefined && !o.speech) || (o.reply !== undefined && !o.reply))) throw Error('order dialogue');
         if (pantrySlots !== undefined && (!nat(pantrySlots) || pantrySlots < 1 || pantrySlots > 100)) throw Error('pantry capacity');
         if (!orders.length || orders[0]?.id !== d.order.id || orders[0]?.reward !== d.order.reward || orders[0]?.needs.join('\0') !== d.order.needs.join('\0') || new Set(orders.map(o => o.id)).size !== orders.length || orders.some(o => !o.id || !o.needs.length || o.needs.some(k => !has(k)) || !nat(o.reward)))
             throw Error('campaign orders');
@@ -242,6 +251,13 @@ export function validateState(x: unknown, d: Definition): State {
 }
 export function decorUnlocked(s: State, d: Definition): boolean {
     return Boolean(d.campaign?.decorations && s.progress && s.progress.repairs >= d.campaign.decorations.afterRepair);
+}
+export function currentGuest(s: State, d: Definition): Guest | undefined {
+    const guest = currentOrder(s, d)?.guest;
+    return d.campaign?.guests?.find(g => g.name === guest);
+}
+export function currentOrderLine(s: State, d: Definition, key: 'speech' | 'reply'): string | undefined {
+    return currentOrder(s, d)?.[key];
 }
 export function locked(s: State, d: Definition, i: number): boolean {
     return d.blocked.includes(i) && !d.campaign?.repairs.slice(0, s.progress?.repairs ?? 0).some(r => r.unlock.includes(i));

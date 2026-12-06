@@ -22,8 +22,8 @@
 | T-FR-06 | FR-06 | Генераторы и RNG | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-07 | FR-07 | Цепочки и special items | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-08 | FR-08 | Инвентарь, удаление и переполнение | PARTIAL | Кладовая, ID и переполнение; прочие операции остаются открыты. |
-| T-FR-09 | FR-09 | Заказы: представление и eligibility | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
-| T-FR-10 | FR-10 | Выдача заказа | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
+| T-FR-09 | FR-09 | Заказы: представление и eligibility | PARTIAL | Гость и его речь — данные заказа; имена и портреты проверяются валидатором контента. tests/guests.test.mjs; tests/guest_e2e.py. Прочие условия R05 и production-параметры открыты. |
+| T-FR-10 | FR-10 | Выдача заказа | PARTIAL | Отказ без предметов, расход только нужных ID, однократная выплата, STALE и несостоявшийся save проверены unit и реальной игрой. tests/guests.test.mjs; tests/guest_e2e.py. XP и production-параметры открыты. |
 | T-FR-11 | FR-11 | Обновление и выбор заказов | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-12 | FR-12 | Энергия, заряд и дедлайны | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-13 | FR-13 | Валюты и баланс | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
@@ -32,8 +32,8 @@
 | T-FR-16 | FR-16 | Темп прогрессии и цели | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-17 | FR-17 | Восстановление чайной | PARTIAL | Три ремонта первой авторской главы. |
 | T-FR-18 | FR-18 | Декорации и камера | PARTIAL | Один слот, три варианта и сохранение после следующего ремонта; дальнейшие комнаты и камера открыты. |
-| T-FR-19 | FR-19 | Сюжетные главы и диалоги | PARTIAL | Диалоги трёх гостей и сохранение позиции в первой главе. |
-| T-FR-20 | FR-20 | Персонажи, отношения и выбор | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-19 | FR-19 | Сюжетные главы и диалоги | PARTIAL | Диалоги пяти гостей, речь и ответ каждого, возврат Юнь с продолжением просьбы и сохранение позиции; старое сохранение шести заказов открывает новых клиентов. tests/guest_e2e.py. Следующие главы открыты. |
+| T-FR-20 | FR-20 | Персонажи, отношения и выбор | PARTIAL | Пять персонажей с отдельной причиной прихода и манерой речи, проверены валидатором; relationship/choice не реализованы. Портреты Юнь и Бо — временные (VIS-11). tests/guests.test.mjs. |
 | T-FR-21 | FR-21 | События: отдельное поле | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-22 | FR-22 | События: очки, обмен, карты | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-23 | FR-23 | События: календарь и ежедневные/соревновательные механики | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
@@ -48,6 +48,7 @@
 | T-FR-32 | FR-32 | Арт, анимация и аудио | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-33 | FR-33 | Инструменты контентного производства | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-34 | FR-34 | Мобильная упаковка | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-35 | FR-35 | Новые гости с собственными заказами и возвратом | PARTIAL | Реальная игра от появления Юнь/Бо до выдачи, продолжение просьбы, перезапуск с активным заказом и миграция шести заказов. tests/guests.test.mjs; tests/guest_e2e.py. Портреты — временный вектор (VIS-11). |
 | T-NFR-01 | NFR-01 | Единый владелец состояния | PLANNED | npm run lint; npm run test; npm run test:e2e; full product/device/browser/reference validation outstanding |
 | T-NFR-02 | NFR-02 | Детерминизм и атомарность | PLANNED | npm run lint; npm run test; npm run test:e2e; full product/device/browser/reference validation outstanding |
 | T-NFR-03 | NFR-03 | Производительность кадра | PLANNED | PLANNED: native profiling p95 and dropped frames, fixed build/scene; full product/device/browser/reference validation outstanding |
@@ -71,6 +72,7 @@ Owner acceptance separate NOT_RUN for each task. See `08_TEST_STRATEGY.md` for f
 |---|---|---|
 | T-VISUAL-SLICE, T-VISUAL-GATE | PARTIAL | Реальные кадры, независимое ревью, исправления touch и текстовой вёрстки. [Повтор на 5fbab81](visual-audit/review-5fbab81/REVIEW_RU.md). Решение владельца открыто. |
 | T-FR-08, T-FR-14, T-FR-17, T-FR-19 | PARTIAL | Кладовая и альбом с миграцией, смена участка, диалоги и прохождение первой авторской главы. [CI на 3af07c9](https://github.com/Misha1302/TeaHouseMerge/actions/runs/47459184790). |
+| T-FR-09, T-FR-10, T-FR-20, T-FR-35 | PARTIAL | Новые гости Юнь и Бо, речь и ответ как данные заказа, однократная выплата, перезапуск с активным заказом, возврат с продолжением и открытие новых клиентов в сохранении шести заказов. `tests/guests.test.mjs`, `tests/guest_e2e.py`. Портреты — временный вектор (VIS-11); приёмка владельца NOT_RUN. |
 | T-FR-25 | PARTIAL | [Офлайн и process death на 5fbab81](measurements/5fbab81/android.md). Чистая нативная визуальная проверка и физический телефон открыты. |
 
 На `cee6249` T-FR-18 PARTIAL: три состояния декора отдельного слота, привязка к перспективе стола после второго и третьего ремонта, сохранение выбора и удаление. Полный цикл, альбом, художественные экраны и независимое ревью связаны с той же ревизией. [Материалы для владельца](visual-audit/review-cee6249/OWNER_RU.md).

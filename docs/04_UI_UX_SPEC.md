@@ -9,11 +9,11 @@
 | Loading / resume | splash → последнее корректное состояние; видимый прогресс только при реальной загрузке | assets/save; timeout → retry; неизвестное save → recovery без reset | FR-01, FR-24 |
 | Onboarding | контекстный указатель поверх поля, подсветка одного действия; пропуск/повтор при наличии контента | tap/drag 2 одинаковых → готовый заказ → ремонт; interruption → checkpoint | FR-02 |
 | Merge field | top HUD, лента заказов, сетка, контекстное описание, нижняя навигация; safe areas | drag ghost → valid target highlight → commit effect; invalid snap back, outside/cancel no spend; locked reason | FR-03…FR-08 |
-| Orders | гости и requirements, готовность/причина недоступности; один CTA | multiset, награда, готовность; consume only after commit; быстрый повтор не начисляет | FR-09…FR-11 |
+| Orders | гость (портрет, имя, речь-причина), его requirements, готовность/причина недоступности; один CTA; краткая реакция после выдачи | multiset, награда, готовность; consume only after commit; быстрый повтор не начисляет; речь и ответ задаются контентом | FR-09…FR-11, FR-35 |
 | Economy HUD | энергия, основные валюты, видимая причина расхода; tap раскрывает понятную информацию | current balances, next regen, cap; недостаток → честный выбор действия; без обязательных покупок | FR-12…FR-13 |
 | Item catalog/storage | bottom sheet или отдельный экран, цепочка и прогресс; back сохраняет контекст | discover, transfer, capacity; полный склад → объяснение и no loss | FR-08, FR-14, FR-16 |
 | Teahouse | изометрическая сцена, depth sorting, персонажи, задачи, lower contextual panel; pinch/pan только если подтверждено или принято | room/task, cost, preview, confirm if irreversible; варианты и сохранённый выбор; asset failure retry | FR-17…FR-18 |
-| Story | портрет/сцена, текст, единое продолжение, условные choices | node/checkpoint, long text, skip/replay по policy; закрытие/возврат без двойного reward | FR-19…FR-20 |
+| Story | портрет/сцена, текст, единое продолжение, возврат гостя с продолжением просьбы, условные choices | node/checkpoint, long text, skip/replay по policy; закрытие/возврат без двойного reward | FR-19…FR-20, FR-35 |
 | Event hub / board | карточки активных событий, собственный board/collection/decor exchange, deadline | timezone consistent, milestone claim once, end policy; back main context; expired event summary | FR-21…FR-23 |
 | Settings | язык, звук, reduced motion, помощь, восстановление; back | save settings separately from progress; labels accessible; no debug technical statuses | FR-24…FR-27 |
 | Shop/account/restore | условно после решения владельца; server verification и platform receipt | cancel/no network/duplicate transaction, pending/refund; честная цена и consent | FR-28…FR-30 |
