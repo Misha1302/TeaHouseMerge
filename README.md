@@ -10,6 +10,8 @@ Independent code-first 2D game project, targeted behavioral equivalence to Merge
 
 [Настройки, звук и доступность: панель, сигналы и reduced motion на ecd03fe](docs/visual-audit/review-ecd03fe/OWNER_RU.md).
 
+[Надёжность ввода и проверок: VIS-12/13/14 на 9a7b3f8](docs/visual-audit/review-9a7b3f8/OWNER_RU.md).
+
 ## Run locally
 
 Use Node 22.16.0 (see `.nvmrc`). TypeScript and renderer dependencies are pinned in the npm lockfile.

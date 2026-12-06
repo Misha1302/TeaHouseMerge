@@ -158,7 +158,7 @@
    "regression": "Контроль на обе стороны в одном запуске: reduced_motion=no-preference -> [\"tea-feedback:spawn\",\"tea-feedback:hud\"]; reduced_motion=reduce -> [] при состоявшемся коммите. Полный прогон: 41 PASS, exit 0.",
    "status": "REGRESSION_VERIFIED",
    "evidence": "tests/settings_e2e.py (ANIMATE_LOG, motion_choice); CI failure job 146000814787; docs/workstreams/VIS-14-test-raced-commit.md",
-   "revision": "PENDING"
+   "revision": "9a7b3f8"
   }
  ]
 }
