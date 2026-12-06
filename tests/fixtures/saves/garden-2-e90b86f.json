@@ -1,0 +1,81 @@
+{
+ "board": [
+  null,
+  null,
+  {
+   "id": 3,
+   "kind": "pot"
+  },
+  null,
+  null,
+  null,
+  null,
+  {
+   "id": 4,
+   "kind": "flour"
+  },
+  {
+   "id": 5,
+   "kind": "flour"
+  },
+  {
+   "id": 6,
+   "kind": "dough"
+  },
+  null,
+  null,
+  null,
+  null,
+  {
+   "id": 7,
+   "kind": "leaf"
+  },
+  null,
+  {
+   "id": 8,
+   "kind": "bun"
+  },
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "clock": 1000,
+ "coins": 12,
+ "content": "garden-2",
+ "deadline": null,
+ "energy": 60,
+ "nextId": 10,
+ "orderDone": false,
+ "pantry": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "progress": {
+  "line": 0,
+  "orders": 1,
+  "repairs": 0
+ },
+ "revision": 2,
+ "rng": 123,
+ "schema": 1
+}
