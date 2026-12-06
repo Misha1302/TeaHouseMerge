@@ -65,7 +65,7 @@
 | T-FR-34 | FR-34 | Мобильная упаковка | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-35 | FR-35 | Новые гости с собственными заказами и возвратом | PARTIAL | Реальная игра от появления Юнь/Бо до выдачи, продолжение просьбы, перезапуск с активным заказом и миграция шести заказов. tests/guests.test.mjs; tests/guest_e2e.py. Портреты — временный вектор (VIS-11). |
 | T-NFR-01 | NFR-01 | Единый владелец состояния | PLANNED | npm run lint; npm run test; npm run test:e2e; full product/device/browser/reference validation outstanding |
-| T-NFR-02 | NFR-02 | Детерминизм и атомарность | PLANNED | npm run lint; npm run test; npm run test:e2e; full product/device/browser/reference validation outstanding |
+| T-NFR-02 | NFR-02 | Детерминизм и атомарность | PARTIAL | npm test; tests/atomicity.test.mjs 6 scenarios tested 64b3829 (15 reachable rejections return the same snapshot, no input mutation, replay equal, revision +1, 12 effects reachable); M1/M2/M3 negative controls; I13-I15 release gates remain PLANNED |
 | T-NFR-03 | NFR-03 | Производительность кадра | PLANNED | PLANNED: native profiling p95 and dropped frames, fixed build/scene; full product/device/browser/reference validation outstanding |
 | T-NFR-04 | NFR-04 | Отзывчивость ввода | PLANNED | PLANNED: high-speed capture/performance markers, touch/mouse; full product/device/browser/reference validation outstanding |
 | T-NFR-05 | NFR-05 | Запуск и память | PLANNED | PLANNED: actual Android/iOS traces, offline and resource-load cases; revise budgets with owner; full product/device/browser/reference validation outstanding |

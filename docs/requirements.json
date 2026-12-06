@@ -703,10 +703,10 @@
    "acceptance": "unit/property/differential and storage E2E",
    "product_status": "PLANNED",
    "spike_status": "PARTIAL",
-   "verification": "npm run lint; npm run test; npm run test:e2e",
-   "blocker": "full product/device/browser/reference validation outstanding",
-   "evidence_locator": "external evidence receipt for tested Git SHA; limited scope",
-   "tested_revision": null,
+   "verification": "npm test (tests/atomicity.test.mjs); npm run lint; npm run test:e2e",
+   "blocker": "Детерминизм и атомарность закреплены машинно на 64b3829 (tests/atomicity.test.mjs, npm test 73/73, src/core не менялся): D1 каждый из 15 достижимых отказов возвращает идентичный снимок (тот же объект, не копию) и не мутирует вход; D2 каждая причина fail() в reducer достижима — недостижимая валит тест; D3 reducer не мутирует вход на размороженной копии; D4 два прогона одной последовательности дают одинаковое состояние и след; D5 успех поднимает ревизию ровно на 1; D6 все 12 эффектов из объявления типа достижимы. Негативные контроли M1/M2/M3 падают точечно на D1/D3/D5. Найдено и исправлено в самой проверке: первая версия D6 была тавтологичной (regex ловил одно слово из union, проходила при 8 из 12 эффектов), D3 был тавтологичен на замороженном входе. Открыто: I13–I15 (права на ассеты, серверные платежи, эвенты) остаются PLANNED — release gate и будущая механика, не текущий reducer; побочно найден пробел NFR-01 — fitness пропускает side-effect import '...' в core (в коде такой формы нет).",
+   "evidence_locator": "tests/atomicity.test.mjs; docs/workstreams/NFR-02-determinism-atomicity.md",
+   "tested_revision": "64b3829",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -1744,11 +1744,11 @@
    "dependencies": [],
    "deliverable": "Детерминизм и атомарность",
    "acceptance": "unit/property/differential and storage E2E",
-   "verification": "npm run lint; npm run test; npm run test:e2e",
-   "status": "PLANNED",
-   "blocker": "full product/device/browser/reference validation outstanding",
-   "evidence_locator": null,
-   "tested_revision": null
+   "verification": "npm test (tests/atomicity.test.mjs); npm run lint; npm run test:e2e",
+   "status": "PARTIAL",
+   "blocker": "Детерминизм и атомарность закреплены машинно на 64b3829 (tests/atomicity.test.mjs, npm test 73/73, src/core не менялся): D1 каждый из 15 достижимых отказов возвращает идентичный снимок (тот же объект, не копию) и не мутирует вход; D2 каждая причина fail() в reducer достижима — недостижимая валит тест; D3 reducer не мутирует вход на размороженной копии; D4 два прогона одной последовательности дают одинаковое состояние и след; D5 успех поднимает ревизию ровно на 1; D6 все 12 эффектов из объявления типа достижимы. Негативные контроли M1/M2/M3 падают точечно на D1/D3/D5. Найдено и исправлено в самой проверке: первая версия D6 была тавтологичной (regex ловил одно слово из union, проходила при 8 из 12 эффектов), D3 был тавтологичен на замороженном входе. Открыто: I13–I15 (права на ассеты, серверные платежи, эвенты) остаются PLANNED — release gate и будущая механика, не текущий reducer; побочно найден пробел NFR-01 — fitness пропускает side-effect import '...' в core (в коде такой формы нет).",
+   "evidence_locator": "tests/atomicity.test.mjs; docs/workstreams/NFR-02-determinism-atomicity.md",
+   "tested_revision": "64b3829"
   },
   {
    "id": "T-NFR-03",
