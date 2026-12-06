@@ -40,7 +40,7 @@
 | T-FR-09 | FR-09 | Заказы: представление и eligibility | PARTIAL | Гость и его речь — данные заказа; имена и портреты проверяются валидатором контента. tests/guests.test.mjs; tests/guest_e2e.py. Прочие условия R05 и production-параметры открыты. |
 | T-FR-10 | FR-10 | Выдача заказа | PARTIAL | Отказ без предметов, расход только нужных ID, однократная выплата, STALE и несостоявшийся save проверены unit и реальной игрой. tests/guests.test.mjs; tests/guest_e2e.py. XP и production-параметры открыты. |
 | T-FR-11 | FR-11 | Обновление и выбор заказов | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
-| T-FR-12 | FR-12 | Энергия, заряд и дедлайны | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
+| T-FR-12 | FR-12 | Энергия, заряд и дедлайны | PARTIAL | energy_e2e 6 scenarios tested 7a79a8b (reason shown, ticking countdown, no false hint, aria-disabled, self-return on deadline, no countdown at cap, RU/EN); N1/N2/N4 fired, N3 not isolated (cap guarded by validateState); charges/cooldown absent; economy numbers AUTHOR_DECISION |
 | T-FR-13 | FR-13 | Валюты и баланс | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-14 | FR-14 | Коллекции и discovery | PARTIAL | Альбом, миграция частичной истории и однократные награды. |
 | T-FR-15 | FR-15 | Уровни, XP и unlocks | PARTIAL | Пороги/XP/unlocks — контент, XP — проекция progress, однократность при STALE/SAVE/reload и миграция garden-1…garden-4 проверены unit; уровень 1→4, сообщение и 320 px — реальной игрой. tests/progression.test.mjs; tests/progression_e2e.py. Числа — AUTHOR_DECISION, паритет открыт. |

@@ -233,10 +233,10 @@
    "acceptance": "Given exact boundary, foreground/background/rollback, when time advances or command, then не превышен cap, начислено ровно разрешённое, ноль расходов при failure.",
    "product_status": "PLANNED",
    "spike_status": "PARTIAL",
-   "verification": "npm run test; npm run test:e2e; tests/energy_e2e.py",
-   "blocker": "Презентационная часть сделана и проверена (4e24950): причина отказа при нехватке энергии, тикающий отсчёт до следующей единицы, скрытие отсчёта на cap, самостоятельный возврат управления, RU/EN; tests/energy_e2e.py, полный прогон 52 PASS. Экономические параметры (cap 60, интервал 30 с, стоимость) не менялись и остаются AUTHOR_DECISION — нужны R01–R08 или решение владельца, поэтому product_status остаётся PLANNED.",
-   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-   "tested_revision": null,
+   "verification": "npm test; npm run test:e2e; tests/energy_e2e.py; tests/core.test.mjs (deadline boundary)",
+   "blocker": "Презентационная часть сделана в 4e24950/1d042f4 и с тех пор в этих строках не менялась (git diff 1d042f4..HEAD по renderRefill/setAffordable/energyRefill/hintNoEnergy пуст); шесть сценариев FR-12 зелёные на 7a79a8b: причина отказа при нехватке энергии показана (E1), тикающий отсчёт до следующей единицы (E2, 30->29 с), ложная подсказка убрана (E3), aria-disabled выставлен (E4), управление возвращается само при наступлении deadline (E5), отсчёта нет при cap (E6), RU/EN. tests/energy_e2e.py — 6 сценариев, полный прогон 69 PASS, npm test 78/78. Негативные контроли N1, N2, N4 сработали. N3 (cap-ветка) НЕ изолирован: при energy === cap validateState требует deadline === null, поэтому снятие UI-проверки cap не меняет поведение — E6 держится инвариантом состояния, отдельного доказательства именно для этой ветки нет, записано как есть. Код ядра не менялся (src/core untouched). Открыто: charges/cooldown — механики нет в коде (как и у FR-06); экономические параметры cap 60/30 с/стоимость остаются AUTHOR_DECISION и ждут R01–R08 или решения владельца; платный баланс/серверная проверка — коммерческий gate, NOT_RUN. Поэтому product_status остаётся PLANNED.",
+   "evidence_locator": "docs/visual-audit/review-4e24950/OWNER_RU.md; docs/workstreams/FR-12-energy-recovery-visibility.md; tests/energy_e2e.py",
+   "tested_revision": "7a79a8b",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -1298,11 +1298,11 @@
    ],
    "deliverable": "Энергия, заряд и дедлайны",
    "acceptance": "Given exact boundary, foreground/background/rollback, when time advances or command, then не превышен cap, начислено ровно разрешённое, ноль расходов при failure.",
-   "verification": "npm run test; npm run test:e2e",
-   "status": "PLANNED",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": null,
-   "tested_revision": null
+   "verification": "npm test; npm run test:e2e; tests/energy_e2e.py; tests/core.test.mjs (deadline boundary)",
+   "status": "PARTIAL",
+   "blocker": "Презентационная часть сделана в 4e24950/1d042f4 и с тех пор в этих строках не менялась (git diff 1d042f4..HEAD по renderRefill/setAffordable/energyRefill/hintNoEnergy пуст); шесть сценариев FR-12 зелёные на 7a79a8b: причина отказа при нехватке энергии показана (E1), тикающий отсчёт до следующей единицы (E2, 30->29 с), ложная подсказка убрана (E3), aria-disabled выставлен (E4), управление возвращается само при наступлении deadline (E5), отсчёта нет при cap (E6), RU/EN. tests/energy_e2e.py — 6 сценариев, полный прогон 69 PASS, npm test 78/78. Негативные контроли N1, N2, N4 сработали. N3 (cap-ветка) НЕ изолирован: при energy === cap validateState требует deadline === null, поэтому снятие UI-проверки cap не меняет поведение — E6 держится инвариантом состояния, отдельного доказательства именно для этой ветки нет, записано как есть. Код ядра не менялся (src/core untouched). Открыто: charges/cooldown — механики нет в коде (как и у FR-06); экономические параметры cap 60/30 с/стоимость остаются AUTHOR_DECISION и ждут R01–R08 или решения владельца; платный баланс/серверная проверка — коммерческий gate, NOT_RUN. Поэтому product_status остаётся PLANNED.",
+   "evidence_locator": "docs/visual-audit/review-4e24950/OWNER_RU.md; docs/workstreams/FR-12-energy-recovery-visibility.md; tests/energy_e2e.py",
+   "tested_revision": "7a79a8b"
   },
   {
    "id": "T-FR-13",
