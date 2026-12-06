@@ -12,11 +12,13 @@
   ревизии. `T-A2 VALIDATED` на `c1d4de3` означает: редьюсер, негативные действия, дифференциальный оракул и
   mutation probe существовали и были прогнаны — это зафиксировано в `T-A2.tested_revision`.
 - **Требования продукта `T-FR-*`** проверяют **полноту требования**, включая параметры оригинала, которых у нас
-  нет, и решение владельца. `T-FR-03/04/05/06 PLANNED` означает: механизм есть, но требование не закрыто,
+  нет, и решение владельца. `T-FR-06 PLANNED` означает: механизм есть, но требование не закрыто,
   потому что эталонные параметры Merge Teahouse (R01–R08) не исследованы и внедрение не подтверждено владельцем.
+  `T-FR-03/04/05` стоят на `PARTIAL`: их правила проверены на реальной 36-клеточной доске (`d7bd2e6`),
+  но эталонный размер, special merges, swap и undo ждут R02 и решения владельца.
 
-Поэтому `T-A2 VALIDATED` и `T-FR-03 PLANNED` одновременно — верное состояние, а не ошибка реестра.
-Повышать `T-FR-03` до `VALIDATED` вслед за `T-A2` было бы подменой: это разные критерии готовности.
+Поэтому `T-A2 VALIDATED` и `T-FR-06 PLANNED` одновременно — верное состояние, а не ошибка реестра.
+Повышать `T-FR-06` до `VALIDATED` вслед за `T-A2` было бы подменой: это разные критерии готовности.
 Правило: `T-A*` не повышает статус требования, а `T-FR-*` не понижает уже проверенный механизм.
 
 | Task | FR/NFR | Observable deliverable | Status at commit | Check / blocker |
@@ -31,9 +33,9 @@
 | T-A8 | NFR-09 | Local git + clean bundle/source archive | VALIDATED | git status; git bundle verify; clean extract tests; see evidence receipt |
 | T-FR-01 | FR-01 | Запуск и возобновление | PARTIAL | npm run test; npm run test:e2e; tests/resume_e2e.py; tested c5eb594, 68 PASS; reference parity (R02) and owner acceptance pending |
 | T-FR-02 | FR-02 | Обучение первому циклу | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
-| T-FR-03 | FR-03 | Поле и состояние клеток | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
-| T-FR-04 | FR-04 | Объединение предметов | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
-| T-FR-05 | FR-05 | Перенос, отмена и lock/unlock | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
+| T-FR-03 | FR-03 | Поле и состояние клеток | PARTIAL | board.test.mjs + board_locked_e2e.py tested d7bd2e6 (36-cell shipped board, exactly 29/34/35 locked with disabled+aria, drag into them changes nothing, full board refuses FULL without energy/RNG, borders refused); reference size after R02 pending |
+| T-FR-04 | FR-04 | Объединение предметов | PARTIAL | board.test.mjs tested d7bd2e6 (all 1296 move pairs on the real 36-cell board agree with an independent model; chain top tea-set refuses PAIR; every tier below merges into its successor; refusals lose no item or id); special merges await R02 |
+| T-FR-05 | FR-05 | Перенос, отмена и lock/unlock | PARTIAL | board.test.mjs + renderer_gestures.py + board_locked_e2e.py tested d7bd2e6 (identity preserved, Escape/outside/cancel/stale drag on both renderers, locked target unusable); swap/undo/unlock await R02 rules |
 | T-FR-06 | FR-06 | Генераторы и RNG | PARTIAL | npm test; test:e2e; tests/generators.test.mjs; tested 39999cf (one item, exact cost, FULL/ENERGY refusal, seed repeat, real weights); generator charge/cooldown not implemented, R03/R04 params pending |
 | T-FR-07 | FR-07 | Цепочки и special items | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-08 | FR-08 | Инвентарь, удаление и переполнение | PARTIAL | Кладовая, ID и переполнение; прочие операции остаются открыты. |

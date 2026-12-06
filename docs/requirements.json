@@ -57,10 +57,10 @@
    "acceptance": "Given фиксированная конфигурация, when загрузить, then все клетки/предметы совпадают с projection; locked/overflow не меняют баланс или IDs.",
    "product_status": "PLANNED",
    "spike_status": "PARTIAL",
-   "verification": "npm run test; npm run test:e2e",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-   "tested_revision": null,
+   "verification": "npm test (tests/board.test.mjs); npm run test:e2e (tests/board_locked_e2e.py, tests/renderer_gestures.py)",
+   "blocker": "Доска определена контентом и её состояние видно и не теряется на d7bd2e6: shipped board — 36 клеток, заблокированы ровно 29/34/35, они имеют класс locked, disabled и aria-label «Закрыто», перетаскивание в них не меняет доску и называет причину (tests/board_locked_e2e.py). Юнит B2 подтверждает, что в заблокированную клетку нельзя ни войти, ни выйти (CELL), и что locked-множество равно content-blocked. Полное поле отказывает FULL без расхода энергии и RNG; границы (отрицательные, дробные, за 36) не трогают доску (B4). Открыто: эталонный размер доски после R02 — AUTHOR_DECISION, сейчас зафиксировано фактическое 36.",
+   "evidence_locator": "tests/board.test.mjs; tests/board_locked_e2e.py; tests/renderer_gestures.py; docs/workstreams/FR-03-04-05-board-and-merge.md",
+   "tested_revision": "d7bd2e6",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -76,10 +76,10 @@
    "acceptance": "Given два одинаковых не-max и другая пара, when drop, then valid создаёт один next, invalid ничего не меняет; replay одной revision не дублирует.",
    "product_status": "PLANNED",
    "spike_status": "PARTIAL",
-   "verification": "npm run test; npm run test:e2e",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-   "tested_revision": null,
+   "verification": "npm test (tests/board.test.mjs); npm run test:e2e (tests/board_locked_e2e.py, tests/renderer_gestures.py)",
+   "blocker": "Слияние проверено на реальной цепочке garden-5 на d7bd2e6, а не на игрушечной фикстуре: все 1296 пар from→to на 36-клеточной доске сверены с независимой моделью (размер, блокировки и цепочка читаются из контента, не зашиты) — 0 расхождений, обе ветки реально исполняются (B1). Вершина tea-set не сливается (PAIR, board не меняется), каждый тир ниже сливается в свой следующий leaf→cup→pot→tea-tray→tea-set, новый предмет получает новый id, источник опустошается (B3). При любом отказе число предметов, множество ID и снимок не меняются (B1b). Открыто: special merges — правила R02 не утверждены, линейная цепочка проверена, нелинейные правила не выдумываются.",
+   "evidence_locator": "tests/board.test.mjs; tests/board_locked_e2e.py; tests/renderer_gestures.py; docs/workstreams/FR-03-04-05-board-and-merge.md",
+   "tested_revision": "d7bd2e6",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -96,10 +96,10 @@
    "acceptance": "Given occupied/empty/locked/max and stale gesture, when move/cancel, then соблюдается таблица переходов R02, нет потерянных items.",
    "product_status": "PLANNED",
    "spike_status": "PARTIAL",
-   "verification": "npm run test; npm run test:e2e",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-   "tested_revision": null,
+   "verification": "npm test (tests/board.test.mjs); npm run test:e2e (tests/board_locked_e2e.py, tests/renderer_gestures.py)",
+   "blocker": "Перенос проверен на d7bd2e6: перемещение в свободную доступную клетку сохраняет identity, отказ не теряет предметы и ID (B1b). Промах мимо доски, Escape во время захваченного указателя, отмена тача, устаревшая ревизия во время drag и одновременные указатели держатся tests/renderer_gestures.py (в CI) на обоих рендерерах. Перетаскивание в заблокированную клетку не меняет доску (tests/board_locked_e2e.py). Открыто: swap, undo и разблокировка требуют утверждённых правил R02 — не реализованы и не проверяются, чтобы не выдумывать поведение.",
+   "evidence_locator": "tests/board.test.mjs; tests/board_locked_e2e.py; tests/renderer_gestures.py; docs/workstreams/FR-03-04-05-board-and-merge.md",
+   "tested_revision": "d7bd2e6",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -1131,11 +1131,11 @@
    ],
    "deliverable": "Поле и состояние клеток",
    "acceptance": "Given фиксированная конфигурация, when загрузить, then все клетки/предметы совпадают с projection; locked/overflow не меняют баланс или IDs.",
-   "verification": "npm run test; npm run test:e2e",
-   "status": "PLANNED",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": null,
-   "tested_revision": null
+   "verification": "npm test (tests/board.test.mjs); npm run test:e2e (tests/board_locked_e2e.py, tests/renderer_gestures.py)",
+   "status": "PARTIAL",
+   "blocker": "Доска определена контентом и её состояние видно и не теряется на d7bd2e6: shipped board — 36 клеток, заблокированы ровно 29/34/35, они имеют класс locked, disabled и aria-label «Закрыто», перетаскивание в них не меняет доску и называет причину (tests/board_locked_e2e.py). Юнит B2 подтверждает, что в заблокированную клетку нельзя ни войти, ни выйти (CELL), и что locked-множество равно content-blocked. Полное поле отказывает FULL без расхода энергии и RNG; границы (отрицательные, дробные, за 36) не трогают доску (B4). Открыто: эталонный размер доски после R02 — AUTHOR_DECISION, сейчас зафиксировано фактическое 36.",
+   "evidence_locator": "tests/board.test.mjs; tests/board_locked_e2e.py; tests/renderer_gestures.py; docs/workstreams/FR-03-04-05-board-and-merge.md",
+   "tested_revision": "d7bd2e6"
   },
   {
    "id": "T-FR-04",
@@ -1149,11 +1149,11 @@
    ],
    "deliverable": "Объединение предметов",
    "acceptance": "Given два одинаковых не-max и другая пара, when drop, then valid создаёт один next, invalid ничего не меняет; replay одной revision не дублирует.",
-   "verification": "npm run test; npm run test:e2e",
-   "status": "PLANNED",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": null,
-   "tested_revision": null
+   "verification": "npm test (tests/board.test.mjs); npm run test:e2e (tests/board_locked_e2e.py, tests/renderer_gestures.py)",
+   "status": "PARTIAL",
+   "blocker": "Слияние проверено на реальной цепочке garden-5 на d7bd2e6, а не на игрушечной фикстуре: все 1296 пар from→to на 36-клеточной доске сверены с независимой моделью (размер, блокировки и цепочка читаются из контента, не зашиты) — 0 расхождений, обе ветки реально исполняются (B1). Вершина tea-set не сливается (PAIR, board не меняется), каждый тир ниже сливается в свой следующий leaf→cup→pot→tea-tray→tea-set, новый предмет получает новый id, источник опустошается (B3). При любом отказе число предметов, множество ID и снимок не меняются (B1b). Открыто: special merges — правила R02 не утверждены, линейная цепочка проверена, нелинейные правила не выдумываются.",
+   "evidence_locator": "tests/board.test.mjs; tests/board_locked_e2e.py; tests/renderer_gestures.py; docs/workstreams/FR-03-04-05-board-and-merge.md",
+   "tested_revision": "d7bd2e6"
   },
   {
    "id": "T-FR-05",
@@ -1168,11 +1168,11 @@
    ],
    "deliverable": "Перенос, отмена и lock/unlock",
    "acceptance": "Given occupied/empty/locked/max and stale gesture, when move/cancel, then соблюдается таблица переходов R02, нет потерянных items.",
-   "verification": "npm run test; npm run test:e2e",
-   "status": "PLANNED",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": null,
-   "tested_revision": null
+   "verification": "npm test (tests/board.test.mjs); npm run test:e2e (tests/board_locked_e2e.py, tests/renderer_gestures.py)",
+   "status": "PARTIAL",
+   "blocker": "Перенос проверен на d7bd2e6: перемещение в свободную доступную клетку сохраняет identity, отказ не теряет предметы и ID (B1b). Промах мимо доски, Escape во время захваченного указателя, отмена тача, устаревшая ревизия во время drag и одновременные указатели держатся tests/renderer_gestures.py (в CI) на обоих рендерерах. Перетаскивание в заблокированную клетку не меняет доску (tests/board_locked_e2e.py). Открыто: swap, undo и разблокировка требуют утверждённых правил R02 — не реализованы и не проверяются, чтобы не выдумывать поведение.",
+   "evidence_locator": "tests/board.test.mjs; tests/board_locked_e2e.py; tests/renderer_gestures.py; docs/workstreams/FR-03-04-05-board-and-merge.md",
+   "tested_revision": "d7bd2e6"
   },
   {
    "id": "T-FR-06",
