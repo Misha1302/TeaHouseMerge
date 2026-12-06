@@ -1,0 +1,116 @@
+{
+ "revision": "896963072290bf9a9b01b0886246babdd011f89b",
+ "codeCommit": "8969630",
+ "note": "Screens and video are byte copies from evidence/. The full 11-check receipt (install/typecheck/fitness/content/unit/mutation/build/trace/http-smoke/browser/git-clean) is produced by scripts/verify.py on this revision and uploaded as the CI browser-evidence artifact; it is not duplicated here to avoid a self-referential commit hash.",
+ "screens": [
+  {
+   "file": "level-320x740-initial.png",
+   "sha256": "a658f109728301498fb829f4552c8db695d382dd597c8a3a0a1d5214d33bc060",
+   "bytes": 229715,
+   "pixels": [
+    320,
+    760
+   ],
+   "source": "evidence/level-320x740-initial.png",
+   "sourceSha256": "a658f109728301498fb829f4552c8db695d382dd597c8a3a0a1d5214d33bc060",
+   "identicalToSource": true
+  },
+  {
+   "file": "level-320x740-old-save.png",
+   "sha256": "53c6c498630046868a04ec1ff7e678d326349c05db149f6d0ad5d128f32fad79",
+   "bytes": 213261,
+   "pixels": [
+    320,
+    742
+   ],
+   "source": "evidence/level-320x740-old-save.png",
+   "sourceSha256": "53c6c498630046868a04ec1ff7e678d326349c05db149f6d0ad5d128f32fad79",
+   "identicalToSource": true
+  },
+  {
+   "file": "level-320x740-text150.png",
+   "sha256": "6c472ad6da747c53b45f4c88ea8a6b95144f1be05191739be7c0b887f2134a85",
+   "bytes": 264274,
+   "pixels": [
+    320,
+    834
+   ],
+   "source": "evidence/level-320x740-text150.png",
+   "sourceSha256": "6c472ad6da747c53b45f4c88ea8a6b95144f1be05191739be7c0b887f2134a85",
+   "identicalToSource": true
+  },
+  {
+   "file": "level-390x844-complete.png",
+   "sha256": "ac5d8355bcc5912706877b5406342eb1f2c4e6f4828ed8f9d32858b648317ce6",
+   "bytes": 312185,
+   "pixels": [
+    390,
+    921
+   ],
+   "source": "evidence/level-390x844-complete.png",
+   "sourceSha256": "ac5d8355bcc5912706877b5406342eb1f2c4e6f4828ed8f9d32858b648317ce6",
+   "identicalToSource": true
+  },
+  {
+   "file": "level-390x844-hint.png",
+   "sha256": "3914e6b5ad68b7b0ab66a2733c3fb5003663fcc0fff5664fcf02f14c89320e48",
+   "bytes": 319298,
+   "pixels": [
+    390,
+    933
+   ],
+   "source": "evidence/level-390x844-hint.png",
+   "sourceSha256": "3914e6b5ad68b7b0ab66a2733c3fb5003663fcc0fff5664fcf02f14c89320e48",
+   "identicalToSource": true
+  },
+  {
+   "file": "level-390x844-initial.png",
+   "sha256": "08a4a53815abe76055fb38b29b1fd362870ce26683b54ac9d27463c06afc1053",
+   "bytes": 312069,
+   "pixels": [
+    390,
+    845
+   ],
+   "source": "evidence/level-390x844-initial.png",
+   "sourceSha256": "08a4a53815abe76055fb38b29b1fd362870ce26683b54ac9d27463c06afc1053",
+   "identicalToSource": true
+  },
+  {
+   "file": "level-390x844-level-up.png",
+   "sha256": "1eb08b356138a32a6e74ef65e8c0149190eb684ce7fd9d33edc639c762c8abae",
+   "bytes": 369582,
+   "pixels": [
+    390,
+    844
+   ],
+   "source": "evidence/level-390x844-level-up.png",
+   "sourceSha256": "1eb08b356138a32a6e74ef65e8c0149190eb684ce7fd9d33edc639c762c8abae",
+   "identicalToSource": true
+  },
+  {
+   "file": "level-390x844-threshold-1.png",
+   "sha256": "7f4e416e448f39dbcaadf99301da5253c7ba57014f056e1d33a9274a5b922f4e",
+   "bytes": 319928,
+   "pixels": [
+    390,
+    928
+   ],
+   "source": "evidence/level-390x844-threshold-1.png",
+   "sourceSha256": "7f4e416e448f39dbcaadf99301da5253c7ba57014f056e1d33a9274a5b922f4e",
+   "identicalToSource": true
+  }
+ ],
+ "video": {
+  "file": "levels-and-xp.webm",
+  "sha256": "a03257e3af5b596747b0158f6a0e9d98f2674ced366de5b2796f780291e336d8",
+  "bytes": 2678292,
+  "source": "evidence/campaign-video/c870907636978a997c112b5b4b8276e0.webm",
+  "identification": "Only record_video=True call in tests/progression_e2e.py new_player(); mtime interval 08:39:17-08:39:24 contains all five 390x844 screenshots of that function; ffprobe reports vp8 390x844 25 fps 31.08 s."
+ },
+ "notRun": [
+  "gating unlocks (generators/rooms/mechanics) intentionally not implemented",
+  "Merge Teahouse parity for thresholds and XP rewards (R02/R05/R06) not researched",
+  "physical device / APK for this revision",
+  "owner acceptance of the progression numbers"
+ ]
+}
