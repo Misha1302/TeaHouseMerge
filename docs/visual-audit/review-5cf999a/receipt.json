@@ -1,0 +1,177 @@
+{
+ "revision": "5cf999a",
+ "codeCommit": "5cf999a",
+ "note": "FR-24: an unreadable save is a recoverable state, not a dead end. Two causes are told apart; the record is never overwritten; a copy and an explicit reset exist; the dead game does not pass for a playable one and the failure screen keeps the chosen language.",
+ "screens": [
+  {
+   "file": "armed-320x740-text150-en.png",
+   "sha256": "56844cf12aea2eaef524b6096cdd087622fdc74d31f3a9e0a29f6015e8716fee",
+   "bytes": 309594,
+   "pixels": [
+    320,
+    857
+   ]
+  },
+  {
+   "file": "armed-320x740-text150-ru.png",
+   "sha256": "b2f24593b6a422bd31492a2708ecbf16c76590dc6d5fa8ad023c1e963d052982",
+   "bytes": 308857,
+   "pixels": [
+    320,
+    907
+   ]
+  },
+  {
+   "file": "armed-390x844-en.png",
+   "sha256": "a82524253c86798b8d3284712aeb935319d18b62cb29671b677e105c8166ae52",
+   "bytes": 212475,
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "armed-390x844-ru.png",
+   "sha256": "21807483370d59e42bb2e462d422b4a1d157faefcd0c0147d5ffe06da5feeb33",
+   "bytes": 212938,
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "healthy-320x740-text150-en.png",
+   "sha256": "4b7c1ae208aac23cf8fce19dbd3e3de4a89401cb303b735ef6fe5b131c5a173c",
+   "bytes": 262050,
+   "pixels": [
+    320,
+    982
+   ]
+  },
+  {
+   "file": "healthy-320x740-text150-ru.png",
+   "sha256": "a7aa29cd30e0862f5427292d444269ca64114bf9400f39c1fbefd709cfe6fe58",
+   "bytes": 267222,
+   "pixels": [
+    320,
+    1076
+   ]
+  },
+  {
+   "file": "healthy-390x844-en.png",
+   "sha256": "2bc1f731882dcd57b1ed9327ee127c1d7e2a14f2fc2954f4a73071eaf0ce059a",
+   "bytes": 309131,
+   "pixels": [
+    390,
+    845
+   ]
+  },
+  {
+   "file": "healthy-390x844-ru.png",
+   "sha256": "35160809a2ca88b8b66450449cec4aa469185fa46232ae2db552b9eaf609647a",
+   "bytes": 313186,
+   "pixels": [
+    390,
+    845
+   ]
+  },
+  {
+   "file": "recovery-320x740-text150-en.png",
+   "sha256": "d3ee4c306e4c28beaf32953ca3ce4678d4e2f14ef57c53fa33689bd96f62df06",
+   "bytes": 274096,
+   "pixels": [
+    320,
+    780
+   ]
+  },
+  {
+   "file": "recovery-320x740-text150-ru.png",
+   "sha256": "97cf2f4d27574e841be024d90f2583e7865d189ddfc412d02dfbfa3c13f74b34",
+   "bytes": 272680,
+   "pixels": [
+    320,
+    830
+   ]
+  },
+  {
+   "file": "recovery-390x844-en.png",
+   "sha256": "81cc277e5c714dd38d9e1cb8060edd0d8d9556100df4f001eb165b1d43da09b1",
+   "bytes": 189544,
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "recovery-390x844-ru.png",
+   "sha256": "3042e9c15cf133d41dadf884dbcca8e33b2b71df2a0eb5adfb6a5c0b32e8efdf",
+   "bytes": 188942,
+   "pixels": [
+    390,
+    844
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "name": "unit",
+   "command": "npm test",
+   "observed": "PASS",
+   "detail": "64/64"
+  },
+  {
+   "name": "e2e",
+   "command": "npm run test:e2e",
+   "observed": "PASS",
+   "detail": "65 PASS, exit 0 (47 base + 6 FR-12 + 4 FR-02 + 8 FR-24)"
+  },
+  {
+   "name": "typecheck",
+   "command": "npm run typecheck",
+   "observed": "PASS",
+   "detail": "no errors"
+  },
+  {
+   "name": "fitness",
+   "command": "npm run lint",
+   "observed": "PASS",
+   "detail": "Fitness OK (23 modules)"
+  },
+  {
+   "name": "deadline recovery",
+   "command": "real browser probe",
+   "observed": "PASS",
+   "detail": "0 energy, deadline passed 9m40s ago while closed -> 20 units credited on load, revision 1"
+  },
+  {
+   "name": "width 320x1.5 and 390",
+   "command": "bounding box probe",
+   "observed": "PASS",
+   "detail": "scrollWidth 320 and 390 in RU and EN, healthy/recovery/armed"
+  }
+ ],
+ "notRun": [
+  "owner acceptance of the wording for the recoverable-save screen",
+  "physical device / APK for this revision (Chromium/Playwright on loopback only)",
+  "export to a user-chosen destination on a real phone (download uses the browser's own download flow)",
+  "automatic repair of a save whose content is genuinely obsolete (this slice offers copy + explicit reset, not a data-repair tool)"
+ ],
+ "defects": [
+  {
+   "id": "VIS-20",
+   "status": "FIXED_IN_THIS_REVISION",
+   "observed": "A corrupted record produced one generic message that blamed access ('reload after access is restored'), which never helps when the record itself is unreadable. Zero usable controls: #app was inert and every other control lives inside it. No copy, no way to start over.",
+   "cause": "boot() caught every failure into one message; the save port exposed no raw read and no reset; all recovery-worthy controls sat inside the inert subtree.",
+   "change": "SaveError distinguishes SAVE_ACCESS from SAVE_CONTENT; readRaw()/reset() added to SavePort; recovery controls moved to the header outside #app; copy downloads the stored record; reset needs a second confirming click.",
+   "negativeControl": "N1 copy replaced with a placeholder -> R2 fails; N2 single click deletes -> R3 fails; N3 controls moved inside #app -> R5 fails with usable=[]; N4 error shown but record overwritten -> R2 fails and the record turns into a fresh profile."
+  },
+  {
+   "id": "VIS-21",
+   "status": "FIXED_IN_THIS_REVISION",
+   "observed": "Under the failure message the game skeleton was drawn at full strength, so a dead screen looked playable. With English chosen, five strings stayed Russian: 'Уровень 1', 'Заказ', 'Выдать', '1 энергия' (twice).",
+   "cause": "#app[inert] had no visual treatment; those five nodes are filled by render(), which never runs when boot throws, and they carried a Russian literal instead of a data-i18n key.",
+   "change": "#app[inert] is dimmed and desaturated with pointer-events off, recovery controls keep full opacity; the five nodes gained data-i18n fallbacks translated in both catalogues.",
+   "negativeControl": "N5 on 5af5788 opacity was 1.0 and filter none; N6 on 5af5788 the same English failure screen showed exactly those five Russian nodes."
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "candidateRevision": "ba38891",
+ "candidateRevision": "5cf999a",
  "baselineRevision": "c5461ef43abb90022e197be24997cba5528d6c1b",
  "defects": [
   {
@@ -206,7 +206,7 @@
    "regression": "Измерено скриптом по dist/content/campaign.js: для каждого из 9 заказов проверено, хватает ли предметов в initial. Заказ 1 — нет (нужен merge leaf+leaf), 2 и 3 — да, 4-9 — нет. Живая игра: после выдачи заказа №1 кнопка «Выдать · +18» активна без действий.",
    "status": "OBSERVED_NOT_FIXED",
    "evidence": "docs/workstreams/FR-02-first-cycle-tutorial.md; src/content/campaign.ts:59-66",
-   "revision": "ba38891"
+   "revision": "5cf999a"
   },
   {
    "id": "VIS-19",
@@ -218,7 +218,31 @@
    "regression": "tests/first_cycle_e2e.py — 4 сценария; полный прогон 57 PASS exit 0. Негативные контроли: ada7978 валит F1 «the room shows no hint at all»; мутация «подсказка чайной снова зовёт в чайную» валит F2; мутация «условие возвращается под портрет» валит F3. Кадры в docs/visual-audit/review-ba38891/, 8 файлов, sha256 сверены.",
    "status": "REGRESSION_VERIFIED",
    "evidence": "docs/visual-audit/review-ba38891/OWNER_RU.md; tests/first_cycle_e2e.py; docs/workstreams/FR-02-first-cycle-tutorial.md",
-   "revision": "ba38891"
+   "revision": "5cf999a"
+  },
+  {
+   "id": "VIS-20",
+   "area": "platform",
+   "severity": "high",
+   "observed": "Повреждённая запись давала один общий текст, который винил доступ («перезагрузите после восстановления доступа») и не помогал, когда нечитаемо само содержимое. Доступных элементов — 0: #app был inert, а все прочие контролы лежат внутри него. Ни копии, ни способа начать заново.",
+   "cause": "boot() сводил любую ошибку к одному сообщению; порт сохранения не отдавал ни сырую запись, ни удаление; все пригодные для восстановления контролы находились внутри inert-поддерева.",
+   "change": "SaveError различает SAVE_ACCESS и SAVE_CONTENT; в SavePort добавлены readRaw() и reset(); контролы восстановления вынесены в шапку вне #app; копия скачивает лежащую в хранилище запись; сброс требует второго подтверждающего клика. src/core не менялся.",
+   "regression": "tests/recovery_e2e.py — 8 сценариев; полный прогон 65 PASS exit 0. Негативные контроли: N1 подмена копии валит R2; N2 один клик удаляет — валит R3; N3 контролы внутри #app — валит R5 (usable=[]); N4 ошибка видна, но запись затирается — валит R2, запись становится свежим профилем.",
+   "status": "REGRESSION_VERIFIED",
+   "evidence": "docs/visual-audit/review-5cf999a/OWNER_RU.md; tests/recovery_e2e.py; docs/workstreams/FR-24-explicit-recovery.md",
+   "revision": "5cf999a"
+  },
+  {
+   "id": "VIS-21",
+   "area": "feedback",
+   "severity": "medium",
+   "observed": "Под сообщением об отказе каркас игры рисовался в полную силу, поэтому мёртвый экран выглядел играбельным. При выбранном английском пять строк оставались русскими: «Уровень 1», «Заказ», «Выдать», «1 энергия» (дважды).",
+   "cause": "#app[inert] не имел визуальной обработки; эти пять узлов заполняет render(), который при падении boot не вызывается, а в разметке у них стоял русский литерал вместо ключа data-i18n.",
+   "change": "#app[inert] приглушён и обесцвечен, pointer-events отключены; контролы восстановления сохраняют полную непрозрачность; пять узлов получили data-i18n-фолбэк, переведённый в обоих каталогах.",
+   "regression": "Проверено на 5af5788: opacity 1.0 и filter none (N5), те же пять русских узлов при EN (N6). После правки — 0 кириллических видимых узлов при EN; здоровое EN не сломано (Level 1 / Tea for Mei / Serve · +12 / 1 energy).",
+   "status": "REGRESSION_VERIFIED",
+   "evidence": "docs/visual-audit/review-5cf999a/OWNER_RU.md; tests/recovery_e2e.py; docs/workstreams/FR-24-explicit-recovery.md",
+   "revision": "5cf999a"
   }
  ]
 }

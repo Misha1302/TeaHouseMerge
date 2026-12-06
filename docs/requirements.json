@@ -473,10 +473,10 @@
    "acceptance": "Given existing save, stale writer, corruption or quota, when write/reload, then committed state preserved, rejected changes not published, explicit recovery.",
    "product_status": "PLANNED",
    "spike_status": "PARTIAL",
-   "verification": "npm run test; npm run test:e2e",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-   "tested_revision": null,
+   "verification": "npm test; npm run test:e2e; tests/recovery_e2e.py",
+   "blocker": "Срез восстановления сделан и проверен (5cf999a): недоступное хранилище и нечитаемая запись дают разные сообщения, копия скачивает лежащую запись, сброс требует подтверждения, запись не перезаписывается, мёртвый экран приглушён и остаётся в выбранном языке; 8 сценариев, полный прогон 65 PASS. Открыто: export/restore для production, автоматический ремонт устаревшей записи, приёмка формулировок владельцем — поэтому product_status остаётся PLANNED.",
+   "evidence_locator": "docs/visual-audit/review-5cf999a/OWNER_RU.md; tests/recovery_e2e.py; docs/workstreams/FR-24-explicit-recovery.md",
+   "tested_revision": "5cf999a",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -1526,11 +1526,11 @@
    "dependencies": [],
    "deliverable": "Сохранение, reload, восстановление",
    "acceptance": "Given existing save, stale writer, corruption or quota, when write/reload, then committed state preserved, rejected changes not published, explicit recovery.",
-   "verification": "npm run test; npm run test:e2e",
-   "status": "PLANNED",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": null,
-   "tested_revision": null
+   "verification": "npm test; npm run test:e2e; tests/recovery_e2e.py",
+   "status": "PARTIAL",
+   "blocker": "Срез восстановления сделан и проверен (5cf999a): недоступное хранилище и нечитаемая запись дают разные сообщения, копия скачивает лежащую запись, сброс требует подтверждения, запись не перезаписывается, мёртвый экран приглушён и остаётся в выбранном языке; 8 сценариев, полный прогон 65 PASS. Открыто: export/restore для production, автоматический ремонт устаревшей записи, приёмка формулировок владельцем — поэтому product_status остаётся PLANNED.",
+   "evidence_locator": "docs/visual-audit/review-5cf999a/OWNER_RU.md; tests/recovery_e2e.py; docs/workstreams/FR-24-explicit-recovery.md",
+   "tested_revision": "5cf999a"
   },
   {
    "id": "T-FR-25",

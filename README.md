@@ -18,6 +18,8 @@ Independent code-first 2D game project, targeted behavioral equivalence to Merge
 
 [Чайная: своя подсказка вместо реплики-условия на ba38891](docs/visual-audit/review-ba38891/OWNER_RU.md).
 
+[Повреждённое сохранение: тупик стал выходом на 5cf999a](docs/visual-audit/review-5cf999a/OWNER_RU.md).
+
 ## Run locally
 
 Use Node 22.16.0 (see `.nvmrc`). TypeScript and renderer dependencies are pinned in the npm lockfile.
