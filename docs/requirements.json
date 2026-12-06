@@ -38,10 +38,10 @@
    "acceptance": "Given новый профиль, when выполнить первый цикл с одним перерывом, then игрок видит только актуальную подсказку и получает каждую награду один раз.",
    "product_status": "PLANNED",
    "spike_status": "PLANNED",
-   "verification": "PLANNED: scenario in acceptance",
-   "blocker": "reference/implementation/owner approval as applicable",
-   "evidence_locator": null,
-   "tested_revision": null,
+   "verification": "npm test; npm run test:e2e; tests/first_cycle_e2e.py",
+   "blocker": "Подсказки на обоих экранах сделаны и проверены (ba38891): в чайной своя строка, причина блокировки ремонта отдельной строкой, история снова несёт только историю; 4 сценария, полный прогон 57 PASS. Открыто: приёмка формулировок владельцем и полная room graph (FR-02 сам откладывает её на потом), поэтому product_status остаётся PLANNED.",
+   "evidence_locator": "docs/visual-audit/review-ba38891/OWNER_RU.md; tests/first_cycle_e2e.py; docs/workstreams/FR-02-first-cycle-tutorial.md",
+   "tested_revision": "ba38891",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -1113,11 +1113,11 @@
    ],
    "deliverable": "Обучение первому циклу",
    "acceptance": "Given новый профиль, when выполнить первый цикл с одним перерывом, then игрок видит только актуальную подсказку и получает каждую награду один раз.",
-   "verification": "PLANNED: scenario in acceptance",
-   "status": "PLANNED",
-   "blocker": "reference/implementation/owner approval as applicable",
-   "evidence_locator": null,
-   "tested_revision": null
+   "verification": "npm test; npm run test:e2e; tests/first_cycle_e2e.py",
+   "status": "PARTIAL",
+   "blocker": "Подсказки на обоих экранах сделаны и проверены (ba38891): в чайной своя строка, причина блокировки ремонта отдельной строкой, история снова несёт только историю; 4 сценария, полный прогон 57 PASS. Открыто: приёмка формулировок владельцем и полная room graph (FR-02 сам откладывает её на потом), поэтому product_status остаётся PLANNED.",
+   "evidence_locator": "docs/visual-audit/review-ba38891/OWNER_RU.md; tests/first_cycle_e2e.py; docs/workstreams/FR-02-first-cycle-tutorial.md",
+   "tested_revision": "ba38891"
   },
   {
    "id": "T-FR-03",

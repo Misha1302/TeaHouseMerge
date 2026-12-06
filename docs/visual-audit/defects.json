@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "candidateRevision": "PENDING",
+ "candidateRevision": "ba38891",
  "baselineRevision": "c5461ef43abb90022e197be24997cba5528d6c1b",
  "defects": [
   {
@@ -206,7 +206,19 @@
    "regression": "Измерено скриптом по dist/content/campaign.js: для каждого из 9 заказов проверено, хватает ли предметов в initial. Заказ 1 — нет (нужен merge leaf+leaf), 2 и 3 — да, 4-9 — нет. Живая игра: после выдачи заказа №1 кнопка «Выдать · +18» активна без действий.",
    "status": "OBSERVED_NOT_FIXED",
    "evidence": "docs/workstreams/FR-02-first-cycle-tutorial.md; src/content/campaign.ts:59-66",
-   "revision": "PENDING"
+   "revision": "ba38891"
+  },
+  {
+   "id": "VIS-19",
+   "area": "feedback",
+   "severity": "high",
+   "observed": "На экране чайной игрок не видел ни одной подсказки: #hint находился внутри #board-view, а view(room) скрывает весь этот блок. Заблокированный ремонт объяснялся репликой в блоке истории — «Выполните 3 заказа, чтобы продолжить.» произносил портрет Мэй, то есть персонаж вместо истории сообщал условие серой кнопки.",
+   "cause": "view(room) (src/presentation/main.ts:65-70) прячет #board-view целиком вместе с #hint; условие блокировки писалось в #dialogue, а не в строку состояния действия.",
+   "change": "#room-hint добавлен в #room-view со своими строками (ждём заказ / ремонт доступен / идёт разговор / чайная восстановлена); #repair-state несёт причину блокировки; #story скрывается, когда истории нет; ui.repairNeed переформулирован на «обновить чайную»; мёртвые ui.repairReady и ui.teaHouseOpen удалены. Ядро и схема сохранения не менялись.",
+   "regression": "tests/first_cycle_e2e.py — 4 сценария; полный прогон 57 PASS exit 0. Негативные контроли: ada7978 валит F1 «the room shows no hint at all»; мутация «подсказка чайной снова зовёт в чайную» валит F2; мутация «условие возвращается под портрет» валит F3. Кадры в docs/visual-audit/review-ba38891/, 8 файлов, sha256 сверены.",
+   "status": "REGRESSION_VERIFIED",
+   "evidence": "docs/visual-audit/review-ba38891/OWNER_RU.md; tests/first_cycle_e2e.py; docs/workstreams/FR-02-first-cycle-tutorial.md",
+   "revision": "ba38891"
   }
  ]
 }

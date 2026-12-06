@@ -1,0 +1,133 @@
+{
+ "revision": "ba38891",
+ "codeCommit": "ba38891",
+ "note": "FR-02: each screen carries a hint for that screen; a blocked repair is a state line, not a line spoken by a portrait.",
+ "screens": [
+  {
+   "file": "room-320x740-text150-en-repairable.png",
+   "sha256": "06915d0a66cdc39024e9b65167ae3814506971588bc08326aebb0164e3742c10",
+   "bytes": 228602,
+   "pixels": [
+    320,
+    770
+   ]
+  },
+  {
+   "file": "room-320x740-text150-en-waiting.png",
+   "sha256": "43847f5d2789232b8e26e92fde9a6849c716d8d4ee156c6ed69fe401e3ad28d6",
+   "bytes": 227126,
+   "pixels": [
+    320,
+    780
+   ]
+  },
+  {
+   "file": "room-320x740-text150-ru-repairable.png",
+   "sha256": "5a7b93a20cc9ebc31ee48d01eecc5d2a8caed90099f3c7ae6ca3e825e1491083",
+   "bytes": 229944,
+   "pixels": [
+    320,
+    801
+   ]
+  },
+  {
+   "file": "room-320x740-text150-ru-waiting.png",
+   "sha256": "7e1b94933e2a8e225584ede6d80654fbb59378b033106540867df9f91fc928ac",
+   "bytes": 230963,
+   "pixels": [
+    320,
+    830
+   ]
+  },
+  {
+   "file": "room-390x844-en-repairable.png",
+   "sha256": "b6b79765fa82401667239c5165b9aa80e1327214565a2454a8276286e1f980ae",
+   "bytes": 373273,
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "room-390x844-en-waiting.png",
+   "sha256": "0ec8c19f40168ca8f372765588d357b337bba74fa340509c769c9ad174f0a5f0",
+   "bytes": 348243,
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "room-390x844-ru-repairable.png",
+   "sha256": "0d7f67d5ba17ed12adc714d12ace2f1395993028205d824304b7fc29448fb1f5",
+   "bytes": 374300,
+   "pixels": [
+    390,
+    844
+   ]
+  },
+  {
+   "file": "room-390x844-ru-waiting.png",
+   "sha256": "d08ddc2832edc7a7482e412d563962c387acffef0e4c61019da54d7eaa2a104d",
+   "bytes": 349931,
+   "pixels": [
+    390,
+    844
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "name": "unit",
+   "command": "npm test",
+   "observed": "PASS",
+   "detail": "64/64"
+  },
+  {
+   "name": "e2e",
+   "command": "npm run test:e2e",
+   "observed": "PASS",
+   "detail": "57 PASS, exit 0 (47 base + 6 FR-12 + 4 FR-02)"
+  },
+  {
+   "name": "typecheck",
+   "command": "npm run typecheck",
+   "observed": "PASS",
+   "detail": "no errors"
+  },
+  {
+   "name": "fitness",
+   "command": "npm run lint",
+   "observed": "PASS",
+   "detail": "Fitness OK (23 modules)"
+  },
+  {
+   "name": "plurals",
+   "command": "node plural probe",
+   "observed": "PASS",
+   "detail": "1 заказ / 2 заказа / 5 заказов / 21 заказ; EN 1 order / 3 orders"
+  },
+  {
+   "name": "width 320x1.5 and 390",
+   "command": "bounding box probe",
+   "observed": "PASS",
+   "detail": "scrollWidth 320 and 390 in RU and EN; no overlap"
+  }
+ ],
+ "notRun": [
+  "owner acceptance of the wording for the room hint and the repair state line",
+  "physical device / APK for this revision (Chromium/Playwright on loopback only)",
+  "full room graph: FR-02 says the room graph comes later, this slice only has one repair per stage",
+  "free orders from the starting board (VIS-18): AUTHOR_DECISION, deliberately not changed"
+ ],
+ "defects": [
+  {
+   "id": "VIS-19",
+   "status": "FIXED_IN_THIS_REVISION",
+   "observed": "On the tea house screen the player had no hint at all: #hint lived inside #board-view, which the room hides. The blocked repair was explained by the story paragraph under a portrait, so the host appeared to say 'Serve 3 orders to continue'.",
+   "cause": "view(room) hides the whole #board-view including #hint; the repair precondition was written into #dialogue instead of a state line.",
+   "change": "#room-hint on the room screen; #repair-state for the precondition; #story hidden when there is no story.",
+   "negativeControl": "ada7978 without the change fails with 'F1 the room shows no hint at all'; mutation that sends the room hint back to the tea house fails F2; mutation that puts the condition back under the portrait fails F3."
+  }
+ ]
+}

@@ -16,6 +16,8 @@ Independent code-first 2D game project, targeted behavioral equivalence to Merge
 
 [Энергия: причина отказа и время восстановления на 4e24950](docs/visual-audit/review-4e24950/OWNER_RU.md).
 
+[Чайная: своя подсказка вместо реплики-условия на ba38891](docs/visual-audit/review-ba38891/OWNER_RU.md).
+
 ## Run locally
 
 Use Node 22.16.0 (see `.nvmrc`). TypeScript and renderer dependencies are pinned in the npm lockfile.
