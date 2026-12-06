@@ -134,6 +134,31 @@
    "status": "REGRESSION_VERIFIED",
    "evidence": "docs/visual-audit/review-ecd03fe/settings-320x150-BEFORE-defect.png; docs/visual-audit/review-ecd03fe/settings-320x150-AFTER-fix.png",
    "revision": "ecd03fe"
+  },
+  {
+   "id": "VIS-13",
+   "area": "input-reliability",
+   "severity": "high",
+   "observed": "Активация клетки (клик или Enter), пришедшая пока предыдущий коммит ещё пишется в IndexedDB, молча отбрасывалась: клетка не выделялась, сообщение не появлялось, #order оставался disabled. На медленном устройстве/диске (CI-раннер) игрок теряет первое быстрое нажатие.",
+   "cause": "choose() в src/presentation/main.ts начинался с `if (session.busy || recovery) return;`. Session держит #busy на всё время записи (src/platform/session.ts:11-20), окно = один round-trip IndexedDB. CI попал в это окно и test:e2e упал на settings_e2e.py:112 на d91725b.",
+   "change": "Добавлена ограниченная очередь намерений (queuedChoices, максимум 8) в презентационном слое: активация в окне коммита ставится в очередь и применяется после его завершения (flushChoices в конце dispatch). При recovery очередь сбрасывается. Ядро, State, reduce и CAS не изменены.",
+   "regression": "tests/input_during_commit_e2e.py: генерирует и активирует две клетки в одном JS-такте -> слияние применяется, #order enabled, ровно одна чашка, energy 59; вторая проверка: 20 активаций в такте -> 8 предметов, без дублей и ошибок. Негативный контроль: на d91725b без фикса тест падает с \"Actual value: disabled\".",
+   "status": "REGRESSION_VERIFIED",
+   "evidence": "tests/input_during_commit_e2e.py; CI failure на d91725b job 145994721957; docs/workstreams/VIS-13-input-during-commit.md",
+   "revision": "814f15a",
+   "notFixed": "Тот же молчаливый выход при session.busy остаётся в pointerdown (drag, main.ts:579), выборе украшения (:682) и переносе в кладовую (:710) — зафиксировано как NOT_RUN с обоснованием в docs/workstreams/VIS-13-input-during-commit.md"
+  },
+  {
+   "id": "VIS-14",
+   "area": "test-reliability",
+   "severity": "high",
+   "observed": "tests/settings_e2e.py:motion_choice читал document.getAnimations() сразу после click(\"#generate\"), до завершения асинхронного коммита. В CI это дало ложное падение на строке 174. Опаснее: строка 184-185 проверяла ОТСУТСТВИЕ анимации при reduced motion и проходила тривиально, если коммит не успевал — ложный зелёный, не доказывающий подавление.",
+   "cause": "Тест полагался на то, что коммит (IndexedDB round trip) успеет до чтения анимаций. Приложение вызывает animateCommitted только после commit (main.ts:459-461), поэтому проверка состояния анимации сразу после click() гоняется с записью.",
+   "change": "Добавлен рекордер window.__anims (обёртка Element.prototype.animate, лог в queueMicrotask). Тест ждёт видимое следствие коммита (expect(#energy).not_to_have_text(start)) и затем читает лог. Утверждение \"эффекта не было\" теперь опирается на лог, а не на отсутствие анимации. Механизм совпадает с уже принятым в tests/feedback_e2e.py:26-31.",
+   "regression": "Контроль на обе стороны в одном запуске: reduced_motion=no-preference -> [\"tea-feedback:spawn\",\"tea-feedback:hud\"]; reduced_motion=reduce -> [] при состоявшемся коммите. Полный прогон: 41 PASS, exit 0.",
+   "status": "REGRESSION_VERIFIED",
+   "evidence": "tests/settings_e2e.py (ANIMATE_LOG, motion_choice); CI failure job 146000814787; docs/workstreams/VIS-14-test-raced-commit.md",
+   "revision": "PENDING"
   }
  ]
 }

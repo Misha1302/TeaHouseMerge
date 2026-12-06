@@ -33,6 +33,23 @@ INSTRUMENT = """
 })();
 """
 
+# Records every animation the page starts, so a 240 ms effect cannot be missed or faked by
+# checking at the wrong moment: the test reads the log, not the transient live state.
+ANIMATE_LOG = """
+(() => {
+  const log = [];
+  window.__anims = log;
+  const real = Element.prototype.animate;
+  Element.prototype.animate = function (frames, options) {
+    const animation = real.call(this, frames, options);
+    const id = { current: '' };
+    // The id is assigned by the caller right after animate() returns.
+    queueMicrotask(() => { if (animation.id) log.push(animation.id); });
+    return animation;
+  };
+})();
+"""
+
 
 def read_store(page, database, store, key="main"):
     return page.evaluate(
@@ -165,13 +182,17 @@ def motion_choice(browser, url):
     errors = []
     context.on("page", lambda p: p.on("pageerror", lambda e: errors.append(str(e))))
     page = context.new_page()
+    page.add_init_script(ANIMATE_LOG)
     try:
         page.goto(url)
         expect(page.locator("#app")).not_to_have_attribute("inert", "")
         expect(page.locator("html")).to_have_attribute("data-motion", "full")
-        # Feed forward: a commit animates while motion is full.
+        # Feed forward: a commit animates while motion is full. The commit is an IndexedDB
+        # round trip, so wait for its visible effect before reading the animation log.
+        start = page.locator("#energy").inner_text()
         page.locator("#generate").click()
-        assert page.evaluate("() => document.getAnimations().some(a => a.id === 'tea-feedback:spawn')")
+        expect(page.locator("#energy")).not_to_have_text(start)
+        page.wait_for_function("() => window.__anims.includes('tea-feedback:spawn')")
         # The player forces reduction from the panel, using a real control.
         panel_open(page)
         expect(page.locator("#settings-motion")).to_have_attribute("aria-pressed", "false")
@@ -180,9 +201,14 @@ def motion_choice(browser, url):
         expect(page.locator("#settings-motion")).to_have_text("Включено")
         expect(page.locator("html")).to_have_attribute("data-motion", "reduce")
         page.locator("#settings-close").click()
+        # Feed-forward proof: the second commit really happened, and it started no spawn effect.
+        before = len(page.evaluate("() => window.__anims"))
+        second = page.locator("#energy").inner_text()
         page.locator("#generate").click()
+        expect(page.locator("#energy")).not_to_have_text(second)
         page.wait_for_timeout(120)
-        assert not page.evaluate("() => document.getAnimations().some(a => a.id === 'tea-feedback:spawn')")
+        after = page.evaluate("() => window.__anims")
+        assert 'tea-feedback:spawn' not in after[before:], after[before:]
         transition = page.evaluate("() => getComputedStyle(document.querySelector('.xp-track i')).transitionDuration")
         seconds = float(transition.removesuffix('s').replace('ms', 'e-3')) if transition.endswith('s') else 1
         assert seconds < 0.01, transition
