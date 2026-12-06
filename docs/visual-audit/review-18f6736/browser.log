@@ -1,0 +1,64 @@
+npm warn Unknown global config "python". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> teahouse-merge@0.1.0 test:e2e
+> npm run build && python3 tests/e2e.py && python3 tests/campaign_e2e.py && python3 tests/guest_e2e.py
+
+npm warn Unknown env config "python". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown global config "python". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> teahouse-merge@0.1.0 build
+> node scripts/build.mjs
+
+Version 5.8.3
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 772 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/renderer.html                                    0.45 kB │ gzip:   0.32 kB
+dist/assets/renderer-Bzc24mxl.css                     3.25 kB │ gzip:   1.36 kB
+dist/assets/webworkerAll-5NVRMvqP.js                  0.05 kB │ gzip:   0.06 kB
+dist/assets/getTextureBatchBindGroup-BbS-lS2Z.js      0.37 kB │ gzip:   0.28 kB
+dist/assets/dom-DHpFROgI.js                           0.65 kB │ gzip:   0.42 kB
+dist/assets/canvasUtils-CcqfkSQn.js                   5.85 kB │ gzip:   1.94 kB
+dist/assets/getTexelRangeRects-OMc51Eac.js           11.43 kB │ gzip:   3.00 kB
+dist/assets/init-B6vhNXNz.js                         15.76 kB │ gzip:   4.88 kB
+dist/assets/Geometry-BQBgFD8q.js                     27.40 kB │ gzip:   8.97 kB
+dist/assets/browserAll-BNqAxLCJ.js                   43.50 kB │ gzip:  11.31 kB
+dist/assets/WebGPURenderer-DVETrq5X.js               60.68 kB │ gzip:  17.27 kB
+dist/assets/RenderTargetSystem-BHMFzgIe.js           73.66 kB │ gzip:  20.72 kB
+dist/assets/WebGLRenderer-Cow6gFJi.js                75.93 kB │ gzip:  20.65 kB
+dist/assets/CanvasRenderer-CAhKydcb.js               89.19 kB │ gzip:  28.38 kB
+dist/assets/pixi-Cq9GKr7R.js                        125.46 kB │ gzip:  38.84 kB
+dist/assets/renderer-CtimAFH6.js                    217.24 kB │ gzip:  69.89 kB
+dist/assets/phaser-DGAvpo2Q.js                    1,368.00 kB │ gzip: 357.36 kB
+
+✓ built in 1.39s
+Testing http://127.0.0.1:42709
+Chromium 143.0.7499.4 (Playwright managed)
+PASS 360x800 mouse first order and reload
+PASS 390x844 touch first order and reload
+PASS 430x932 mouse first order and reload
+PASS 768x1024 mouse first order and reload
+PASS multi-tab CAS and explicit recovery
+PASS overlapping actions deducted energy once
+PASS keyboard selection, Escape, invalid drag and merge
+PASS real IndexedDB v0 migration preserved completed order
+PASS corrupt IndexedDB progress blocked without overwrite
+PASS exact energy deadline and reload recovery without duplicate credit
+Testing http://127.0.0.1:39297
+PASS campaign 320x740 merge, two orders, repair, dialogue, unlock, both generators, reload
+PASS campaign 360x800 merge, two orders, repair, dialogue, unlock, both generators, reload
+PASS campaign 390x844 merge, two orders, repair, dialogue, unlock, both generators, reload
+PASS campaign 430x932 merge, two orders, repair, dialogue, unlock, both generators, reload
+PASS campaign 768x1024 merge, two orders, repair, dialogue, unlock, both generators, reload
+PASS album full discovery and both claims exactly once across reload
+PASS full campaign via real UI: all nine orders, three repairs, final balance 190, all cells unlocked, reload
+PASS pantry: persisted ID transfer, recall after reload, real garden-1 migration, independent discard cancel/confirm, duplicate-ID recovery
+PASS decor 390x844: unlock, choice, cancel, free persistence, reload, removal
+Testing http://127.0.0.1:44643
+PASS new client Мэй: reason, refusal, one reward, reaction, next guest Хан
+PASS new client Мэй: reason, refusal, one reward, reaction, next guest Хан
+PASS played six-order save relabelled as garden-3 reopens on garden-4 with progress intact
+PASS added clients Юнь and Бо: own requests, restart mid-request, returning continuation
+PASS 320 px and enlarged text: guest speech spans 94% of the panel with no horizontal overflow

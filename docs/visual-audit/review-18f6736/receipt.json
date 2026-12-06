@@ -1,0 +1,181 @@
+{
+  "revision": "18f67360599e0f0632b1849480b0cfc89277698a",
+  "package": "docs/visual-audit/review-18f6736",
+  "revisionCheckedOut": "18f67360599e0f0632b1849480b0cfc89277698a",
+  "treeState": "clean at packaging time (evidence/ is gitignored)",
+  "provenance": {
+    "producer": "tests/guest_e2e.py (first_client, added_clients, narrow_text) writing to evidence/ via tests/e2e.py OUT",
+    "frames": "10 PNG copied byte-for-byte from evidence/, no re-render, no substitution",
+    "runWindow": "2026-12-06 06:49:40 - 06:51:30 +0300 (mtimes of the copied PNG and the webm)",
+    "logCaveat": "evidence/browser.log and evidence/receipt.json were written 06:45:27-06:45:28 by the previous full run. The PNG/webm batch in this package comes from a later re-run of the same suite on the same clean tree; no file under src/, tests/, docs/ or scripts/ changed between 06:45:30 and packaging (checked with find -newermt). Both runs are on 18f6736. The stdout log of the frame-producing run itself was not captured."
+  },
+  "screens": [
+    {
+      "file": "guests-yun-request.png",
+      "sha256": "05e2fc103865467c6848ef4355bacb59e3f81f689ff36958625830fcd2c0cec2",
+      "bytes": 298163,
+      "pixels": [
+        390,
+        856
+      ],
+      "source": "evidence/guests-yun-request.png",
+      "sourceSha256": "05e2fc103865467c6848ef4355bacb59e3f81f689ff36958625830fcd2c0cec2",
+      "identicalToSource": true
+    },
+    {
+      "file": "guests-yun-reaction.png",
+      "sha256": "db5ce9fc2678b9834a98ea782bf61ff5dff2915178bd5c13f8355996899bb515",
+      "bytes": 309193,
+      "pixels": [
+        390,
+        939
+      ],
+      "source": "evidence/guests-yun-reaction.png",
+      "sourceSha256": "db5ce9fc2678b9834a98ea782bf61ff5dff2915178bd5c13f8355996899bb515",
+      "identicalToSource": true
+    },
+    {
+      "file": "guests-bo-request.png",
+      "sha256": "db5ce9fc2678b9834a98ea782bf61ff5dff2915178bd5c13f8355996899bb515",
+      "bytes": 309193,
+      "pixels": [
+        390,
+        939
+      ],
+      "source": "evidence/guests-bo-request.png",
+      "sourceSha256": "db5ce9fc2678b9834a98ea782bf61ff5dff2915178bd5c13f8355996899bb515",
+      "identicalToSource": true
+    },
+    {
+      "file": "guests-yun-return.png",
+      "sha256": "a5527c9a34f8b89ea30b7e80e3371a0d343aab667382a0a27e978efd168b084e",
+      "bytes": 312288,
+      "pixels": [
+        390,
+        939
+      ],
+      "source": "evidence/guests-yun-return.png",
+      "sourceSha256": "a5527c9a34f8b89ea30b7e80e3371a0d343aab667382a0a27e978efd168b084e",
+      "identicalToSource": true
+    },
+    {
+      "file": "guests-chapter-complete.png",
+      "sha256": "a8cb177eec41ff443256366c49dd2038fc0dc5d900a3378c787448b619ac1958",
+      "bytes": 304345,
+      "pixels": [
+        390,
+        911
+      ],
+      "source": "evidence/guests-chapter-complete.png",
+      "sourceSha256": "a8cb177eec41ff443256366c49dd2038fc0dc5d900a3378c787448b619ac1958",
+      "identicalToSource": true
+    },
+    {
+      "file": "guests-320-normal.png",
+      "sha256": "3641bb9a8965c70ad7e8abd45f995eac799dbb7fe843efd984d2bee608bdea16",
+      "bytes": 224455,
+      "pixels": [
+        320,
+        750
+      ],
+      "source": "evidence/guests-320-normal.png",
+      "sourceSha256": "3641bb9a8965c70ad7e8abd45f995eac799dbb7fe843efd984d2bee608bdea16",
+      "identicalToSource": true
+    },
+    {
+      "file": "guests-320-text150.png",
+      "sha256": "b9728abba7a540023cf5b2c3c4afb76b691c9f024182b52f648987a7f86d7c08",
+      "bytes": 233423,
+      "pixels": [
+        320,
+        877
+      ],
+      "source": "evidence/guests-320-text150.png",
+      "sourceSha256": "b9728abba7a540023cf5b2c3c4afb76b691c9f024182b52f648987a7f86d7c08",
+      "identicalToSource": true
+    },
+    {
+      "file": "guests-may-request-390-touch.png",
+      "sha256": "dafd0dfda5d37004489a13cd39a347f1d9192c95d0c9ca20ce5a2fe9c5a197ac",
+      "bytes": 314620,
+      "pixels": [
+        390,
+        845
+      ],
+      "source": "evidence/guests-may-request-390-touch.png",
+      "sourceSha256": "dafd0dfda5d37004489a13cd39a347f1d9192c95d0c9ca20ce5a2fe9c5a197ac",
+      "identicalToSource": true
+    },
+    {
+      "file": "guests-may-reaction-390-touch.png",
+      "sha256": "32afb8e1c051e4541752cbaa7e47c64255d5a29faaa3aa5fe833d5e961ddfd6c",
+      "bytes": 320257,
+      "pixels": [
+        390,
+        928
+      ],
+      "source": "evidence/guests-may-reaction-390-touch.png",
+      "sourceSha256": "32afb8e1c051e4541752cbaa7e47c64255d5a29faaa3aa5fe833d5e961ddfd6c",
+      "identicalToSource": true
+    },
+    {
+      "file": "guests-han-request-1024-mouse.png",
+      "sha256": "cbceec30dba37643a62fe4c297137a5972d954ab6de92fc14d5b56445d5ed840",
+      "bytes": 871483,
+      "pixels": [
+        1024,
+        978
+      ],
+      "source": "evidence/guests-han-request-1024-mouse.png",
+      "sourceSha256": "cbceec30dba37643a62fe4c297137a5972d954ab6de92fc14d5b56445d5ed840",
+      "identicalToSource": true
+    }
+  ],
+  "byteIdenticalPairs": {
+    "db5ce9fc2678b9834a98ea782bf61ff5dff2915178bd5c13f8355996899bb515": [
+      "guests-yun-reaction.png",
+      "guests-bo-request.png"
+    ]
+  },
+  "byteIdenticalPairsNote": "Identical bytes are expected, not a copy error: the reaction plaque and the next guest's request are painted in the same frame and no DOM change happens between the two screenshot calls, so full_page captures are pixel-equal.",
+  "video": {
+    "file": "guests-old-save.webm",
+    "source": "evidence/campaign-video/d81e6378513cfe638997d13fec4ee45f.webm",
+    "sourceSha256": "ce8cb8d484533a919f613e67c666ebdb564c35287ad0572396a94bd88eeac3a6",
+    "sha256": "ce8cb8d484533a919f613e67c666ebdb564c35287ad0572396a94bd88eeac3a6",
+    "bytes": 2825163,
+    "container": "matroska,webm",
+    "codec": "vp8",
+    "width": 390,
+    "height": 844,
+    "fps": "25/1",
+    "frames": 794,
+    "durationSeconds": 31.76,
+    "scenario": "added_clients(): played six-order save relabelled garden-3, reload to garden-4, Юнь request, Бо request, restart mid-request, Бо served, Юнь returns with the promised request, chapter complete",
+    "identification": [
+      "Only record_video=True call inside added_clients() (tests/guest_e2e.py:213). first_client, to_chapter_end and narrow_text open their own contexts; to_chapter_end and narrow_text do not record at all, so every other webm in evidence/campaign-video belongs to a different function.",
+      "Geometry 390x844 matches added_clients()'s game(browser, 390, 844, True, virtual_timers=True).",
+      "Duration 31.76 s (794 frames at 25 fps) fits a six-order playthrough plus three new requests; the other 390x844 recordings finished in the same minute are 2.68-13.48 s.",
+      "Decisive temporal containment: the recording window (mtime minus duration) is 06:50:57.350-06:51:29.110. All five screenshots added_clients() takes fall inside it - guests-yun-request 06:51:20.600, guests-yun-reaction 06:51:22.039, guests-bo-request 06:51:22.335, guests-yun-return 06:51:26.385, guests-chapter-complete 06:51:28.758. The earlier take of the same scenario, 08995da6a1096d0fa9037f629ac316dd.webm, spans 06:44:54.596-06:45:26.356 and contains none of them, so it was not used.",
+      "Content anchors, read off extracted frames: 0.04 s the app skeleton; 2.0 s 'Восстановление 1/3 · Старая чайная' with 60 energy / 0 coins (start of the six-order playthrough); 6.0 s order 4/9 'Встреча друзей' with 6 coins; 18.0 s order 5/9 'Праздник у окна' with 42 coins; 22.6 s Юнь 'Настой для путников' 7/9 with 62 coins, i.e. after the garden-3 relabel and reload; 25.0 s Бо 'Партия для лодочников' 8/9 and the mid-request reload; 29.0 s Юнь 'Обещанный сбор' 9/9 after Бо's reaction; 30.5 s 'Все заказы выполнены' 9/9.",
+      "Weaker signals, stated as such: single-frame comparison against the PNGs is not decisive, because the two videos are visually near-identical takes. Both reach the chapter-complete screen at mean abs diff 2.84-2.86/255 versus guests-chapter-complete.png, and the mtime-to-video-time offset drifts by up to ~0.9 s because Playwright drops frames. Identification rests on the containment test and on frames read by content."
+    ],
+    "identificationNote": "The PNG and the video frame are not pixel-equal comparisons: full_page screenshots are taller than the 844 px video frame and were compared on the common top 844 rows only."
+  },
+  "checks": [
+    {
+      "id": "browser-log",
+      "file": "browser.log",
+      "sha256": "6080a4e24d31414c5b49b9d9a44630a2b6f30de0530cb3d3a568d6e9d411159e",
+      "bytes": 4143,
+      "matchesEvidence": true,
+      "note": "Full test:e2e log from the 06:43-06:45 run on the same revision; contains the PASS lines for both new guests and for 320 px enlarged text."
+    }
+  ],
+  "notRun": [
+    "VIS-11 raster portraits for Юнь and Бо (temporary vector placeholders remain)",
+    "PF-01 two comparable art variants on one frame plus a blind independent reviewer",
+    "physical device / APK run for this revision",
+    "owner acceptance of the visual direction"
+  ]
+}
