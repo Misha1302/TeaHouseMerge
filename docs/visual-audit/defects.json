@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "candidateRevision": "28e34826f4d01c6fd61230365169c2e8e0048e78",
+ "candidateRevision": "092ce9e",
  "baselineRevision": "c5461ef43abb90022e197be24997cba5528d6c1b",
  "defects": [
   {
@@ -159,6 +159,30 @@
    "status": "REGRESSION_VERIFIED",
    "evidence": "tests/settings_e2e.py (ANIMATE_LOG, motion_choice); CI failure job 146000814787; docs/workstreams/VIS-14-test-raced-commit.md",
    "revision": "9a7b3f8"
+  },
+  {
+   "id": "VIS-15",
+   "area": "layout",
+   "severity": "high",
+   "observed": "Русский язык, 320 px, текст ×1.5: три подписи нижней навигации не влезали в строку, документ растягивался до 365 px, третья подпись уходила за пределы экрана.",
+   "cause": "nav был non-wrapping flex-строкой; три кнопки с flex:1 сохраняли intrinsic min-width, строка не могла сжаться и страница расширялась.",
+   "change": "nav{flex-wrap:wrap}. Размеры кнопок не тронуты: при обычных размерах ширина побайтно совпадает с предыдущей ревизией (92/92/101 px при 320, 115/115/124 px при 390), вторая строка появляется только когда подписи физически не влезают.",
+   "regression": "scrollWidth = 320 в RU и EN при 320×740 ×1.5, обрезанных подписей 0; негативный контроль — принудительный nav{flex-wrap:nowrap} на той же сборке даёт 365 px.",
+   "status": "REGRESSION_VERIFIED",
+   "evidence": "style.css (nav{flex-wrap:wrap}); tests/localization_e2e.py:narrow_both; docs/visual-audit/review-9ba1901/receipt.json",
+   "revision": "9ba1901"
+  },
+  {
+   "id": "VIS-16",
+   "area": "layout",
+   "severity": "low",
+   "observed": "При 320 px и ×1.5 подписи 'Чайный стол' / 'Tea table' / 'Tea house' переносятся внутри кнопки, из-за чего эти кнопки 52 px вместо 44 px.",
+   "cause": "Подписям разрешён перенос внутри кнопки вместо переполнения — это держит документ на 320 px и никогда не обрезает текст. Запрет переноса — ровно VIS-15 (документ 365 px).",
+   "change": "Не исправлялось сознательно: принятый компромисс между переполнением документа и ростом кнопки на 8 px. Текст не обрезан, горизонтального переполнения нет.",
+   "regression": "Замерено лично: RU #tab-board 145×52, #tab-room 145×44; EN #tab-board 88×52, #tab-room 95×52; scrollWidth 320 в обоих языках.",
+   "status": "OBSERVED_NOT_FIXED",
+   "evidence": "tests/localization_e2e.py:narrow_both (сохраняет компромисс под проверкой); docs/visual-audit/review-9ba1901/OWNER_RU.md",
+   "revision": "9ba1901"
   }
  ]
 }
