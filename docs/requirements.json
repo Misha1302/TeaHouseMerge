@@ -115,10 +115,10 @@
    "acceptance": "Given charge and free cell, when generate, then ровно один валидный item, точные расходы; при full/zero/cooldown состояние unchanged; replay по seed/clock равен.",
    "product_status": "PLANNED",
    "spike_status": "PARTIAL",
-   "verification": "npm run test; npm run test:e2e",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-   "tested_revision": null,
+   "verification": "npm test; npm run test:e2e; tests/generators.test.mjs",
+   "blocker": "Реализованная половина закреплена на 39999cf: ровно один предмет за действие с точной ценой и записанным RNG-броском, отказ FULL/ENERGY возвращает тот же снимок без траты RNG, одинаковый seed даёт одинаковый предмет, веса реально решают исход (негативный контроль M2 ловит игнорирование весов). npm test 67/67, e2e 68 PASS. НЕ реализовано и не выдумывается: «заряд» генератора и «cooldown» (в src/ нет ни charge, ни cooldown; энергия с интервалом — другой счётчик); условия открытия, веса и multipliers ждут R03/R04 (source O11/UNKNOWN). Поэтому product_status остаётся PLANNED.",
+   "evidence_locator": "tests/generators.test.mjs; docs/workstreams/FR-06-generators-rng.md",
+   "tested_revision": "39999cf",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -1186,11 +1186,11 @@
    ],
    "deliverable": "Генераторы и RNG",
    "acceptance": "Given charge and free cell, when generate, then ровно один валидный item, точные расходы; при full/zero/cooldown состояние unchanged; replay по seed/clock равен.",
-   "verification": "npm run test; npm run test:e2e",
-   "status": "PLANNED",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": null,
-   "tested_revision": null
+   "verification": "npm test; npm run test:e2e; tests/generators.test.mjs",
+   "status": "PARTIAL",
+   "blocker": "Реализованная половина закреплена на 39999cf: ровно один предмет за действие с точной ценой и записанным RNG-броском, отказ FULL/ENERGY возвращает тот же снимок без траты RNG, одинаковый seed даёт одинаковый предмет, веса реально решают исход (негативный контроль M2 ловит игнорирование весов). npm test 67/67, e2e 68 PASS. НЕ реализовано и не выдумывается: «заряд» генератора и «cooldown» (в src/ нет ни charge, ни cooldown; энергия с интервалом — другой счётчик); условия открытия, веса и multipliers ждут R03/R04 (source O11/UNKNOWN). Поэтому product_status остаётся PLANNED.",
+   "evidence_locator": "tests/generators.test.mjs; docs/workstreams/FR-06-generators-rng.md",
+   "tested_revision": "39999cf"
   },
   {
    "id": "T-FR-07",

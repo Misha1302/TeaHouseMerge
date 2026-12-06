@@ -34,7 +34,7 @@
 | T-FR-03 | FR-03 | Поле и состояние клеток | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-04 | FR-04 | Объединение предметов | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-05 | FR-05 | Перенос, отмена и lock/unlock | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
-| T-FR-06 | FR-06 | Генераторы и RNG | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
+| T-FR-06 | FR-06 | Генераторы и RNG | PARTIAL | npm test; test:e2e; tests/generators.test.mjs; tested 39999cf (one item, exact cost, FULL/ENERGY refusal, seed repeat, real weights); generator charge/cooldown not implemented, R03/R04 params pending |
 | T-FR-07 | FR-07 | Цепочки и special items | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-08 | FR-08 | Инвентарь, удаление и переполнение | PARTIAL | Кладовая, ID и переполнение; прочие операции остаются открыты. |
 | T-FR-09 | FR-09 | Заказы: представление и eligibility | PARTIAL | Гость и его речь — данные заказа; имена и портреты проверяются валидатором контента. tests/guests.test.mjs; tests/guest_e2e.py. Прочие условия R05 и production-параметры открыты. |
