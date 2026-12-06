@@ -97,6 +97,40 @@ function recipeHint(s: State): string {
     const prior = Object.keys(d.items).find(k => d.items[k as keyof typeof d.items].next === missing);
     return prior ? tr.t('ui.recipeHint', { missing: title(missing), prior: title(prior) }) : '';
 }
+// FR-12: a maker the player cannot afford says why instead of silently refusing. It keeps the
+// `aria-disabled` semantics for assistive technology but stays clickable, so the click reaches
+// the reducer, which refuses with reason ENERGY and spends nothing.
+function setAffordable(button: HTMLButtonElement, unaffordable: boolean) {
+    button.toggleAttribute('data-unaffordable', unaffordable);
+    button.setAttribute('aria-disabled', String(unaffordable));
+    button.disabled = false;
+}
+// FR-12: the wait for the next unit is part of the balance, not a hidden timer. It is shown only
+// while something is actually refilling; at the cap there is nothing to wait for.
+// One display-only ticker shows the seconds; it never dispatches and never touches state.
+let refillTicker: number | undefined;
+function renderRefill(s: State) {
+    const note = el('energy-refill');
+    const deadline = s.deadline;
+    const waiting = s.energy < d.economy.cap && deadline !== null;
+    if (!waiting) {
+        note.hidden = true;
+        note.textContent = '';
+        if (refillTicker !== undefined) { window.clearInterval(refillTicker); refillTicker = undefined; }
+        return;
+    }
+    const seconds = () => Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    note.hidden = false;
+    note.textContent = tr.t('ui.energyRefill', { seconds: seconds() });
+    if (refillTicker === undefined) {
+        refillTicker = window.setInterval(() => {
+            if (!session) return;
+            const current = session.snapshot;
+            if (current.energy >= d.economy.cap || current.deadline === null) { render(); return; }
+            note.textContent = tr.t('ui.energyRefill', { seconds: Math.max(0, Math.ceil((current.deadline - Date.now()) / 1000)) });
+        }, 1000);
+    }
+}
 function render() {
     const s = session.snapshot, progress = s.progress!;
     if (selected && selected.revision !== s.revision) selected = null;
@@ -132,8 +166,12 @@ function render() {
         entry.setAttribute('aria-label', tr.t('ui.orderItemAria', { name: title(kind), state: tr.t(pos >= 0 ? 'ui.orderItemReady' : 'ui.orderItemNeed') }));
         needs.append(entry);
     }
-    gen.disabled = s.energy < d.generator.cost;
-    secondary.disabled = s.energy < d.campaign.secondary.cost;
+    // A maker the player cannot afford stays focusable and clickable on purpose: the click
+    // carries the commit that states the reason (FR-12). A natively disabled button cannot
+    // explain itself, and the core spends nothing on refusal.
+    setAffordable(gen, s.energy < d.generator.cost);
+    setAffordable(secondary, s.energy < d.campaign.secondary.cost);
+    renderRefill(s);
     el('generate-cost').textContent = tr.t('ui.energyCost', { n: d.generator.cost, energy: tr.count('ui.energy', d.generator.cost) });
     el('generate-secondary-cost').textContent = tr.t('ui.energyCost', { n: d.campaign.secondary.cost, energy: tr.count('ui.energy', d.campaign.secondary.cost) });
     grid.style.setProperty('--cols', String(d.cols));
@@ -186,10 +224,13 @@ function render() {
     renderPantry();
     renderCollection();
     const selectedKind = selected ? s.board[selected.cell]?.kind : undefined;
+    // A hint must not tell the player to press a maker that cannot work right now (FR-12).
+    const starved = s.energy < d.generator.cost && s.energy < d.campaign.secondary.cost;
     el('hint').textContent = selectedKind ? tr.t('ui.hintSelected', { name: title(selectedKind) })
         : unlocked ? tr.t('ui.hintRepair')
         : dialogue ? tr.t('ui.hintDialogue')
         : eligible ? tr.t('ui.hintOrder')
+        : starved ? tr.t('ui.hintNoEnergy')
         : tr.t('ui.hintMerge') + recipeHint(s);
     renderOrderNext();
     schedule();

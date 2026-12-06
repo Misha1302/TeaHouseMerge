@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "candidateRevision": "092ce9e",
+ "candidateRevision": "PENDING",
  "baselineRevision": "c5461ef43abb90022e197be24997cba5528d6c1b",
  "defects": [
   {
@@ -183,6 +183,18 @@
    "status": "OBSERVED_NOT_FIXED",
    "evidence": "tests/localization_e2e.py:narrow_both (сохраняет компромисс под проверкой); docs/visual-audit/review-9ba1901/OWNER_RU.md",
    "revision": "9ba1901"
+  },
+  {
+   "id": "VIS-17",
+   "area": "feedback",
+   "severity": "high",
+   "observed": "При нуле энергии игрок видел только выключенную кнопку «Собрать чай»: #message пуст, причина не названа, времени до восстановления нет, а #hint продолжал советовать «Нажмите на генератор, чтобы пополнить поле» — то есть звал нажать на недоступную кнопку.",
+   "cause": "gen.disabled = s.energy < cost выключал кнопку нативно, поэтому клик не доходил до редьюсера и причина ENERGY не могла быть показана. Отсчёт до deadline в презентационном слое не отображался вообще, хотя core.deadline существует и тикает (src/core/model.ts:362-366).",
+   "change": "setAffordable(): aria-disabled вместо нативного disabled, клик доходит до редьюсера и возвращает причину ENERGY с нулевым расходом. renderRefill(): плашка «через N с» рядом с ресурсами, тикер 1 с, скрыта при energy === cap. Подсказка при нехватке энергии (ui.hintNoEnergy) больше не зовёт нажимать на генератор. Ядро и схема сохранения не менялись.",
+   "regression": "tests/energy_e2e.py, 5 сценариев; полный прогон 52 PASS exit 0 (было 47). Негативные контроли: без фикса падает E3 «hint still misdirects»; мутация «тикер не перерисовывает» даёт 'E2 countdown did not tick: 30 -> 30'. N3 (убрать cap-проверку) НЕ падает — при energy === cap deadline уже null по validateState, записано честно в docs/workstreams/FR-12-energy-recovery-visibility.md.",
+   "status": "REGRESSION_VERIFIED",
+   "evidence": "src/presentation/main.ts (setAffordable, renderRefill); tests/energy_e2e.py; docs/workstreams/FR-12-energy-recovery-visibility.md",
+   "revision": "PENDING"
   }
  ]
 }
