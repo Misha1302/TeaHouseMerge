@@ -52,7 +52,7 @@
 | T-FR-21 | FR-21 | События: отдельное поле | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-22 | FR-22 | События: очки, обмен, карты | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-23 | FR-23 | События: календарь и ежедневные/соревновательные механики | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
-| T-FR-24 | FR-24 | Сохранение, reload, восстановление | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
+| T-FR-24 | FR-24 | Сохранение, reload, восстановление | PARTIAL | npm test; test:e2e; tests/recovery_e2e.py 9 scenarios tested 42226db; R9 failed write offers #save-reload, destructive controls hidden (N7 on b88ed54); export/restore, auto-repair, owner wording pending |
 | T-FR-25 | FR-25 | Офлайн и прерывания | PARTIAL | Офлайн и process death в Android-эмуляторе на 5fbab81; физический gate открыт. |
 | T-FR-26 | FR-26 | Настройки, звук, доступность | PARTIAL | Отдельная запись настроек (вне progress), 3 процедурных сигнала с mute/volume, принудительный reduced motion, панель с клавиатуры и одним пальцем, reload и дефолты при порче, 320 px/×1.5 — unit + реальная игра. tests/preferences.test.mjs; tests/settings_e2e.py. Звук — образец до FR-32; язык реализован в FR-31; музыка и haptics открыты. |
 | T-FR-27 | FR-27 | Поддержка и приватность | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |

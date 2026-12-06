@@ -1,0 +1,103 @@
+{
+ "revision": "42226db",
+ "codeCommit": "42226db",
+ "note": "FR-24 R9: a write that fails mid-game used to leave the player in an inert game with the advice 'reload the page' and no control to do it. The access path now offers exactly one action - reload - and keeps the destructive reset away because the stored record is intact.",
+ "screens": [
+  {
+   "file": "write-failed-320x740-text150-en.png",
+   "sha256": "d740459424125b1cd21aac9281dbd3d8665935d98c3c8cacf2f735add93cabf0",
+   "bytes": 252242,
+   "pixels": [
+    320,
+    1085
+   ]
+  },
+  {
+   "file": "write-failed-320x740-text150-ru.png",
+   "sha256": "00ff008bcd368d4f599652e8b4038b59ac40af80a99bbe4007801978734750fc",
+   "bytes": 255818,
+   "pixels": [
+    320,
+    1179
+   ]
+  },
+  {
+   "file": "write-failed-390x844-en.png",
+   "sha256": "a66b2c4da75494c15334d6168e727629bc310d8ab20a1b2ae0e08f57e45bc97e",
+   "bytes": 262221,
+   "pixels": [
+    390,
+    909
+   ]
+  },
+  {
+   "file": "write-failed-390x844-ru.png",
+   "sha256": "93050730c1f60a489c8c0a4e5a5bbdc69aa63b8e95d24d3e41cb4484d7d76d9c",
+   "bytes": 265107,
+   "pixels": [
+    390,
+    909
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "name": "unit",
+   "command": "npm test",
+   "observed": "PASS",
+   "detail": "67/67"
+  },
+  {
+   "name": "e2e",
+   "command": "npm run test:e2e",
+   "observed": "PASS",
+   "detail": "69 PASS, exit 0 (47 base + 6 FR-12 + 4 FR-02 + 9 FR-24 + 3 FR-01)"
+  },
+  {
+   "name": "typecheck",
+   "command": "npm run typecheck",
+   "observed": "PASS",
+   "detail": "no errors"
+  },
+  {
+   "name": "fitness+toolchain",
+   "command": "npm run lint",
+   "observed": "PASS",
+   "detail": "Fitness OK (23 modules); NFR-09 toolchain agreed"
+  },
+  {
+   "name": "write failure mid-game",
+   "command": "injected QuotaExceededError on IDBObjectStore.put",
+   "observed": "PASS",
+   "detail": "usable == ['save-reload']; #save-reset hidden; stored record unchanged after reload"
+  },
+  {
+   "name": "access failure at boot",
+   "command": "indexedDB.open throws",
+   "observed": "PASS",
+   "detail": "usable == ['save-reload']; copy and reset hidden; message names access, not damage"
+  },
+  {
+   "name": "width 320x1.5 and 390",
+   "command": "scrollWidth probe",
+   "observed": "PASS",
+   "detail": "320 and 390 in RU and EN, write-failure state"
+  }
+ ],
+ "notRun": [
+  "owner acceptance of the wording for the failed-write screen",
+  "physical device / APK for this revision (Chromium/Playwright on loopback only)",
+  "real quota exhaustion by filling the disk (the failure is injected at the storage API, which exercises the same catch path)",
+  "automatic retry of the failed write once access returns (this slice offers an explicit reload)"
+ ],
+ "defects": [
+  {
+   "id": "VIS-22",
+   "status": "FIXED_IN_THIS_REVISION",
+   "observed": "A write that failed during play left the game inert with the message 'Could not save. Progress is unchanged. Reload the page.' and zero usable controls: usable was []. The advice could not be carried out.",
+   "cause": "The SAVE failure branch set recovery=true and inert on #app but never offered any control; #save-recovery was only opened from the boot catch for SAVE_CONTENT.",
+   "change": "offerRecovery(mode) with a content and an access mode; #save-reload added in the header outside #app; the mid-game SAVE branch now calls offerRecovery('access'); destructive copy/reset are hidden when the record is intact; ui.saveNoAccess names the access cause exactly.",
+   "negativeControl": "N7 on b88ed54: the same injected failure gave usable == [], so the check fails on the pre-fix build."
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "candidateRevision": "5cf999a",
+ "candidateRevision": "42226db",
  "baselineRevision": "c5461ef43abb90022e197be24997cba5528d6c1b",
  "defects": [
   {
@@ -243,6 +243,18 @@
    "status": "REGRESSION_VERIFIED",
    "evidence": "docs/visual-audit/review-5cf999a/OWNER_RU.md; tests/recovery_e2e.py; docs/workstreams/FR-24-explicit-recovery.md",
    "revision": "5cf999a"
+  },
+  {
+   "id": "VIS-22",
+   "area": "platform",
+   "severity": "high",
+   "observed": "Сбой записи посреди игры оставлял игру inert с сообщением «Не удалось сохранить. Прогресс не изменён. Перезагрузите страницу.» и нулём доступных контролов (usable: []). Совет нельзя было выполнить.",
+   "cause": "Ветка SAVE ставила recovery=true и inert на #app, но не предлагала ни одного действия; #save-recovery открывался только из catch загрузки при SAVE_CONTENT.",
+   "change": "offerRecovery(mode) с режимами content и access; #save-reload в шапке вне #app; ветка SAVE посреди игры вызывает offerRecovery('access'); деструктивные copy/reset скрыты, когда запись цела; ui.saveNoAccess называет причину доступа точно.",
+   "regression": "tests/recovery_e2e.py — 9 сценариев, полный прогон 69 PASS exit 0. N7 на b88ed54: тот же инжектированный сбой даёт usable: [], проверка падает.",
+   "status": "REGRESSION_VERIFIED",
+   "revision": "42226db",
+   "evidence": "docs/visual-audit/review-42226db/OWNER_RU.md; tests/recovery_e2e.py; docs/workstreams/FR-24-explicit-recovery.md"
   }
  ]
 }

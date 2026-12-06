@@ -474,9 +474,9 @@
    "product_status": "PLANNED",
    "spike_status": "PARTIAL",
    "verification": "npm test; npm run test:e2e; tests/recovery_e2e.py",
-   "blocker": "Срез восстановления сделан и проверен (5cf999a): недоступное хранилище и нечитаемая запись дают разные сообщения, копия скачивает лежащую запись, сброс требует подтверждения, запись не перезаписывается, мёртвый экран приглушён и остаётся в выбранном языке; 8 сценариев, полный прогон 65 PASS. Открыто: export/restore для production, автоматический ремонт устаревшей записи, приёмка формулировок владельцем — поэтому product_status остаётся PLANNED.",
-   "evidence_locator": "docs/visual-audit/review-5cf999a/OWNER_RU.md; tests/recovery_e2e.py; docs/workstreams/FR-24-explicit-recovery.md",
-   "tested_revision": "5cf999a",
+   "blocker": "Срез восстановления сделан и проверен на 42226db: недоступное хранилище и нечитаемая запись дают разные сообщения, копия скачивает лежащую запись, сброс требует подтверждения, запись не перезаписывается, мёртвый экран приглушён и остаётся в выбранном языке. R9: сбой записи посреди игры больше не тупик — #app становится inert, но в шапке появляется одна кнопка #save-reload, деструктивные copy/reset скрыты, потому что запись цела; текст ui.saveNoAccess называет отказ доступа точно, прежнее «недоступно или повреждено» осталось только для неклассифицированной ошибки. 9 сценариев tests/recovery_e2e.py, полный прогон 69 PASS exit 0, npm test 67/67. Негативный контроль N7 на b88ed54: usable [] до фикса. Открыто: export/restore для production, автоматический ремонт устаревшей записи, автоповтор записи после возврата доступа (сознательно не делался), приёмка формулировок владельцем — поэтому product_status остаётся PLANNED.",
+   "evidence_locator": "docs/visual-audit/review-42226db/OWNER_RU.md; docs/visual-audit/review-5cf999a/OWNER_RU.md; tests/recovery_e2e.py; docs/workstreams/FR-24-explicit-recovery.md",
+   "tested_revision": "42226db",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -1528,9 +1528,9 @@
    "acceptance": "Given existing save, stale writer, corruption or quota, when write/reload, then committed state preserved, rejected changes not published, explicit recovery.",
    "verification": "npm test; npm run test:e2e; tests/recovery_e2e.py",
    "status": "PARTIAL",
-   "blocker": "Срез восстановления сделан и проверен (5cf999a): недоступное хранилище и нечитаемая запись дают разные сообщения, копия скачивает лежащую запись, сброс требует подтверждения, запись не перезаписывается, мёртвый экран приглушён и остаётся в выбранном языке; 8 сценариев, полный прогон 65 PASS. Открыто: export/restore для production, автоматический ремонт устаревшей записи, приёмка формулировок владельцем — поэтому product_status остаётся PLANNED.",
-   "evidence_locator": "docs/visual-audit/review-5cf999a/OWNER_RU.md; tests/recovery_e2e.py; docs/workstreams/FR-24-explicit-recovery.md",
-   "tested_revision": "5cf999a"
+   "blocker": "Срез восстановления сделан и проверен на 42226db: недоступное хранилище и нечитаемая запись дают разные сообщения, копия скачивает лежащую запись, сброс требует подтверждения, запись не перезаписывается, мёртвый экран приглушён и остаётся в выбранном языке. R9: сбой записи посреди игры больше не тупик — #app становится inert, но в шапке появляется одна кнопка #save-reload, деструктивные copy/reset скрыты, потому что запись цела; текст ui.saveNoAccess называет отказ доступа точно, прежнее «недоступно или повреждено» осталось только для неклассифицированной ошибки. 9 сценариев tests/recovery_e2e.py, полный прогон 69 PASS exit 0, npm test 67/67. Негативный контроль N7 на b88ed54: usable [] до фикса. Открыто: export/restore для production, автоматический ремонт устаревшей записи, автоповтор записи после возврата доступа (сознательно не делался), приёмка формулировок владельцем — поэтому product_status остаётся PLANNED.",
+   "evidence_locator": "docs/visual-audit/review-42226db/OWNER_RU.md; docs/visual-audit/review-5cf999a/OWNER_RU.md; tests/recovery_e2e.py; docs/workstreams/FR-24-explicit-recovery.md",
+   "tested_revision": "42226db"
   },
   {
    "id": "T-FR-25",
