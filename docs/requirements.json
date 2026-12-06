@@ -253,10 +253,10 @@
    "acceptance": "Given источник/расход и insufficient balance, when transact, then exact delta, неотрицательный баланс, атомарность, replay не удваивает.",
    "product_status": "PLANNED",
    "spike_status": "PARTIAL",
-   "verification": "npm run test; npm run test:e2e",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-   "tested_revision": null,
+   "verification": "npm test (tests/currency.test.mjs); npm run test:e2e; python3 scripts/verify.py",
+   "blocker": "Ledger валют закреплён машинно на a49f51a (src/core не менялся — инвариант был верен, но не проверялся): validateState пересчитывает монеты из истории (награды сыгранных заказов − стоимости ремонтов + награды затребованных коллекций), и строка 'invalid campaign economy' до этой работы не встречалась ни в одном тесте. tests/currency.test.mjs: L1 точные дельты каждого источника/стока и coins === history после каждого шага; L2 подмена баланса на ±1/±100 отвергается, честный баланс проходит; L2b награды коллекций входят в ledger; L3 replay даёт STALE и не платит, заказ с пустой доски не оплачивается; L4 недоступный ремонт запрещён самим контентом (validateDefinition → campaign repair), поэтому ветка coins < cost недостижима через игру — проверено вычислением по каждому ремонту; L5 400 детерминированных смешанных команд без дрейфа ledger и без отрицательного баланса. Негативные контроли M1/M2/M3 сработали (M2 после усиления L3: первая версия принимала любой принятый заказ, а мутация 'платить всегда' двигает счётчик и держит ledger согласованным). Открыто: premium currency, цены, multiplier, daily reward — NOT_RUN, ждут R03/R05/R06 и решения владельца; полный проход кампании (9 заказов, 3 ремонта, 190 монет) держится tests/campaign_e2e.py, второго владельца не заводил.",
+   "evidence_locator": "tests/currency.test.mjs; docs/workstreams/FR-13-currency-ledger.md; tests/campaign_e2e.py",
+   "tested_revision": "a49f51a",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -1317,11 +1317,11 @@
    ],
    "deliverable": "Валюты и баланс",
    "acceptance": "Given источник/расход и insufficient balance, when transact, then exact delta, неотрицательный баланс, атомарность, replay не удваивает.",
-   "verification": "npm run test; npm run test:e2e",
-   "status": "PLANNED",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": null,
-   "tested_revision": null
+   "verification": "npm test (tests/currency.test.mjs); npm run test:e2e; python3 scripts/verify.py",
+   "status": "PARTIAL",
+   "blocker": "Ledger валют закреплён машинно на a49f51a (src/core не менялся — инвариант был верен, но не проверялся): validateState пересчитывает монеты из истории (награды сыгранных заказов − стоимости ремонтов + награды затребованных коллекций), и строка 'invalid campaign economy' до этой работы не встречалась ни в одном тесте. tests/currency.test.mjs: L1 точные дельты каждого источника/стока и coins === history после каждого шага; L2 подмена баланса на ±1/±100 отвергается, честный баланс проходит; L2b награды коллекций входят в ledger; L3 replay даёт STALE и не платит, заказ с пустой доски не оплачивается; L4 недоступный ремонт запрещён самим контентом (validateDefinition → campaign repair), поэтому ветка coins < cost недостижима через игру — проверено вычислением по каждому ремонту; L5 400 детерминированных смешанных команд без дрейфа ledger и без отрицательного баланса. Негативные контроли M1/M2/M3 сработали (M2 после усиления L3: первая версия принимала любой принятый заказ, а мутация 'платить всегда' двигает счётчик и держит ledger согласованным). Открыто: premium currency, цены, multiplier, daily reward — NOT_RUN, ждут R03/R05/R06 и решения владельца; полный проход кампании (9 заказов, 3 ремонта, 190 монет) держится tests/campaign_e2e.py, второго владельца не заводил.",
+   "evidence_locator": "tests/currency.test.mjs; docs/workstreams/FR-13-currency-ledger.md; tests/campaign_e2e.py",
+   "tested_revision": "a49f51a"
   },
   {
    "id": "T-FR-14",
