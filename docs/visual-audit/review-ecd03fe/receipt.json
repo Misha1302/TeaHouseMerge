@@ -62,6 +62,26 @@
    "source": "evidence/settings-320x740-text150.png",
    "sourceSha256": "b23c2c089ee7aa96158f11791bcdadc2a3d6f71f6efb88d7f2fdc2f73a0730f0",
    "identicalToSource": true
+  },
+  {
+   "file": "settings-320x150-BEFORE-defect.png",
+   "sha256": "b951e64dd222d97c368d8ba785ef0d402add0fd1bce33843476c72256cf5195b",
+   "bytes": 139105,
+   "pixels": [
+    320,
+    834
+   ],
+   "note": "Rejected alternative vs accepted fix for VIS-12, produced by the acceptance review, not by the app run"
+  },
+  {
+   "file": "settings-320x150-AFTER-fix.png",
+   "sha256": "4bfd849d6a6e12786728bde9de1e25ae26ac637f8d363b4c2494be466c03571e",
+   "bytes": 99917,
+   "pixels": [
+    320,
+    760
+   ],
+   "note": "Rejected alternative vs accepted fix for VIS-12, produced by the acceptance review, not by the app run"
   }
  ],
  "video": {
@@ -76,5 +96,15 @@
   "audio parity with Merge Teahouse (FR-32); the cue set is an AUTHOR_DECISION sample",
   "physical device / APK for this revision",
   "owner acceptance of the audio sample and defaults"
+ ],
+ "defects": [
+  {
+   "id": "VIS-12",
+   "status": "REGRESSION_VERIFIED",
+   "observed": "320 px with ×1.5 text: the settings intro collapsed to 145 px of 263 (ratio 0.61, ~12 chars per line) and the title broke into syllables next to the close button.",
+   "cause": "The paragraph was a flex child of .settings-head beside a 92 px button; the settings test only checked overflow, not column width.",
+   "change": "Intro moved to .settings-intro with flex:1 0 100%; .settings-head got flex-wrap:wrap; test now requires every paragraph >40 chars to use >=70% of the dialog width.",
+   "negativeControl": "On the reverted pre-fix markup the strengthened test fails with ratio 0.61; on the fix it passes with 1.00."
+  }
  ]
 }

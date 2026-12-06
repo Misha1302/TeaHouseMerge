@@ -120,8 +120,11 @@ main:has(#room-view:not([hidden])) h1{font-size:23px}
 #settings-open{flex:1 0 auto;max-width:34%}
 #settings-dialog{width:min(390px,94vw);max-height:94svh;overflow:auto;padding:16px;color:var(--ink);background:#fff0d0;border:3px double #a17b48;border-radius:14px;box-shadow:0 12px 60px #10271ddd}
 #settings-dialog::backdrop{background:#152c239e}
-.settings-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.settings-head h2{font-size:23px}.settings-head p{font-size:13px;line-height:1.35;margin-top:4px;color:#68553b}
+.settings-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.settings-head h2{font-size:23px;min-width:0;overflow-wrap:anywhere;flex:1 1 auto}
+/* The intro is a full-width paragraph, not a column squeezed between the title and the close
+   button: as a flex child it collapsed to ~145 px (~12 characters) at 320 px with ×1.5 text. */
+.settings-intro{font-size:13px;line-height:1.35;margin-top:6px;color:#68553b;overflow-wrap:anywhere;flex:1 0 100%}
 #settings-close{min-height:44px;flex:none;background:#315541;color:#fff3ce;border:1px solid #6d825f;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:bold}
 .setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #ceb483}
 .setting-label,.setting-range label{font:600 15px Georgia,serif;color:#40331f;min-width:0;overflow-wrap:anywhere}

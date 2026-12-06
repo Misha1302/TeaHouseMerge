@@ -60,7 +60,8 @@
   <p id="collection-message" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="settings-dialog" aria-labelledby="settings-title">
-  <div class="settings-head"><div><h2 id="settings-title">Настройки</h2><p>Звук и движение. Прогресс хранится отдельно и настройки не сбрасывает.</p></div><button id="settings-close" type="button" aria-label="Закрыть настройки">Готово</button></div>
+  <div class="settings-head"><h2 id="settings-title">Настройки</h2><button id="settings-close" type="button" aria-label="Закрыть настройки">Готово</button></div>
+  <p class="settings-intro">Звук и движение. Прогресс хранится отдельно и настройки не сбрасывает.</p>
   <div class="setting-row"><span class="setting-label" id="settings-sound-label">Звук</span><button id="settings-sound" type="button" aria-pressed="true" aria-describedby="settings-sound-label">Включён</button></div>
   <div class="setting-row setting-range"><label for="settings-volume">Громкость</label><input id="settings-volume" type="range" min="0" max="100" step="5" value="70"><output id="settings-volume-value" for="settings-volume">70%</output></div>
   <div class="setting-row"><span class="setting-label" id="settings-motion-label">Меньше движения</span><button id="settings-motion" type="button" aria-pressed="false" aria-describedby="settings-motion-label settings-motion-note">Выключено</button></div>

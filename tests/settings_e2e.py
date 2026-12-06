@@ -338,11 +338,29 @@ def narrow(browser, url):
         }""")
         assert fit["left"] >= 0 and fit["right"] <= fit["width"] + 0.5, fit
         assert fit["clipped"] == [], fit
+        # Not only "no overflow": a text block must not collapse into a narrow column next to a
+        # button. The intro paragraph has to use most of the dialog width, not ~half of it.
+        columns = page.evaluate("""() => {
+            const dialog = document.getElementById('settings-dialog');
+            const usable = dialog.clientWidth - 2 * parseFloat(getComputedStyle(dialog).paddingLeft);
+            // Only running text is judged: a short label like «Звук» is legitimately narrow.
+            return [...dialog.querySelectorAll('p')]
+                .filter(el => el.textContent.trim().length > 40)
+                .map(el => ({
+                    id: el.id || el.className || el.textContent.slice(0, 20),
+                    ratio: el.getBoundingClientRect().width / usable}));
+        }""")
+        narrow_columns = [c for c in columns if c["ratio"] < 0.7]
+        assert narrow_columns == [], narrow_columns
+        # A wrapped heading must stay a whole word, never a broken syllable.
+        title = page.locator("#settings-title").inner_text().strip()
+        assert title == "Настройки", title
         for selector in ("#settings-close", "#settings-sound", "#settings-motion"):
             text = page.locator(selector).inner_text()
             assert text and page.locator(selector).is_visible(), selector
         page.screenshot(path=str(OUT / "settings-320x740-text150.png"), full_page=True)
-        print(f"PASS 320 px and ×1.5 text: panel inside {fit['width']} px, no clipped labels", flush=True)
+        print(f"PASS 320 px and ×1.5 text: panel inside {fit['width']} px, no clipped labels, "
+              f"no text column narrower than 70% ({min(c['ratio'] for c in columns):.2f} min)", flush=True)
 
 
 def panel_separate_from_gameplay(browser, url):
