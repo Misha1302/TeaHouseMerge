@@ -29,7 +29,7 @@
 | T-A6 | NFR-03, NFR-04, FR-34 | Renderer experiment and mobile comparison | PARTIAL | 33f47f5: WebGL recovery CI; b9e1bfc: three visible rooms in Android emulator; e539214: 60 persisted moves per adapter in CI and Android Chrome emulator; 73e4b31: WebView emulator with native display, room, 60 moves and reload for each adapter; physical mobile pending |
 | T-A7 | NFR-11 | Reference/TZ/trace integrity | PARTIAL | 8c28761: S15/S16 public playback and O16 order feedback; controlled R01–R08 pending |
 | T-A8 | NFR-09 | Local git + clean bundle/source archive | VALIDATED | git status; git bundle verify; clean extract tests; see evidence receipt |
-| T-FR-01 | FR-01 | Запуск и возобновление | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
+| T-FR-01 | FR-01 | Запуск и возобновление | PARTIAL | npm run test; npm run test:e2e; tests/resume_e2e.py; tested c5eb594, 68 PASS; reference parity (R02) and owner acceptance pending |
 | T-FR-02 | FR-02 | Обучение первому циклу | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-03 | FR-03 | Поле и состояние клеток | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-04 | FR-04 | Объединение предметов | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |

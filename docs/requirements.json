@@ -15,10 +15,10 @@
    "acceptance": "Given валидное сохранение и пропущенный дедлайн, when reload/resume, then тот же board/order/balance с разрешённым восстановлением; при ошибке показывается recovery без overwrite.",
    "product_status": "PLANNED",
    "spike_status": "PARTIAL",
-   "verification": "npm run test; npm run test:e2e",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
-   "tested_revision": null,
+   "verification": "npm test; npm run test:e2e; tests/resume_e2e.py",
+   "blocker": "Наблюдение и закрепление сделаны на c5eb594: reload возобновляет board/order/balance; пропущенный дедлайн кредитуется по 1+floor(прошло/интервал) без дубля; профиль создаётся только при реально отсутствующей записи; неизвестная schema остаётся нетронутой и показывает восстановление. 3 сценария, негативные контроли M1/M2 сработали точечно; полный прогон 68 PASS. Открыто: паритет с оригиналом по порогам/размеру поля (R02) и приёмка владельцем — поэтому product_status остаётся PLANNED.",
+   "evidence_locator": "tests/resume_e2e.py; docs/workstreams/FR-01-launch-resume.md; docs/workstreams/FR-24-explicit-recovery.md",
+   "tested_revision": "c5eb594",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -1091,11 +1091,11 @@
    ],
    "deliverable": "Запуск и возобновление",
    "acceptance": "Given валидное сохранение и пропущенный дедлайн, when reload/resume, then тот же board/order/balance с разрешённым восстановлением; при ошибке показывается recovery без overwrite.",
-   "verification": "npm run test; npm run test:e2e",
-   "status": "PLANNED",
-   "blocker": "reference parameters and production implementation pending",
-   "evidence_locator": null,
-   "tested_revision": null
+   "verification": "npm test; npm run test:e2e; tests/resume_e2e.py",
+   "status": "PARTIAL",
+   "blocker": "Наблюдение и закрепление сделаны на c5eb594: reload возобновляет board/order/balance; пропущенный дедлайн кредитуется по 1+floor(прошло/интервал) без дубля; профиль создаётся только при реально отсутствующей записи; неизвестная schema остаётся нетронутой и показывает восстановление. 3 сценария, негативные контроли M1/M2 сработали точечно; полный прогон 68 PASS. Открыто: паритет с оригиналом по порогам/размеру поля (R02) и приёмка владельцем — поэтому product_status остаётся PLANNED.",
+   "evidence_locator": "tests/resume_e2e.py; docs/workstreams/FR-01-launch-resume.md; docs/workstreams/FR-24-explicit-recovery.md",
+   "tested_revision": "c5eb594"
   },
   {
    "id": "T-FR-02",
