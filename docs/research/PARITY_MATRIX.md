@@ -34,7 +34,7 @@
 | O08 S01,S02 | Аккаунт и синхронизация (условно) | FR-28 | O08/UNKNOWN | Product PLANNED; spike PLANNED | R01,R08; NOT_RUN; synthetic or absent, difference unapproved |
 | O08 S01,S02 | Магазин и покупки (условно) | FR-29 | O08/SOURCE_BASED | Product PLANNED; spike PLANNED | R01,R08; NOT_RUN; synthetic or absent, difference unapproved |
 | O08 S01,S02 | Реклама и награды (условно) | FR-30 | O08/SOURCE_BASED | Product PLANNED; spike PLANNED | R01,R08; NOT_RUN; synthetic or absent, difference unapproved |
-| O12 S02,S09 | Локализация и контентные версии | FR-31 | O12/SOURCE_BASED | Product PLANNED; spike PLANNED | R08; NOT_RUN; synthetic or absent, difference unapproved |
+| O12 S02,S09 | Локализация и контентные версии | FR-31 | O12/SOURCE_BASED | Product PARTIAL; spike PARTIAL | RU/EN через ключи, EN — авторская таблица; плюрализация 1/2/5, fallback на RU, язык в настройках вне прогресса проверены unit и реальной игрой; обзор носителем NOT_RUN; другие языки не заявлены |
 | O10 S01,S02,S05,S06 | Арт, анимация и аудио | FR-32 | O10/OBSERVED+SOURCE_BASED | Product PLANNED; spike PARTIAL | R08; NOT_RUN; synthetic or absent, difference unapproved |
 | PROPOSED (not reference claim) | Инструменты контентного производства | FR-33 | PROPOSED | Product PLANNED; spike PARTIAL | owner acceptance; NOT_RUN; synthetic or absent, difference unapproved |
 | PROPOSED (not reference claim) | Мобильная упаковка | FR-34 | PROPOSED | Product PLANNED; spike PLANNED | owner acceptance; NOT_RUN; synthetic or absent, difference unapproved |

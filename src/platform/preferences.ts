@@ -3,14 +3,17 @@
 // preferences record cannot touch the game state. AUTHOR_DECISION: defaults, the storage
 // split and the value ranges are our own; Merge Teahouse reference parameters are unknown.
 export type MotionPreference = 'system' | 'reduce';
+/** FR-31: the player's language is a preference, never part of the progress record. */
+export type Language = 'ru' | 'en';
 export interface Preferences {
     schema: 1;
     sound: boolean;
     /** 0–100. A separate number so the slider survives mute. */
     volume: number;
     motion: MotionPreference;
+    language: Language;
 }
-export const DEFAULT_PREFERENCES: Preferences = { schema: 1, sound: true, volume: 70, motion: 'system' };
+export const DEFAULT_PREFERENCES: Preferences = { schema: 1, sound: true, volume: 70, motion: 'system', language: 'ru' };
 /** Any unknown, damaged or foreign record falls back to the same defaults, field by field. */
 export function normalizePreferences(raw: unknown): Preferences {
     if (typeof raw !== 'object' || raw === null || (raw as { schema?: unknown }).schema !== 1) return { ...DEFAULT_PREFERENCES };
@@ -20,7 +23,10 @@ export function normalizePreferences(raw: unknown): Preferences {
         ? Math.round(Math.min(100, Math.max(0, value.volume)))
         : DEFAULT_PREFERENCES.volume;
     const motion = value.motion === 'reduce' || value.motion === 'system' ? value.motion : DEFAULT_PREFERENCES.motion;
-    return { schema: 1, sound, volume, motion };
+    // The language field is additive: an old record without it opens in Russian, and a damaged
+    // or unsupported value falls back to Russian instead of blanking every label.
+    const language = value.language === 'en' || value.language === 'ru' ? value.language : DEFAULT_PREFERENCES.language;
+    return { schema: 1, sound, volume, motion, language };
 }
 export interface PreferencesPort {
     load(): Promise<Preferences>;

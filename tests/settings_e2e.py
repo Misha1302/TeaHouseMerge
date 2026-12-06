@@ -232,6 +232,10 @@ def keyboard_and_targets(browser, url):
         page.keyboard.press("Enter")
         expect(page.locator("#settings-dialog")).to_be_visible()
         expect(page.locator("#settings-close")).to_be_focused()
+        # FR-31 adds the language switch first in the panel; the rest of the order is unchanged.
+        page.keyboard.press("Tab")
+        expect(page.locator("#settings-lang-ru")).to_be_focused()
+        page.keyboard.press("Tab")
         page.keyboard.press("Tab")
         expect(page.locator("#settings-sound")).to_be_focused()
         page.keyboard.press("Space")
@@ -239,13 +243,13 @@ def keyboard_and_targets(browser, url):
         page.keyboard.press("Escape")
         expect(page.locator("#settings-dialog")).to_be_hidden()
         expect(page.locator("#settings-open")).to_be_focused()
-        assert page.locator("#settings-open").get_attribute("aria-label") == "Настройки: звук и движение"
+        assert page.locator("#settings-open").get_attribute("aria-label") == "Настройки: язык, звук и движение"
         # One finger: the game answers immediately after the panel closed.
         page.locator("#generate").tap()
         page.wait_for_function("() => document.getElementById('energy').textContent === '59'")
         # Every control in the panel is a finger-sized target with real text.
         page.locator("#settings-open").tap()
-        for selector in ("#settings-close", "#settings-sound", "#settings-motion", "#settings-volume"):
+        for selector in ("#settings-close", "#settings-lang-ru", "#settings-lang-en", "#settings-sound", "#settings-motion", "#settings-volume"):
             box = page.locator(selector).bounding_box()
             assert box and min(box["width"], box["height"]) >= 44, (selector, box)
             assert page.locator(selector).is_visible()
@@ -290,11 +294,11 @@ def persistence_and_isolation(browser, url):
         page.screenshot(path=str(OUT / "settings-390x844-changed.png"), full_page=True)
         page.locator("#settings-close").click()
         stored = read_store(page, PREFS_DB, "settings")
-        assert stored == {"schema": 1, "sound": False, "volume": 55, "motion": "reduce"}, stored
+        assert stored == {"schema": 1, "sound": False, "volume": 55, "motion": "reduce", "language": "ru"}, stored
         # Settings are a separate record: the progress revision did not move for them.
         progress = read_store(page, GAME_DB, "progress")
         assert progress["revision"] == revision, progress["revision"]
-        assert not any(key in progress for key in ("sound", "volume", "motion", "preferences")), list(progress)
+        assert not any(key in progress for key in ("sound", "volume", "motion", "language", "preferences")), list(progress)
         # Reload: the choice is restored and already applied before the panel is opened.
         page.reload()
         expect(page.locator("#app")).not_to_have_attribute("inert", "")

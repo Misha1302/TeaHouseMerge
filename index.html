@@ -6,11 +6,11 @@
 </head><body>
 <main>
 <header class="mast">
-  <div class="topline"><span class="seal" aria-hidden="true">茶</span><button id="collection-open" type="button" aria-haspopup="dialog" disabled>Альбом <span id="collection-count"></span></button><div class="resources">
-    <span class="resource" aria-label="Энергия"><i class="bolt" aria-hidden="true"></i><b id="energy">…</b></span>
-    <span class="resource" aria-label="Монеты"><i class="coin" aria-hidden="true"></i><b id="coins">…</b></span>
+  <div class="topline"><span class="seal" aria-hidden="true">茶</span><button id="collection-open" type="button" aria-haspopup="dialog" disabled><span data-i18n="ui.album">Альбом</span> <span id="collection-count"></span></button><div class="resources">
+    <span class="resource" data-i18n-aria="ui.energy" aria-label="Энергия"><i class="bolt" aria-hidden="true"></i><b id="energy">…</b></span>
+    <span class="resource" data-i18n-aria="ui.coins" aria-label="Монеты"><i class="coin" aria-hidden="true"></i><b id="coins">…</b></span>
   </div></div>
-  <h1>Чайный сад</h1>
+  <h1 data-i18n="ui.title">Чайный сад</h1>
   <div class="level-bar" id="level-panel">
     <span class="level-rank" id="level">Уровень 1</span>
     <span class="xp-track" aria-hidden="true"><i id="xp-bar"></i></span>
@@ -22,60 +22,61 @@
 <section id="board-view">
   <div id="guest-reaction" role="status" aria-live="polite" hidden><span id="reaction-face" aria-hidden="true"></span><div><b id="reaction-guest"></b><p id="reaction-text"></p></div></div>
   <div class="order-panel"><div class="portrait" id="order-portrait" aria-hidden="true"></div>
-  <div class="order-copy"><div class="caption">Гость · <span id="order-guest"></span></div><h2 id="order-name">Заказ</h2><span id="order-state"></span><span id="order-next" hidden></span></div>
+  <div class="order-copy"><div class="caption"><span data-i18n="ui.guestCaption">Гость ·</span> <span id="order-guest"></span></div><h2 id="order-name">Заказ</h2><span id="order-state"></span><span id="order-next" hidden></span></div>
   <div class="order-action"><div id="order-items"></div><button id="order" disabled>Выдать</button></div>
   <p id="order-speech"></p></div>
   <div class="play">
-    <div class="board-title"><h2>Чайный стол</h2><span>Заказ <b id="order-progress"></b></span></div>
-    <div class="board-frame"><div id="board" aria-label="Игровое поле"></div></div>
+    <div class="board-title"><h2 data-i18n="ui.teaTable">Чайный стол</h2><span><span data-i18n="ui.orderLabel">Заказ</span> <b id="order-progress"></b></span></div>
+    <div class="board-frame"><div id="board" data-i18n-aria="ui.boardAria" aria-label="Игровое поле"></div></div>
     <div class="makers">
-      <button id="generate" disabled><span class="item-art" data-art="basket"></span><span>Собрать чай<small>1 энергия</small></span></button>
-      <button id="generate-secondary" disabled><span class="item-art" data-art="steamer"></span><span>Замесить тесто<small>1 энергия</small></span></button>
+      <button id="generate" disabled><span class="item-art" data-art="basket"></span><span><span data-i18n="ui.brewTea">Собрать чай</span><small id="generate-cost">1 энергия</small></span></button>
+      <button id="generate-secondary" disabled><span class="item-art" data-art="steamer"></span><span><span data-i18n="ui.kneadDough">Замесить тесто</span><small id="generate-secondary-cost">1 энергия</small></span></button>
     </div>
-    <div class="guide"><p id="hint"></p><button id="pantry-open" aria-haspopup="dialog">Кладовая <span id="pantry-count">0</span></button><button id="discard" disabled>Удалить</button></div>
+    <div class="guide"><p id="hint"></p><button id="pantry-open" aria-haspopup="dialog"><span data-i18n="ui.pantry">Кладовая</span> <span id="pantry-count">0</span></button><button id="discard" data-i18n="ui.delete" disabled>Удалить</button></div>
   </div>
 </section>
 <section id="room-view" hidden>
-  <div id="room-scene" data-stage="0"><div class="placed-decor" hidden aria-hidden="true"></div><div class="scene-title"><div class="caption">Восстановление · <span id="room-progress"></span></div><h2 id="room-name"></h2></div></div>
-  <div class="story"><div class="story-face" aria-hidden="true"></div><p id="dialogue"></p><button id="next-dialogue" hidden>Дальше</button></div>
-  <div class="repair-bar"><button id="repair" disabled>Восстановить</button><span id="repair-cost"></span></div><div id="decor-control" hidden><button id="decor-open" type="button" aria-haspopup="dialog">Выбрать украшение</button><span id="decor-choice">Без украшения</span></div>
+  <div id="room-scene" data-stage="0"><div class="placed-decor" hidden aria-hidden="true"></div><div class="scene-title"><div class="caption"><span data-i18n="ui.restorationCaption">Восстановление ·</span> <span id="room-progress"></span></div><h2 id="room-name"></h2></div></div>
+  <div class="story"><div class="story-face" aria-hidden="true"></div><p id="dialogue"></p><button id="next-dialogue" data-i18n="ui.next" hidden>Дальше</button></div>
+  <div class="repair-bar"><button id="repair" disabled>Восстановить</button><span id="repair-cost"></span></div><div id="decor-control" hidden><button id="decor-open" type="button" aria-haspopup="dialog" data-i18n="ui.chooseDecor">Выбрать украшение</button><span id="decor-choice">Без украшения</span></div>
 </section>
 <dialog id="pantry-dialog" aria-labelledby="pantry-title">
-  <div class="pantry-head"><div><h2 id="pantry-title">Кладовая</h2><p id="pantry-summary"></p></div><button id="pantry-close" type="button" aria-label="Закрыть кладовую">Закрыть</button></div>
-  <div id="pantry-slots" aria-label="Места хранения"></div>
-  <p class="pantry-hint">Нажмите на сохранённый предмет, чтобы вернуть его на чайный стол.</p>
-  <button id="pantry-store" type="button" disabled>Убрать выбранный предмет</button>
+  <div class="pantry-head"><div><h2 id="pantry-title" data-i18n="ui.pantry">Кладовая</h2><p id="pantry-summary"></p></div><button id="pantry-close" type="button" data-i18n-aria="ui.closePantry" aria-label="Закрыть кладовую"><span data-i18n="ui.close">Закрыть</span></button></div>
+  <div id="pantry-slots" data-i18n-aria="ui.pantrySlots" aria-label="Места хранения"></div>
+  <p class="pantry-hint" data-i18n="ui.pantryHint">Нажмите на сохранённый предмет, чтобы вернуть его на чайный стол.</p>
+  <button id="pantry-store" type="button" data-i18n="ui.storeChosen" disabled>Убрать выбранный предмет</button>
   <p id="pantry-message" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="discard-dialog" aria-labelledby="discard-title">
-  <h2 id="discard-title">Удалить предмет?</h2><p id="discard-question"></p>
-  <p>Это действие нельзя отменить. Предмет можно вместо этого сохранить в кладовой.</p>
-  <div class="discard-actions"><button id="discard-cancel" type="button">Отмена</button><button id="discard-confirm" type="button">Удалить</button></div>
+  <h2 id="discard-title" data-i18n="ui.discardTitle">Удалить предмет?</h2><p id="discard-question"></p>
+  <p data-i18n="ui.discardNote">Это действие нельзя отменить. Предмет можно вместо этого сохранить в кладовой.</p>
+  <div class="discard-actions"><button id="discard-cancel" type="button" data-i18n="ui.cancel">Отмена</button><button id="discard-confirm" type="button" data-i18n="ui.delete">Удалить</button></div>
 </dialog>
 <dialog id="collection-dialog" aria-labelledby="collection-title">
-  <div class="collection-head"><div><h2 id="collection-title">Альбом находок</h2><p id="collection-summary"></p></div><button id="collection-close" type="button" aria-label="Закрыть альбом">Закрыть</button></div>
-  <p id="collection-history" hidden>Здесь только подтверждённые находки из старого сохранения. Остальные предметы могли встречаться раньше.</p>
+  <div class="collection-head"><div><h2 id="collection-title" data-i18n="ui.albumTitle">Альбом находок</h2><p id="collection-summary"></p></div><button id="collection-close" type="button" data-i18n-aria="ui.closeAlbum" aria-label="Закрыть альбом"><span data-i18n="ui.close">Закрыть</span></button></div>
+  <p id="collection-history" data-i18n="ui.collectionHistory" hidden>Здесь только подтверждённые находки из старого сохранения. Остальные предметы могли встречаться раньше.</p>
   <div id="collection-groups"></div>
-  <p class="collection-hint">Создавайте новые предметы и получайте награду за завершённую коллекцию.</p>
+  <p class="collection-hint" data-i18n="ui.collectionHint">Создавайте новые предметы и получайте награду за завершённую коллекцию.</p>
   <p id="collection-message" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="settings-dialog" aria-labelledby="settings-title">
-  <div class="settings-head"><h2 id="settings-title">Настройки</h2><button id="settings-close" type="button" aria-label="Закрыть настройки">Готово</button></div>
-  <p class="settings-intro">Звук и движение. Прогресс хранится отдельно и настройки не сбрасывает.</p>
-  <div class="setting-row"><span class="setting-label" id="settings-sound-label">Звук</span><button id="settings-sound" type="button" aria-pressed="true" aria-describedby="settings-sound-label">Включён</button></div>
-  <div class="setting-row setting-range"><label for="settings-volume">Громкость</label><input id="settings-volume" type="range" min="0" max="100" step="5" value="70"><output id="settings-volume-value" for="settings-volume">70%</output></div>
-  <div class="setting-row"><span class="setting-label" id="settings-motion-label">Меньше движения</span><button id="settings-motion" type="button" aria-pressed="false" aria-describedby="settings-motion-label settings-motion-note">Выключено</button></div>
+  <div class="settings-head"><h2 id="settings-title" data-i18n="ui.settings">Настройки</h2><button id="settings-close" type="button" data-i18n-aria="ui.closeSettings" aria-label="Закрыть настройки"><span data-i18n="ui.done">Готово</span></button></div>
+  <p class="settings-intro" data-i18n="ui.settingsIntro">Язык, звук и движение. Прогресс хранится отдельно и настройки не сбрасывает.</p>
+  <div class="setting-row setting-languages"><span class="setting-label" id="settings-language-label" data-i18n="ui.language">Язык</span><span class="language-switch" role="group" aria-labelledby="settings-language-label"><button id="settings-lang-ru" type="button" aria-pressed="true" data-i18n-aria="ui.langRuAria" aria-label="Русский язык">Русский</button><button id="settings-lang-en" type="button" aria-pressed="false" data-i18n-aria="ui.langEnAria" aria-label="Английский язык">English</button></span></div>
+  <div class="setting-row"><span class="setting-label" id="settings-sound-label" data-i18n="ui.sound">Звук</span><button id="settings-sound" type="button" aria-pressed="true" aria-describedby="settings-sound-label">Включён</button></div>
+  <div class="setting-row setting-range"><label for="settings-volume" data-i18n="ui.volume">Громкость</label><input id="settings-volume" type="range" min="0" max="100" step="5" value="70"><output id="settings-volume-value" for="settings-volume">70%</output></div>
+  <div class="setting-row"><span class="setting-label" id="settings-motion-label" data-i18n="ui.motion">Меньше движения</span><button id="settings-motion" type="button" aria-pressed="false" aria-describedby="settings-motion-label settings-motion-note">Выключено</button></div>
   <p class="setting-note" id="settings-motion-note"></p>
-  <p class="setting-note">Звуковые сигналы — собственный образец, ждёт решения владельца (FR-32).</p>
+  <p class="setting-note" data-i18n="ui.soundSample">Звуковые сигналы — собственный образец, ждёт решения владельца (FR-32).</p>
   <p id="settings-message" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="decor-dialog" aria-labelledby="decor-title">
-  <div class="decor-head"><div><h2 id="decor-title">Украшение стола</h2><p>Выберите деталь по душе</p></div><button id="decor-close" type="button" aria-label="Закрыть выбор украшения">Отмена</button></div>
-  <div id="decor-options" role="group" aria-label="Варианты украшения"></div>
-  <p class="decor-hint">Украшение можно поменять в любое время. Это бесплатно.</p>
+  <div class="decor-head"><div><h2 id="decor-title" data-i18n="ui.decorTitle">Украшение стола</h2><p data-i18n="ui.decorIntro">Выберите деталь по душе</p></div><button id="decor-close" type="button" data-i18n-aria="ui.close" aria-label="Закрыть выбор украшения"><span data-i18n="ui.cancel">Отмена</span></button></div>
+  <div id="decor-options" role="group" data-i18n-aria="ui.decorOptions" aria-label="Варианты украшения"></div>
+  <p class="decor-hint" data-i18n="ui.decorHint">Украшение можно поменять в любое время. Это бесплатно.</p>
   <p id="decor-message" role="status" aria-live="polite"></p>
 </dialog>
-<nav aria-label="Игровые экраны"><button id="tab-board" aria-pressed="true"><i class="nav-grid"></i>Чайный стол</button><button id="tab-room" aria-pressed="false"><i class="nav-room"></i>Чайная</button><button id="settings-open" type="button" aria-haspopup="dialog" aria-label="Настройки: звук и движение"><i class="nav-gear" aria-hidden="true"></i>Настройки</button></nav>
+<nav data-i18n-aria="ui.screens" aria-label="Игровые экраны"><button id="tab-board" aria-pressed="true"><i class="nav-grid" aria-hidden="true"></i><span data-i18n="ui.teaTable">Чайный стол</span></button><button id="tab-room" aria-pressed="false"><i class="nav-room" aria-hidden="true"></i><span data-i18n="ui.teaHouse">Чайная</span></button><button id="settings-open" type="button" aria-haspopup="dialog" data-i18n-aria="ui.settingsAria" aria-label="Настройки: язык, звук и движение"><i class="nav-gear" aria-hidden="true"></i><span data-i18n="ui.settings">Настройки</span></button></nav>
 </div></main>
 <script type="module" src="/presentation/main.js"></script>
 </body></html>

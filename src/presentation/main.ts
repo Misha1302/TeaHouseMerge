@@ -1,8 +1,9 @@
 import { activateOrder } from './activate.js';
 import { animateCommitted } from './feedback.js';
-import { errors } from './messages.js';
 import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, currentGuest, moveReason, chain, collectionReady, decorUnlocked, standing, hasUnlock, type Command, type State, type Standing } from '../core/model.js';
 import { campaign as d } from '../content/campaign.js';
+import { guestIdByName, itemKey, orderTitleKey, orderSpeechKey, orderReplyKey, guestNameKey, repairTitleKey, repairRoomKey, repairDialogueKey, collectionKey, decorKey, levelKey, unlockKey, dialogueSpeaker } from '../content/locales.js';
+import { createTranslator } from './i18n.js';
 import { openSave } from '../platform/storage.js';
 import { Session } from '../platform/session.js';
 import { openPreferences, normalizePreferences, DEFAULT_PREFERENCES, type Preferences, type PreferencesPort } from '../platform/preferences.js';
@@ -32,8 +33,12 @@ let dropTarget: HTMLElement | null = null;
 let preferences: Preferences = { ...DEFAULT_PREFERENCES };
 let preferencesPort: PreferencesPort | null = null;
 const signals = new Signals();
+// One translator, rebuilt when the player changes the language. Views ask for keys and
+// never branch on the language; the count() form is the only place plurals are chosen.
+let tr = createTranslator(preferences.language);
 const cellElement = (i: number) => grid.querySelector<HTMLElement>(`[data-cell="${i}"]`);
-const title = (kind: string) => d.items[kind as keyof typeof d.items].title;
+const title = (kind: string) => tr.t(itemKey(kind));
+const guestName = (id: string | undefined) => id === undefined ? tr.t(guestNameKey('may')) : tr.t(guestNameKey(id));
 function tier(kind: string): number {
     let n = 1;
     while (true) {
@@ -67,10 +72,12 @@ function renderLevel() {
     const st = standing(session.snapshot, d);
     const levels = d.campaign.progression!.levels;
     const base = levels[st.level - 1]!.xp;
-    el('level').textContent = `Уровень ${st.level}`;
-    el('level-panel').setAttribute('aria-label',
-        `Уровень ${st.level} «${st.title}», ${st.xp}${st.next !== null ? ` из ${st.next}` : ''} очков опыта`);
-    el('xp').textContent = st.next !== null ? `${st.xp} / ${st.next} XP` : `${st.xp} XP`;
+    const name = tr.t(levelKey(st.level));
+    el('level').textContent = tr.t('ui.level', { n: st.level });
+    el('level-panel').setAttribute('aria-label', st.next !== null
+        ? tr.t('ui.levelAria', { n: st.level, title: name, xp: st.xp, next: st.next, unit: tr.count('ui.xpPoint', st.next) })
+        : tr.t('ui.levelAriaMax', { n: st.level, title: name, xp: st.xp, unit: tr.count('ui.xpPoint', st.xp) }));
+    el('xp').textContent = st.next !== null ? tr.t('ui.xpProgress', { xp: st.xp, next: st.next }) : tr.t('ui.xpTotal', { xp: st.xp });
     const share = st.next !== null ? Math.max(0, Math.min(100, Math.round((st.xp - base) / (st.next - base) * 100))) : 100;
     el('xp-bar').style.width = `${share}%`;
 }
@@ -88,7 +95,7 @@ function recipeHint(s: State): string {
     });
     if (!missing) return '';
     const prior = Object.keys(d.items).find(k => d.items[k as keyof typeof d.items].next === missing);
-    return prior ? ` Для «${title(missing)}» соедините два предмета «${title(prior)}».` : '';
+    return prior ? tr.t('ui.recipeHint', { missing: title(missing), prior: title(prior) }) : '';
 }
 function render() {
     const s = session.snapshot, progress = s.progress!;
@@ -99,15 +106,17 @@ function render() {
     el('coins').textContent = String(s.coins);
     renderLevel();
     const current = currentOrder(s, d), eligible = ready(s, d), guest = currentGuest(s, d);
-    el('order-name').textContent = current?.title ?? 'Все заказы выполнены';
-    el('order-guest').textContent = current?.guest ?? 'Мэй';
-    el('order-guest').dataset.guest = current?.guest ?? 'Мэй';
-    el('order-speech').textContent = current?.speech ?? (progress.orders >= d.campaign.orders.length ? 'Гости разошлись до завтра. Чайная закрыта.' : '');
+    el('order-name').textContent = current ? tr.t(orderTitleKey(current.id)) : tr.t('ui.allOrdersDone');
+    el('order-guest').textContent = guest ? tr.t(guestNameKey(guest.id)) : tr.t(guestNameKey('may'));
+    // The attribute is a stable id for styling, never a translated name.
+    el('order-guest').dataset.guest = guest?.id ?? 'may';
+    el('order-speech').textContent = current ? tr.t(orderSpeechKey(current.id))
+        : (progress.orders >= d.campaign.orders.length ? tr.t('ui.guestsGone') : '');
     setPortrait(el('order-portrait'), guest?.portrait ?? 'host.webp');
     el('order-progress').textContent = `${Math.min(progress.orders + 1, d.campaign.orders.length)} / ${d.campaign.orders.length}`;
-    el('order-state').textContent = !current ? 'Выполнены' : eligible ? 'Готов к выдаче' : 'Подготовьте заказ';
+    el('order-state').textContent = !current ? tr.t('ui.orderServed') : eligible ? tr.t('ui.orderReadyToServe') : tr.t('ui.orderPrepare');
     order.disabled = !eligible;
-    order.textContent = current ? `Выдать · +${current.reward}` : 'Готово';
+    order.textContent = current ? tr.t('ui.serve', { n: current.reward }) : tr.t('ui.orderComplete');
     const needs = el('order-items');
     needs.replaceChildren();
     const available = s.board.map(i => i?.kind);
@@ -120,11 +129,13 @@ function render() {
         entry.append(itemArt(kind));
         entry.title = title(kind);
         entry.setAttribute('role', 'img');
-        entry.setAttribute('aria-label', `${title(kind)} — ${pos >= 0 ? 'готово' : 'нужно создать'}`);
+        entry.setAttribute('aria-label', tr.t('ui.orderItemAria', { name: title(kind), state: tr.t(pos >= 0 ? 'ui.orderItemReady' : 'ui.orderItemNeed') }));
         needs.append(entry);
     }
     gen.disabled = s.energy < d.generator.cost;
     secondary.disabled = s.energy < d.campaign.secondary.cost;
+    el('generate-cost').textContent = tr.t('ui.energyCost', { n: d.generator.cost, energy: tr.count('ui.energy', d.generator.cost) });
+    el('generate-secondary-cost').textContent = tr.t('ui.energyCost', { n: d.campaign.secondary.cost, energy: tr.count('ui.energy', d.campaign.secondary.cost) });
     grid.style.setProperty('--cols', String(d.cols));
     grid.replaceChildren();
     s.board.forEach((item, i) => {
@@ -133,7 +144,7 @@ function render() {
         b.dataset.cell = String(i);
         b.className = 'cell' + (selected?.cell === i ? ' selected' : '') + (locked(s, d, i) ? ' locked' : '');
         b.disabled = locked(s, d, i);
-        const name = item ? title(item.kind) : b.disabled ? 'Закрыто' : 'Пусто';
+        const name = item ? title(item.kind) : b.disabled ? tr.t('ui.locked') : tr.t('ui.empty');
         b.setAttribute('aria-label', `${i + 1}: ${name}`);
         if (item) {
             b.dataset.kind = item.kind;
@@ -151,19 +162,23 @@ function render() {
     });
     if (active !== undefined) grid.querySelector<HTMLElement>(`[data-cell="${active}"]`)?.focus({ preventScroll: true });
     const task = currentRepair(s, d), dialogue = currentDialogue(s, d);
+    const taskIndex = progress.repairs;
     const unlocked = task && progress.orders >= task.afterOrders && s.coins >= task.cost && !dialogue;
     repair.disabled = !unlocked;
-    repair.textContent = task?.title ?? 'Чайная восстановлена';
-    el('repair-cost').textContent = task ? `${task.cost} монет` : '';
+    repair.textContent = task ? tr.t(repairTitleKey(taskIndex)) : tr.t('ui.teaHouseRestored');
+    el('repair-cost').textContent = task ? tr.t('ui.energyCost', { n: task.cost, energy: tr.count('ui.coin', task.cost) }) : '';
     el('room-progress').textContent = `${progress.repairs} / ${d.campaign.repairs.length}`;
-    el('room-name').textContent = progress.repairs === 0 ? 'Заброшенная чайная' : d.campaign.repairs[progress.repairs - 1]!.room;
+    el('room-name').textContent = progress.repairs === 0 ? tr.t('room.derelict') : tr.t(repairRoomKey(progress.repairs - 1));
     roomScene.dataset.stage = String(progress.repairs);
     renderDecor();
-    const speaker = dialogue?.split(':')[0] ?? 'Мэй';
+    // The speaker is fixed by the Russian canon; the translation only changes the line.
+    const speakerId = dialogue ? dialogueSpeaker(progress.repairs - 1, progress.line) : undefined;
     const storyFace = document.querySelector<HTMLElement>('.story-face')!;
-    storyFace.dataset.guest = speaker;
-    setPortrait(storyFace, d.campaign.guests.find(g => g.name === speaker)?.portrait ?? 'host.webp');
-    el('dialogue').textContent = dialogue ?? (task ? (unlocked ? 'Пора обновить чайную!' : `Выполните ${task.afterOrders} заказов, чтобы продолжить.`) : 'Чайная снова открыта!');
+    storyFace.dataset.guest = speakerId ?? 'may';
+    setPortrait(storyFace, d.campaign.guests.find(g => g.id === speakerId)?.portrait ?? 'host.webp');
+    el('dialogue').textContent = dialogue ? tr.t(repairDialogueKey(progress.repairs - 1, progress.line))
+        : task ? (unlocked ? tr.t('ui.repairReady') : tr.t('ui.repairNeed', { n: task.afterOrders, orders: tr.count('ui.orderWord', task.afterOrders) }))
+        : tr.t('ui.teaHouseOpen');
     nextDialogue.hidden = !dialogue;
     nextDialogue.disabled = !dialogue;
     el('tab-room').classList.toggle('available', Boolean(unlocked || dialogue));
@@ -171,7 +186,11 @@ function render() {
     renderPantry();
     renderCollection();
     const selectedKind = selected ? s.board[selected.cell]?.kind : undefined;
-    el('hint').textContent = selectedKind ? `Выбран предмет: ${title(selectedKind)}. Соедините с таким же или сохраните в кладовой.` : unlocked ? 'Пора заглянуть в чайную и выполнить ремонт.' : dialogue ? 'В чайной вас ждёт разговор.' : eligible ? 'Заказ готов — отдайте его гостю.' : `Соединяйте одинаковые предметы. Нажмите на генератор, чтобы пополнить поле.${recipeHint(s)}`;
+    el('hint').textContent = selectedKind ? tr.t('ui.hintSelected', { name: title(selectedKind) })
+        : unlocked ? tr.t('ui.hintRepair')
+        : dialogue ? tr.t('ui.hintDialogue')
+        : eligible ? tr.t('ui.hintOrder')
+        : tr.t('ui.hintMerge') + recipeHint(s);
     renderOrderNext();
     schedule();
 }
@@ -180,16 +199,16 @@ function renderOrderNext() {
     const element = el('order-next');
     const show = Boolean(next && hasUnlock(s, d, 'guest-preview') && currentOrder(s, d));
     element.hidden = !show;
-    element.textContent = show ? `Далее: ${next!.guest} · ${next!.title}` : '';
+    element.textContent = show ? tr.t('ui.nextGuest', { guest: guestName(next!.guest), title: tr.t(orderTitleKey(next!.id)) }) : '';
 }
 function renderPantry() {
     const pantry = session.snapshot.pantry!;
     const occupied = pantry.filter(Boolean).length;
     el('pantry-count').textContent = String(occupied);
-    el('pantry-summary').textContent = `${occupied} из ${pantry.length} мест занято`;
+    el('pantry-summary').textContent = tr.t('ui.pantrySummary', { n: occupied, total: pantry.length, places: tr.count('ui.place', pantry.length) });
     pantryStore.disabled = !selected || occupied === pantry.length;
     const selectedItem = selected ? session.snapshot.board[selected.cell] : null;
-    pantryStore.textContent = selectedItem ? `Сохранить: ${title(selectedItem.kind)}` : 'Выберите предмет на столе';
+    pantryStore.textContent = selectedItem ? tr.t('ui.storeSelected', { name: title(selectedItem.kind) }) : tr.t('ui.selectItem');
     const slots = el('pantry-slots');
     const focused = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.slot : undefined;
     slots.replaceChildren();
@@ -199,7 +218,7 @@ function renderPantry() {
         button.className = 'pantry-slot';
         button.dataset.slot = String(i);
         button.disabled = !item;
-        button.setAttribute('aria-label', item ? `Достать: ${title(item.kind)}` : 'Свободное место');
+        button.setAttribute('aria-label', item ? tr.t('ui.retrieve', { name: title(item.kind) }) : tr.t('ui.freeSlot'));
         if (item) {
             button.append(itemArt(item.kind));
             button.dataset.kind = item.kind;
@@ -221,8 +240,8 @@ function renderCollection() {
     const s = session.snapshot, discovery = s.discovery!;
     const total = Object.keys(d.items).length;
     el('collection-count').textContent = `${discovery.known.length}/${total}`;
-    collectionOpen.setAttribute('aria-label', `Альбом находок: ${discovery.known.length} из ${total}`);
-    el('collection-summary').textContent = `${discovery.known.length} из ${total} находок`;
+    collectionOpen.setAttribute('aria-label', tr.t('ui.albumAria', { n: discovery.known.length, total }));
+    el('collection-summary').textContent = tr.t('ui.albumSummary', { n: discovery.known.length, total, findings: tr.count('ui.finding', total) });
     el('collection-history').hidden = discovery.history === 'complete';
     const groups = el('collection-groups');
     const focused = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.collectionId : undefined;
@@ -232,9 +251,9 @@ function renderCollection() {
         const section = document.createElement('section');
         section.className = 'collection-group';
         const heading = document.createElement('h3');
-        heading.textContent = definition.title;
+        heading.textContent = tr.t(collectionKey(definition.id));
         const summary = document.createElement('p');
-        summary.textContent = `${kinds.filter(k => discovery.known.includes(k)).length} из ${kinds.length}`;
+        summary.textContent = `${kinds.filter(k => discovery.known.includes(k)).length} / ${kinds.length}`;
         summary.className = 'collection-subtitle';
         const items = document.createElement('ol');
         items.className = 'collection-items';
@@ -254,9 +273,9 @@ function renderCollection() {
             label.className = 'collection-label';
             // Without the album unlock an unknown tier stays hidden; with it the name is shown
             // as a goal, while the artwork and the discovery state remain unchanged.
-            label.textContent = known ? title(kind) : hasUnlock(s, d, 'album-hints') ? `${title(kind)} (не найдено)` : 'Скрыто';
+            label.textContent = known ? title(kind) : hasUnlock(s, d, 'album-hints') ? tr.t('ui.notFound', { name: title(kind) }) : tr.t('ui.hidden');
             li.append(artBox,label);
-            li.setAttribute('aria-label', `Уровень ${i+1}: ${known ? label.textContent : hasUnlock(s, d, 'album-hints') ? `${title(kind)}, предмет пока не найден` : 'предмет пока не подтверждён'}`);
+            li.setAttribute('aria-label', tr.t('ui.tierAria', { n: i + 1, state: known ? label.textContent : hasUnlock(s, d, 'album-hints') ? tr.t('ui.tierMissing', { name: title(kind) }) : tr.t('ui.tierUnconfirmed') }));
             items.append(li);
         });
         const claim = document.createElement('button');
@@ -264,7 +283,7 @@ function renderCollection() {
         claim.dataset.collectionId = definition.id;
         claim.className = 'collection-claim';
         claim.disabled = !collectionReady(s,d,definition.id);
-        claim.textContent = discovery.claimed.includes(definition.id) ? 'Награда получена' : `Награда · +${definition.reward} монет`;
+        claim.textContent = discovery.claimed.includes(definition.id) ? tr.t('ui.rewardClaimed') : tr.t('ui.reward', { n: definition.reward, coins: tr.count('ui.coin', definition.reward) });
         section.append(heading,summary,items,claim);
         groups.append(section);
     }
@@ -295,7 +314,7 @@ function renderDecor() {
     const current = d.campaign.decorations.options.find(o => o.id === s.decor);
     el('decor-control').hidden = !unlocked;
     decorOpen.disabled = !unlocked;
-    el('decor-choice').textContent = current?.title ?? 'Без украшения';
+    el('decor-choice').textContent = current ? tr.t(decorKey(current.id)) : tr.t('ui.noDecor');
     placedDecor.hidden = !unlocked || !current;
     if (current) placedDecor.dataset.decor = current.id;
     else delete placedDecor.dataset.decor;
@@ -320,7 +339,7 @@ function renderDecorOptions() {
         preview.dataset.decor = option.id;
         preview.setAttribute('aria-hidden','true');
         const label = document.createElement('span');
-        label.textContent = option.title;
+        label.textContent = tr.t(decorKey(option.id));
         button.append(preview,label);
         options.append(button);
     }
@@ -329,7 +348,7 @@ function renderDecorOptions() {
     none.className = 'decor-option';
     none.dataset.choice = 'none';
     none.setAttribute('aria-pressed', String(current === undefined));
-    none.textContent = 'Без украшения';
+    none.textContent = tr.t('ui.noDecor');
     options.append(none);
     if (focused) Array.from(options.querySelectorAll<HTMLButtonElement>('button')).find(b=>b.dataset.choice===focused)?.focus();
 }
@@ -338,8 +357,8 @@ function renderDecorOptions() {
 function grantedLabel(before: Standing, after: Standing): string {
     const fresh = after.unlocks.filter(id => !before.unlocks.includes(id));
     if (!fresh.length) return '';
-    const titles = fresh.map(id => d.campaign.progression!.unlocks.find(u => u.id === id)?.title).filter(Boolean);
-    return titles.length ? ` · ${titles.join(', ')}` : '';
+    const titles = fresh.map(id => tr.t(unlockKey(id)));
+    return ` · ${titles.join(', ')}`;
 }
 
 // Settings are shown, not spoken: they never use #message, so gameplay feedback is unchanged.
@@ -347,27 +366,57 @@ const settingsDialog = el<HTMLDialogElement>('settings-dialog');
 const settingsOpen = el<HTMLButtonElement>('settings-open'), settingsClose = el<HTMLButtonElement>('settings-close');
 const soundToggle = el<HTMLButtonElement>('settings-sound'), motionToggle = el<HTMLButtonElement>('settings-motion');
 const volumeInput = el<HTMLInputElement>('settings-volume');
+const langRu = el<HTMLButtonElement>('settings-lang-ru'), langEn = el<HTMLButtonElement>('settings-lang-en');
 function renderSettings() {
+    langRu.setAttribute('aria-pressed', String(preferences.language === 'ru'));
+    langEn.setAttribute('aria-pressed', String(preferences.language === 'en'));
+    // The row label and each button name the language in the current interface language, so
+    // the whole panel is readable in one language and EN mode holds no Cyrillic at all.
+    el('settings-language-label').textContent = tr.t('ui.language');
+    langRu.textContent = tr.t('ui.langRu');
+    langEn.textContent = tr.t('ui.langEn');
+    langRu.setAttribute('aria-label', tr.t('ui.langRuAria'));
+    langEn.setAttribute('aria-label', tr.t('ui.langEnAria'));
     soundToggle.setAttribute('aria-pressed', String(preferences.sound));
-    soundToggle.textContent = preferences.sound ? 'Включён' : 'Выключен';
+    soundToggle.textContent = tr.t(preferences.sound ? 'ui.soundOn' : 'ui.soundOff');
     // The visible row label plus the state make one unambiguous accessible name.
-    soundToggle.setAttribute('aria-label', `Звук: ${preferences.sound ? 'включён' : 'выключен'}`);
+    soundToggle.setAttribute('aria-label', tr.t('ui.soundAria', { state: tr.t(preferences.sound ? 'ui.soundOn' : 'ui.soundOff') }));
     volumeInput.value = String(preferences.volume);
     el('settings-volume-value').textContent = `${preferences.volume}%`;
     volumeInput.disabled = !preferences.sound;
     const reduced = reducedMotion();
     motionToggle.setAttribute('aria-pressed', String(preferences.motion === 'reduce'));
-    motionToggle.textContent = preferences.motion === 'reduce' ? 'Включено' : 'Выключено';
-    motionToggle.setAttribute('aria-label', `Меньше движения: ${preferences.motion === 'reduce' ? 'включено' : 'выключено'}`);
-    el('settings-motion-note').textContent = reduced
-        ? 'Движение уже уменьшено — анимации отключены.'
-        : 'Анимации включены. Можно уменьшить их, даже если система не просила.';
+    motionToggle.textContent = tr.t(preferences.motion === 'reduce' ? 'ui.motionOn' : 'ui.motionOff');
+    motionToggle.setAttribute('aria-label', tr.t('ui.motionAria', { state: tr.t(preferences.motion === 'reduce' ? 'ui.motionOn' : 'ui.motionOff') }));
+    el('settings-motion-note').textContent = reduced ? tr.t('ui.motionReduced') : tr.t('ui.motionFull');
+}
+// Static markup carries keys, so switching the language never needs a reload or a second
+// copy of the page: every [data-i18n] node is rewritten and the document language follows.
+function applyStaticText() {
+    document.documentElement.lang = tr.locale;
+    document.title = tr.t('ui.title');
+    for (const node of document.querySelectorAll<HTMLElement>('[data-i18n]')) {
+        const key = node.dataset.i18n;
+        if (key) node.textContent = tr.t(key);
+    }
+    for (const node of document.querySelectorAll<HTMLElement>('[data-i18n-aria]')) {
+        const key = node.dataset.i18nAria;
+        if (key) node.setAttribute('aria-label', tr.t(key));
+    }
+}
+// Applying the language is presentation-only: the snapshot, the revision and the record
+// stay exactly as they were, and everything on screen is redrawn from the same state.
+function applyLanguage() {
+    tr = createTranslator(preferences.language);
+    applyStaticText();
+    renderSettings();
+    if (session) render();
 }
 // Persisting a preference is best effort for this session: a failed write still applies
 // to the running game, and the next reload simply falls back to the last stored record.
 function savePreferences() {
     const next = preferences;
-    if (preferencesPort) void preferencesPort.save(next).catch(() => { if (settingsDialog.open) el('settings-message').textContent = 'Настройка применена, но не сохранилась на этом устройстве.'; });
+    if (preferencesPort) void preferencesPort.save(next).catch(() => { if (settingsDialog.open) el('settings-message').textContent = tr.t('ui.prefsNotSaved'); });
 }
 function setPreferences(change: Partial<Preferences>) {
     preferences = normalizePreferences({ ...preferences, ...change });
@@ -395,6 +444,17 @@ soundToggle.onclick = () => {
 volumeInput.oninput = () => setPreferences({ volume: Number(volumeInput.value) });
 volumeInput.onchange = () => { savePreferences(); if (preferences.sound) cue('preview'); };
 motionToggle.onclick = () => { setPreferences({ motion: preferences.motion === 'reduce' ? 'system' : 'reduce' }); savePreferences(); };
+// The language is applied immediately (no reload) and saved in the same preferences record.
+// Focus stays on the button that was pressed, so the switch is usable from the keyboard.
+function chooseLanguage(language: 'ru' | 'en') {
+    if (preferences.language === language) return;
+    setPreferences({ language });
+    applyLanguage();
+    savePreferences();
+    (language === 'ru' ? langRu : langEn).focus();
+}
+langRu.onclick = () => chooseLanguage('ru');
+langEn.onclick = () => chooseLanguage('en');
 settingsDialog.addEventListener('close', () => {
     savePreferences();
     el('settings-message').textContent = '';
@@ -462,31 +522,37 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
         if (result.effect === 'decorate' && decorDialog.open) decorDialog.close();
         if (result.effect === 'order' && previousOrder) {
             // One reward is already committed; show exactly that guest's reaction once.
-            showReaction(previousOrder.guest ?? 'Мэй', previousGuest?.portrait ?? 'host.webp',
-                previousOrder.reply ?? 'Спасибо!');
+            const reacting = previousGuest?.id ?? guestIdByName[previousOrder.guest ?? ''];
+            showReaction(guestName(reacting), previousGuest?.portrait ?? 'host.webp',
+                tr.t(orderReplyKey(previousOrder.id)));
         }
         const discovered = (result.state.discovery?.known.length ?? 0) > (previous.discovery?.known.length ?? 0);
-        const feedback = {
-            merge: discovered ? 'Новая находка в альбоме!' : 'Получен новый предмет!',
-            order: `Заказ выполнен. +${previousOrder?.reward ?? 0} монет`,
-            generate: `${discovered ? 'Новая находка' : 'Предмет создан'}. −${input.type === 'generate' && input.generator === 'secondary' ? d.campaign.secondary.cost : d.generator.cost} энергия`,
-            repair: 'Чайная обновлена. Новая клетка открыта!',
-            discard: 'Клетка освобождена.',
-            store: 'Предмет сохранён в кладовой.',
-            retrieve: 'Предмет возвращён на чайный стол.',
-            claim: `Коллекция завершена. +${result.state.coins - previous.coins} монет`,
-            decorate: result.state.decor ? 'Украшение поставлено на стол.' : 'Украшение убрано.',
-            dialogue: 'История продолжается.',
-            move: 'Предмет перемещён.',
+        const generatedCost = input.type === 'generate' && input.generator === 'secondary' ? d.campaign.secondary.cost : d.generator.cost;
+        const claimedCoins = result.state.coins - previous.coins;
+        const rewardCoins = previousOrder?.reward ?? 0;
+        const feedback: Record<string, string> = {
+            merge: tr.t(discovered ? 'ui.feedback.newDiscovery' : 'ui.feedback.newItem'),
+            order: tr.t('ui.feedback.order', { n: rewardCoins, coins: tr.count('ui.coin', rewardCoins) }),
+            generate: tr.t('ui.feedback.generate', {
+                what: tr.t(discovered ? 'ui.feedback.discovery' : 'ui.feedback.itemCreated'),
+                cost: generatedCost, energy: tr.count('ui.energy', generatedCost) }),
+            repair: tr.t('ui.feedback.repair'),
+            discard: tr.t('ui.feedback.discard'),
+            store: tr.t('ui.feedback.store'),
+            retrieve: tr.t('ui.feedback.retrieve'),
+            claim: tr.t('ui.feedback.claim', { n: claimedCoins, coins: tr.count('ui.coin', claimedCoins) }),
+            decorate: tr.t(result.state.decor ? 'ui.feedback.decorateOn' : 'ui.feedback.decorateOff'),
+            dialogue: tr.t('ui.feedback.dialogue'),
+            move: tr.t('ui.feedback.move'),
             tick: '',
         };
         if (input.type !== 'tick') {
             const before = standing(previous, d), after = standing(result.state, d);
-            const line = feedback[result.effect];
+            const line = feedback[result.effect] ?? '';
             // A new level is announced through the existing polite status line, after the
             // action's own text. No modal and no blocking of an already-clear action.
             showMessage(after.level > before.level
-                ? `${line} · Новый уровень ${after.level} «${after.title}»${grantedLabel(before, after)}`
+                ? tr.t('ui.levelUp', { line, n: after.level, title: tr.t(levelKey(after.level)), unlocks: grantedLabel(before, after) })
                 : line);
             // Cues follow the same committed result; muted or locked audio simply returns false.
             if (result.effect === 'order') cue('order');
@@ -499,7 +565,7 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
             );
         }
     } else if (result.reason !== 'NO_CHANGE') {
-        showMessage(errors[result.reason] ?? 'Действие недоступно.', result.reason === 'SAVE');
+        showMessage(tr.t(`error.${result.reason}`) || tr.t('ui.actionUnavailable'), result.reason === 'SAVE');
         // A save in flight is not a refusal: no error cue for BUSY.
         if (result.reason !== 'BUSY') cue('error');
         if (input.type === 'move' && !reducedMotion()) {
@@ -617,7 +683,7 @@ grid.addEventListener('pointerup', e => {
     const moved = Boolean(ghost) || Math.hypot(g.x - e.clientX, g.y - e.clientY) > 8;
     finishDrag();
     if (to === null) {
-        if (moved) showMessage('Перемещение отменено.');
+        if (moved) showMessage(tr.t('ui.moveCancelled'));
         return;
     }
     if (moved || g.from !== to) {
@@ -628,7 +694,7 @@ grid.addEventListener('pointerup', e => {
 function cancelGesture(e: PointerEvent) {
     if (gesture?.id === e.pointerId) {
         gesture = null;
-        if (ghost) showMessage('Перемещение отменено.');
+        if (ghost) showMessage(tr.t('ui.moveCancelled'));
         finishDrag();
     }
 }
@@ -658,6 +724,10 @@ async function boot() {
     }
     applyMotion(preferences.motion);
     signals.configure(preferences.sound, preferences.volume);
+    // The stored language is applied before the first frame, so a returning player never
+    // sees a flash of the other language and `lang`/the title match what is on screen.
+    tr = createTranslator(preferences.language);
+    applyStaticText();
     renderSettings();
     followSystemMotion(() => { applyMotion(preferences.motion); renderSettings(); });
     // The audio graph is created only by a real gesture, and only while sound is enabled.
@@ -757,7 +827,7 @@ async function boot() {
         collectionOpen.disabled = false;
     } catch (e) {
         console.error(e);
-        showMessage('Сохранение недоступно или повреждено. Оно не было перезаписано. Перезагрузите страницу после восстановления доступа.', true);
+        showMessage(tr.t('ui.saveUnavailable'), true);
     }
 }
 void boot();

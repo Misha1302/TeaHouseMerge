@@ -1,17 +1,9 @@
-export const errors: Record<string, string> = {
-    PAIR: 'Соединяются только одинаковые предметы с продолжением.',
-    CELL: 'Эта клетка недоступна.',
-    DECOR: 'Украшения откроются после второго ремонта.',
-    COLLECTION: 'Сначала завершите коллекцию или проверьте, получена ли награда.',
-    PANTRY_FULL: 'Кладовая заполнена. Верните предмет на стол.',
-    PANTRY_EMPTY: 'Это место свободно.',
-    FULL: 'Освободите место на поле.',
-    ENERGY: 'Энергия восстанавливается. Попробуйте позже.',
-    EMPTY: 'Выберите предмет на поле.',
-    REPAIR: 'Сначала выполните нужные заказы или завершите разговор.',
-    DIALOGUE: 'Разговор завершён.',
-    ORDER: 'Сначала подготовьте все предметы заказа.',
-    STALE: 'Поле изменилось. Повторите действие.',
-    BUSY: 'Сохранение…',
-    SAVE: 'Не удалось сохранить. Прогресс не изменён. Перезагрузите страницу.',
-};
+// The architectural prototype (`fixture.html`, `spike.html`) is not the game and stays
+// Russian-only; it reads the same Russian error keys instead of keeping a second copy, so a
+// reworded error cannot drift between the game and the prototype.
+import { ui } from './locales.js';
+
+export const errors: Record<string, string> = Object.fromEntries(
+    Object.entries(ui.ru)
+        .filter(([key]) => key.startsWith('error.'))
+        .map(([key, value]) => [key.slice('error.'.length), value]));
