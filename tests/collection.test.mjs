@@ -53,7 +53,7 @@ test('garden-2 migration uses only certain evidence, preserved state and no rewa
     s=validateState({...s,board:s.board.map((i,n)=>n===0?{id:s.nextId,kind:'tea-set'}:i),nextId:s.nextId+1},legacy);
     const n=decode(JSON.parse(JSON.stringify(s)),d);
     const {discovery,...rest}=n;
-    assert.deepEqual(rest,{...s,content:'garden-4',orderDone:false});
+    assert.deepEqual(rest,{...s,content:'garden-5',orderDone:false});
     assert.equal(discovery.history,'partial');
     assert.deepEqual(discovery.claimed,[]);
     assert.ok(discovery.known.includes('cup')); // fulfilled order consumed it

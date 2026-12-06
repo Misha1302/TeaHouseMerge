@@ -11,36 +11,36 @@ const guests = [
     { id: 'bo', name: 'Бо', portrait: 'bo.svg' },
 ] as const;
 const orders = [
-    { id: 'welcome', guest: 'Мэй', title: 'Чай для Мэй', needs: ['cup'], reward: 12,
+    { id: 'welcome', guest: 'Мэй', title: 'Чай для Мэй', needs: ['cup'], reward: 12, xp: 12,
       speech: 'Я вернулась в этот дом после долгой дороги. Можно мне просто чашку чая?',
       reply: 'Тот самый вкус. Теперь я дома.' },
-    { id: 'breakfast', guest: 'Хан', title: 'Тёплый завтрак', needs: ['bun'], reward: 18,
+    { id: 'breakfast', guest: 'Хан', title: 'Тёплый завтрак', needs: ['bun'], reward: 18, xp: 18,
       speech: 'Печь в мастерской потухла, а работа ждёт. Не найдётся ли чего-нибудь к чаю?',
       reply: 'Вот это завтрак! Пойду лепить горшки сытым.' },
-    { id: 'quiet-hour', guest: 'Мэй', title: 'Чайная пауза', needs: ['pot', 'dough'], reward: 24,
+    { id: 'quiet-hour', guest: 'Мэй', title: 'Чайная пауза', needs: ['pot', 'dough'], reward: 24, xp: 24,
       speech: 'Хочу накрыть стол для двух старых друзей. Нужен чайник и что-нибудь мягкое.',
       reply: 'Пусть этот час будет тихим.' },
-    { id: 'visitors', guest: 'Линь', title: 'Встреча друзей', needs: ['tea-tray', 'pastry'], reward: 36,
+    { id: 'visitors', guest: 'Линь', title: 'Встреча друзей', needs: ['tea-tray', 'pastry'], reward: 36, xp: 36,
       speech: 'С поля пришли соседи. Им бы поднос с чаем и сладкое к разговору.',
       reply: 'Соседи довольны. Спасибо, что не прогнали.' },
-    { id: 'celebrate', guest: 'Хан', title: 'Праздник у окна', needs: ['tea-set', 'cake'], reward: 60,
+    { id: 'celebrate', guest: 'Хан', title: 'Праздник у окна', needs: ['tea-set', 'cake'], reward: 60, xp: 60,
       speech: 'Мастерская закончила большой заказ. Накроем стол у окна, как в старые годы?',
       reply: 'Такого праздника здесь не было много лет.' },
-    { id: 'farewell', guest: 'Линь', title: 'Последний чай на сегодня', needs: ['cup', 'bun'], reward: 20,
+    { id: 'farewell', guest: 'Линь', title: 'Последний чай на сегодня', needs: ['cup', 'bun'], reward: 20, xp: 20,
       speech: 'Уже темнеет, а мне ещё возвращаться. Дай что-нибудь в дорогу.',
       reply: 'С этим дойду до самого дома.' },
-    { id: 'herbs', guest: 'Юнь', title: 'Настой для путников', needs: ['cup', 'dough'], reward: 28,
+    { id: 'herbs', guest: 'Юнь', title: 'Настой для путников', needs: ['cup', 'dough'], reward: 28, xp: 28,
       speech: 'Я пришла из деревни за рекой. Дорога выстудила — нужен горячий чай и что-нибудь мягкое.',
       reply: 'Вот теперь я согрелась. Я вернусь с ответной просьбой.' },
-    { id: 'boat-crew', guest: 'Бо', title: 'Партия для лодочников', needs: ['bun', 'tea-tray'], reward: 46,
+    { id: 'boat-crew', guest: 'Бо', title: 'Партия для лодочников', needs: ['bun', 'tea-tray'], reward: 46, xp: 46,
       speech: 'Команда ждёт на пристани, а отходить скоро. Соберите партию, чтобы не ушли голодными.',
       reply: 'Вся команда сыта. Держите, заработали.' },
-    { id: 'promised', guest: 'Юнь', title: 'Обещанный сбор', needs: ['pot', 'pastry'], reward: 54,
+    { id: 'promised', guest: 'Юнь', title: 'Обещанный сбор', needs: ['pot', 'pastry'], reward: 54, xp: 54,
       speech: 'Как обещала, я вернулась: деревня собирается на праздник. Нужен большой чайник и угощение.',
       reply: 'Праздник состоится. Это и ваша заслуга.' },
 ] as const satisfies readonly Order[];
 export const campaign = {
-    version: 'garden-4', cols: 6, rows: 6, blocked: [29, 34, 35],
+    version: 'garden-5', cols: 6, rows: 6, blocked: [29, 34, 35],
     items: {
         leaf: { title: 'Чайный лист', next: 'cup' },
         cup: { title: 'Чашка чая', next: 'pot' },
@@ -86,10 +86,27 @@ export const campaign = {
             { id:'bakery-chain', title:'Коллекция выпечки', root:'flour', reward:10 },
         ],
         secondary: { cost: 1, outputs: [{ kind: 'flour', weight: 3 }, { kind: 'dough', weight: 1 }] },
+        // AUTHOR_DECISION. Merge Teahouse thresholds and reward values are not confirmed
+        // (R02/R05/R06 open). XP equals the order's coin reward plus a per-repair value;
+        // the whole authored chapter yields 418 XP. Unlocks are optional explanations only,
+        // never gates, so a migrated or finished save cannot become unplayable.
+        progression: {
+            levels: [
+                { xp: 0, title: 'Ученик', unlocks: [] },
+                { xp: 30, title: 'Помощник', unlocks: ['recipe-hint'] },
+                { xp: 150, title: 'Мастер чая', unlocks: ['album-hints'] },
+                { xp: 400, title: 'Хранитель сада', unlocks: ['guest-preview'] },
+            ],
+            unlocks: [
+                { id: 'recipe-hint', title: 'Подсказка рецепта' },
+                { id: 'album-hints', title: 'Названия в альбоме' },
+                { id: 'guest-preview', title: 'Следующий гость' },
+            ],
+        },
         repairs: [
-            { title: 'Прибраться у окна', room: 'Старая чайная', cost: 12, afterOrders: 1, unlock: [29], dialogue: ['Мэй: Теперь здесь совсем другой свет!', 'Мэй: Давай приготовим что-нибудь к чаю.'] },
-            { title: 'Обновить чайный зал', room: 'Светлая чайная', cost: 36, afterOrders: 3, unlock: [34], dialogue: ['Хан: Я давно не видел чайную такой уютной.', 'Мэй: Пусть сюда приходят за теплом и тишиной.'] },
-            { title: 'Открыть чайный сад', room: 'Чайная и сад', cost: 60, afterOrders: 5, unlock: [35], dialogue: ['Линь: Аромат чая долетает до самого сада.', 'Мэй: Мы открыты! Спасибо, что вернули этот дом к жизни.'] },
+            { title: 'Прибраться у окна', room: 'Старая чайная', cost: 12, xp: 20, afterOrders: 1, unlock: [29], dialogue: ['Мэй: Теперь здесь совсем другой свет!', 'Мэй: Давай приготовим что-нибудь к чаю.'] },
+            { title: 'Обновить чайный зал', room: 'Светлая чайная', cost: 36, xp: 40, afterOrders: 3, unlock: [34], dialogue: ['Хан: Я давно не видел чайную такой уютной.', 'Мэй: Пусть сюда приходят за теплом и тишиной.'] },
+            { title: 'Открыть чайный сад', room: 'Чайная и сад', cost: 60, xp: 60, afterOrders: 5, unlock: [35], dialogue: ['Линь: Аромат чая долетает до самого сада.', 'Мэй: Мы открыты! Спасибо, что вернули этот дом к жизни.'] },
         ],
     },
 } as const satisfies Definition;

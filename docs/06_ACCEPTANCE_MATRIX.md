@@ -28,7 +28,7 @@
 | T-FR-12 | FR-12 | Энергия, заряд и дедлайны | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-13 | FR-13 | Валюты и баланс | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-14 | FR-14 | Коллекции и discovery | PARTIAL | Альбом, миграция частичной истории и однократные награды. |
-| T-FR-15 | FR-15 | Уровни, XP и unlocks | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
+| T-FR-15 | FR-15 | Уровни, XP и unlocks | PARTIAL | Пороги/XP/unlocks — контент, XP — проекция progress, однократность при STALE/SAVE/reload и миграция garden-1…garden-4 проверены unit; уровень 1→4, сообщение и 320 px — реальной игрой. tests/progression.test.mjs; tests/progression_e2e.py. Числа — AUTHOR_DECISION, паритет открыт. |
 | T-FR-16 | FR-16 | Темп прогрессии и цели | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-17 | FR-17 | Восстановление чайной | PARTIAL | Три ремонта первой авторской главы. |
 | T-FR-18 | FR-18 | Декорации и камера | PARTIAL | Один слот, три варианта и сохранение после следующего ремонта; дальнейшие комнаты и камера открыты. |

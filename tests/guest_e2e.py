@@ -197,14 +197,14 @@ def to_chapter_end(browser, url):
         page.reload()
         expect(page.locator("#app")).not_to_have_attribute("inert", "")
         migrated = stored_progress(page, database=DATABASE)
-        assert migrated["content"] == "garden-4", migrated["content"]
+        assert migrated["content"] == "garden-5", migrated["content"]
         assert migrated["orderDone"] is False
         for field in ("board", "nextId", "energy", "coins", "rng", "clock", "deadline",
                       "progress", "pantry", "discovery", "decor"):
             assert migrated.get(field) == legacy.get(field), field
         coins(page, 62)
         assert page.locator(".cell.locked").count() == 0
-        print("PASS played six-order save relabelled as garden-3 reopens on garden-4 with progress intact", flush=True)
+        print("PASS played six-order save relabelled as garden-3 reopens on garden-5 with progress intact", flush=True)
         return migrated
 
 

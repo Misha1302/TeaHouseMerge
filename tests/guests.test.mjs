@@ -154,7 +154,7 @@ test('a finished six-order garden-3 save reopens with the two new guests and kee
     assert.deepEqual(migrated.progress, legacyDone.progress);
     assert.deepEqual(migrated.discovery, legacyDone.discovery);
     // The new content becomes available instead of silently staying finished.
-    assert.equal(migrated.content, 'garden-4');
+    assert.equal(migrated.content, 'garden-5');
     assert.equal(migrated.orderDone, false);
     assert.equal(currentOrder(migrated, d).guest, 'Юнь');
     const continued = act(migrated, { type: 'generate' });

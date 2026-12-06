@@ -3,15 +3,18 @@ export type Item = {
     readonly kind: string;
 };
 type Generator = { readonly cost: number; readonly outputs: readonly { readonly kind: string; readonly weight: number }[] };
-export type Order = { readonly id: string; readonly needs: readonly string[]; readonly reward: number; readonly guest?: string; readonly title?: string; readonly speech?: string; readonly reply?: string };
+export type Order = { readonly id: string; readonly needs: readonly string[]; readonly reward: number; readonly xp?: number; readonly guest?: string; readonly title?: string; readonly speech?: string; readonly reply?: string };
 export type Guest = { readonly id: string; readonly name: string; readonly portrait: string };
-export type Renovation = { readonly title: string; readonly room: string; readonly cost: number; readonly afterOrders: number; readonly unlock: readonly number[]; readonly dialogue: readonly string[] };
+export type Renovation = { readonly title: string; readonly room: string; readonly cost: number; readonly xp?: number; readonly afterOrders: number; readonly unlock: readonly number[]; readonly dialogue: readonly string[] };
 export type Collection = { readonly id: string; readonly title: string; readonly root: string; readonly reward: number };
 export type Discovery = { readonly known: readonly string[]; readonly claimed: readonly string[]; readonly history: 'complete' | 'partial' };
 export type Decoration = { readonly id: string; readonly title: string };
 export type DecorAnchor = { readonly stage: number; readonly x: number; readonly y: number; readonly width: number };
 export type Decorations = { readonly afterRepair: number; readonly options: readonly Decoration[]; readonly anchors: readonly DecorAnchor[] };
-export type Campaign = { readonly orders: readonly Order[]; readonly secondary: Generator; readonly repairs: readonly Renovation[]; readonly guests?: readonly Guest[]; readonly pantrySlots?: number; readonly collections?: readonly Collection[]; readonly decorations?: Decorations };
+export type Level = { readonly xp: number; readonly title: string; readonly unlocks: readonly string[] };
+export type Unlock = { readonly id: string; readonly title: string };
+export type Progression = { readonly levels: readonly Level[]; readonly unlocks: readonly Unlock[] };
+export type Campaign = { readonly orders: readonly Order[]; readonly secondary: Generator; readonly repairs: readonly Renovation[]; readonly guests?: readonly Guest[]; readonly pantrySlots?: number; readonly collections?: readonly Collection[]; readonly decorations?: Decorations; readonly progression?: Progression };
 export type Progress = { readonly orders: number; readonly repairs: number; readonly line: number };
 export type Definition = {
     readonly version: string;
@@ -132,7 +135,7 @@ export function validateDefinition(d: Definition): void {
     if (d.initial.some(k => k !== null && !has(k)) || !nat(d.generator.cost) || d.generator.cost < 1 || d.generator.cost > d.economy.cap || !nat(d.economy.cap) || !nat(d.economy.interval) || d.economy.interval < 1 || !nat(weights) || weights < 1 || d.generator.outputs.some(o => !has(o.kind) || !nat(o.weight) || o.weight < 1) || !d.order.id || !d.order.needs.length || d.order.needs.some(k => !has(k)) || !nat(d.order.reward))
         throw Error('invalid content');
     if (d.campaign) {
-        const { orders, secondary, repairs, guests, pantrySlots, collections, decorations } = d.campaign;
+        const { orders, secondary, repairs, guests, pantrySlots, collections, decorations, progression } = d.campaign;
         if (guests) {
             if (!guests.length || new Set(guests.map(g => g.id)).size !== guests.length || new Set(guests.map(g => g.name)).size !== guests.length ||
                 guests.some(g => !g.id || !g.name || !g.portrait || !/^[a-z0-9][a-z0-9.-]*$/.test(g.portrait)))
@@ -141,6 +144,8 @@ export function validateDefinition(d: Definition): void {
             if (orders.some(o => !o.guest || !names.has(o.guest))) throw Error('order guest');
         }
         if (orders.some(o => (o.speech !== undefined && !o.speech) || (o.reply !== undefined && !o.reply))) throw Error('order dialogue');
+        if (orders.some(o => o.xp !== undefined && !nat(o.xp)) || repairs.some(r => r.xp !== undefined && !nat(r.xp)))
+            throw Error('campaign experience');
         if (pantrySlots !== undefined && (!nat(pantrySlots) || pantrySlots < 1 || pantrySlots > 100)) throw Error('pantry capacity');
         if (!orders.length || orders[0]?.id !== d.order.id || orders[0]?.reward !== d.order.reward || orders[0]?.needs.join('\0') !== d.order.needs.join('\0') || new Set(orders.map(o => o.id)).size !== orders.length || orders.some(o => !o.id || !o.needs.length || o.needs.some(k => !has(k)) || !nat(o.reward)))
             throw Error('campaign orders');
@@ -185,6 +190,19 @@ export function validateDefinition(d: Definition): void {
                 if (!d.blocked.includes(i) || unlocked.has(i)) throw Error('campaign unlock');
                 unlocked.add(i);
             }
+        }
+        if (progression) {
+            const { levels, unlocks } = progression;
+            if (!levels.length || levels[0]!.xp !== 0 ||
+                levels.some((l, i) => !l.title || !nat(l.xp) || (i > 0 && l.xp <= levels[i - 1]!.xp)) ||
+                new Set(unlocks.map(u => u.id)).size !== unlocks.length || unlocks.some(u => !u.id || !u.title))
+                throw Error('progression graph');
+            // Every unlock must belong to a level and be produced by the configured content;
+            // no level may reference an unlock the game never grants.
+            const declared = new Set(unlocks.map(u => u.id));
+            const granted = levels.flatMap(l => [...l.unlocks]);
+            if (new Set(granted).size !== granted.length || granted.some(id => !declared.has(id)))
+                throw Error('progression unlock');
         }
     }
 }
@@ -270,6 +288,39 @@ export function currentRepair(s: State, d: Definition): Renovation | undefined {
 }
 export function currentDialogue(s: State, d: Definition): string | undefined {
     return d.campaign?.repairs[(s.progress?.repairs ?? 0) - 1]?.dialogue[s.progress?.line ?? 0];
+}
+// XP, level and unlocks are a projection of the authenticated progress, never a stored
+// counter. A stale replay or a failed save therefore cannot add XP twice, and a save whose
+// XP field was tampered with cannot exist because there is no such field.
+export function experience(s: Pick<State, 'progress'>, d: Definition): number {
+    const campaign = d.campaign;
+    if (!campaign?.progression) return 0;
+    const orders = campaign.orders.slice(0, s.progress?.orders ?? 0).reduce((n, o) => n + (o.xp ?? 0), 0);
+    const repairs = campaign.repairs.slice(0, s.progress?.repairs ?? 0).reduce((n, r) => n + (r.xp ?? 0), 0);
+    return orders + repairs;
+}
+export type Standing = {
+    readonly xp: number;
+    readonly level: number;
+    readonly title: string;
+    readonly next: number | null;
+    readonly unlocks: readonly string[];
+};
+export function standing(s: Pick<State, 'progress'>, d: Definition): Standing {
+    const levels = d.campaign?.progression?.levels;
+    const xp = experience(s, d);
+    if (!levels?.length) return { xp, level: 1, title: '', next: null, unlocks: [] };
+    // validateDefinition guarantees levels[0].xp === 0 and strictly increasing thresholds.
+    let level = 1;
+    while (level < levels.length && xp >= levels[level]!.xp) level++;
+    const current = levels[level - 1]!;
+    return {
+        xp, level, title: current.title, next: levels[level]?.xp ?? null,
+        unlocks: levels.slice(0, level).flatMap(l => [...l.unlocks]),
+    };
+}
+export function hasUnlock(s: Pick<State, 'progress'>, d: Definition, id: string): boolean {
+    return standing(s, d).unlocks.includes(id);
 }
 export function ready(s: State, d: Definition): number[] | null {
     const order = currentOrder(s, d);

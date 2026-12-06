@@ -1,7 +1,7 @@
 import { activateOrder } from './activate.js';
 import { animateCommitted } from './feedback.js';
 import { errors } from './messages.js';
-import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, currentGuest, moveReason, chain, collectionReady, decorUnlocked, type Command } from '../core/model.js';
+import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, currentGuest, moveReason, chain, collectionReady, decorUnlocked, standing, hasUnlock, type Command, type State, type Standing } from '../core/model.js';
 import { campaign as d } from '../content/campaign.js';
 import { openSave } from '../platform/storage.js';
 import { Session } from '../platform/session.js';
@@ -57,6 +57,33 @@ function view(room: boolean) {
     el('tab-board').setAttribute('aria-pressed', String(!room));
     el('tab-room').setAttribute('aria-pressed', String(room));
 }
+function renderLevel() {
+    const st = standing(session.snapshot, d);
+    const levels = d.campaign.progression!.levels;
+    const base = levels[st.level - 1]!.xp;
+    el('level').textContent = `Уровень ${st.level}`;
+    el('level-panel').setAttribute('aria-label',
+        `Уровень ${st.level} «${st.title}», ${st.xp}${st.next !== null ? ` из ${st.next}` : ''} очков опыта`);
+    el('xp').textContent = st.next !== null ? `${st.xp} / ${st.next} XP` : `${st.xp} XP`;
+    const share = st.next !== null ? Math.max(0, Math.min(100, Math.round((st.xp - base) / (st.next - base) * 100))) : 100;
+    el('xp-bar').style.width = `${share}%`;
+}
+// A recipe hint is an optional explanation of the next merge, never a gate on control.
+function recipeHint(s: State): string {
+    if (!hasUnlock(s, d, 'recipe-hint')) return '';
+    const order = currentOrder(s, d);
+    if (!order) return '';
+    const available = s.board.map(i => i?.kind);
+    const missing = order.needs.find(kind => {
+        const pos = available.indexOf(kind);
+        if (pos < 0) return true;
+        available[pos] = undefined;
+        return false;
+    });
+    if (!missing) return '';
+    const prior = Object.keys(d.items).find(k => d.items[k as keyof typeof d.items].next === missing);
+    return prior ? ` Для «${title(missing)}» соедините два предмета «${title(prior)}».` : '';
+}
 function render() {
     const s = session.snapshot, progress = s.progress!;
     if (selected && selected.revision !== s.revision) selected = null;
@@ -64,6 +91,7 @@ function render() {
     const active = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.cell : undefined;
     el('energy').textContent = String(s.energy);
     el('coins').textContent = String(s.coins);
+    renderLevel();
     const current = currentOrder(s, d), eligible = ready(s, d), guest = currentGuest(s, d);
     el('order-name').textContent = current?.title ?? 'Все заказы выполнены';
     el('order-guest').textContent = current?.guest ?? 'Мэй';
@@ -137,8 +165,16 @@ function render() {
     renderPantry();
     renderCollection();
     const selectedKind = selected ? s.board[selected.cell]?.kind : undefined;
-    el('hint').textContent = selectedKind ? `Выбран предмет: ${title(selectedKind)}. Соедините с таким же или сохраните в кладовой.` : unlocked ? 'Пора заглянуть в чайную и выполнить ремонт.' : dialogue ? 'В чайной вас ждёт разговор.' : eligible ? 'Заказ готов — отдайте его гостю.' : 'Соединяйте одинаковые предметы. Нажмите на генератор, чтобы пополнить поле.';
+    el('hint').textContent = selectedKind ? `Выбран предмет: ${title(selectedKind)}. Соедините с таким же или сохраните в кладовой.` : unlocked ? 'Пора заглянуть в чайную и выполнить ремонт.' : dialogue ? 'В чайной вас ждёт разговор.' : eligible ? 'Заказ готов — отдайте его гостю.' : `Соединяйте одинаковые предметы. Нажмите на генератор, чтобы пополнить поле.${recipeHint(s)}`;
+    renderOrderNext();
     schedule();
+}
+function renderOrderNext() {
+    const s = session.snapshot, next = d.campaign.orders[(s.progress?.orders ?? 0) + 1];
+    const element = el('order-next');
+    const show = Boolean(next && hasUnlock(s, d, 'guest-preview') && currentOrder(s, d));
+    element.hidden = !show;
+    element.textContent = show ? `Далее: ${next!.guest} · ${next!.title}` : '';
 }
 function renderPantry() {
     const pantry = session.snapshot.pantry!;
@@ -210,9 +246,11 @@ function renderCollection() {
             }
             const label = document.createElement('span');
             label.className = 'collection-label';
-            label.textContent = known ? title(kind) : 'Скрыто';
+            // Without the album unlock an unknown tier stays hidden; with it the name is shown
+            // as a goal, while the artwork and the discovery state remain unchanged.
+            label.textContent = known ? title(kind) : hasUnlock(s, d, 'album-hints') ? `${title(kind)} (не найдено)` : 'Скрыто';
             li.append(artBox,label);
-            li.setAttribute('aria-label', `Уровень ${i+1}: ${known ? label.textContent : 'предмет пока не подтверждён'}`);
+            li.setAttribute('aria-label', `Уровень ${i+1}: ${known ? label.textContent : hasUnlock(s, d, 'album-hints') ? `${title(kind)}, предмет пока не найден` : 'предмет пока не подтверждён'}`);
             items.append(li);
         });
         const claim = document.createElement('button');
@@ -288,6 +326,14 @@ function renderDecorOptions() {
     none.textContent = 'Без украшения';
     options.append(none);
     if (focused) Array.from(options.querySelectorAll<HTMLButtonElement>('button')).find(b=>b.dataset.choice===focused)?.focus();
+}
+
+// The next level's unlocks are content titles; the toast names what became available.
+function grantedLabel(before: Standing, after: Standing): string {
+    const fresh = after.unlocks.filter(id => !before.unlocks.includes(id));
+    if (!fresh.length) return '';
+    const titles = fresh.map(id => d.campaign.progression!.unlocks.find(u => u.id === id)?.title).filter(Boolean);
+    return titles.length ? ` · ${titles.join(', ')}` : '';
 }
 
 function showMessage(text: string, persistent = false) {
@@ -368,7 +414,15 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
             move: 'Предмет перемещён.',
             tick: '',
         };
-        if (input.type !== 'tick') showMessage(feedback[result.effect]);
+        if (input.type !== 'tick') {
+            const before = standing(previous, d), after = standing(result.state, d);
+            const line = feedback[result.effect];
+            // A new level is announced through the existing polite status line, after the
+            // action's own text. No modal and no blocking of an already-clear action.
+            showMessage(after.level > before.level
+                ? `${line} · Новый уровень ${after.level} «${after.title}»${grantedLabel(before, after)}`
+                : line);
+        }
         if (input.type === 'move' && !motion.matches) {
             cellElement(input.to)?.animate(
                 [{ transform: 'scale(.88)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }],
