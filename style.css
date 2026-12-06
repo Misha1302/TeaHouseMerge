@@ -166,3 +166,6 @@ main:has(#room-view:not([hidden])) h1{font-size:23px}
 #save-recovery button{min-height:44px;background:#365b46;color:#fff1c7;border:1px solid #9c976a;border-radius:8px;padding:8px 12px;font-size:14px}
 #save-recovery button:focus-visible{outline:2px solid #fff1c7;outline-offset:2px}
 #save-recovery-note{flex-basis:100%;margin:0;font-size:13px;color:#e3ddbd}
+/* FR-24 R7: while the game is inert, its skeleton must not read as a playable screen. */
+#app[inert]{opacity:.28;filter:grayscale(.7);pointer-events:none}
+#save-recovery{position:relative;z-index:1}

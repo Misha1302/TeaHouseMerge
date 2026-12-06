@@ -210,6 +210,60 @@ def the_record_is_never_overwritten(browser, url):
         print("PASS FR-24 an unreadable record survives reloads untouched", flush=True)
 
 
+def failure_screen_speaks_the_chosen_language(browser, url):
+    """R8: a player who chose English must not be shown Russian on the failure screen."""
+    with game(browser, 390, 844, True) as page:
+        page.goto(url)
+        booted(page)
+        page.locator("#settings-open").click()
+        page.locator("#settings-lang-en").click()
+        page.locator("#settings-close").click()
+        page.wait_for_timeout(200)
+        corrupt(page)
+        visible_cyrillic = page.evaluate(
+            """() => {
+                const cyr = /[\u0400-\u04FF]/;
+                return [...document.querySelectorAll('body *')].filter(e => {
+                    const r = e.getBoundingClientRect();
+                    if (r.width === 0 || r.height === 0) return false;
+                    if (e.children.length) return false;
+                    const text = (e.textContent || '').trim();
+                    return text && cyr.test(text);
+                }).map(e => [e.id || e.tagName, e.textContent.trim()]);
+            }"""
+        )
+        assert visible_cyrillic == [], (
+            f"R8 Russian text is shown to an English player on the failure screen: {visible_cyrillic!r}"
+        )
+        print("PASS FR-24 the failure screen stays in the chosen language", flush=True)
+
+
+def inert_app_does_not_look_playable(browser, url):
+    """R7: the skeleton under an inert app must not pass for a live game.
+
+    Measured, not judged by eye: the rendered subtree is visibly dimmed/desaturated, and the
+    recovery controls keep full opacity so they stay readable.
+    """
+    with game(browser, 390, 844, True) as page:
+        page.goto(url)
+        booted(page)
+        corrupt(page)
+        style = page.evaluate(
+            """() => {
+                const app = getComputedStyle(document.querySelector('#app'));
+                const box = getComputedStyle(document.querySelector('#save-recovery'));
+                return {opacity: parseFloat(app.opacity), filter: app.filter, boxOpacity: parseFloat(box.opacity)};
+            }"""
+        )
+        assert style["opacity"] < 0.9, (
+            f"R7 the inert game is drawn at full strength: {style!r}"
+        )
+        assert style["boxOpacity"] == 1, (
+            f"R7 the recovery controls are dimmed with the dead game: {style!r}"
+        )
+        print(f"PASS FR-24 the inert game is visibly not playable (opacity {style['opacity']})", flush=True)
+
+
 def storage_outage_is_not_a_broken_record(browser, url):
     """R1, second half: an unavailable store must not claim the record is damaged."""
     context = browser.new_context(
@@ -245,6 +299,8 @@ def main():
                 reset_needs_confirmation(browser, url)
                 reset_starts_a_new_profile(browser, url)
                 the_record_is_never_overwritten(browser, url)
+                inert_app_does_not_look_playable(browser, url)
+                failure_screen_speaks_the_chosen_language(browser, url)
                 storage_outage_is_not_a_broken_record(browser, url)
             finally:
                 browser.close()

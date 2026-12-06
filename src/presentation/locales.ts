@@ -63,6 +63,10 @@ export const ui = {
         'ui.motionFull': 'Анимации включены. Можно уменьшить их, даже если система не просила.',
 
         'ui.level': 'Уровень {n}',
+        'ui.levelStatic': 'Уровень',
+        'ui.orderFallback': 'Заказ',
+        'ui.serveFallback': 'Выдать',
+        'ui.energyCostOne': '1 энергия',
         'ui.levelAria': 'Уровень {n} «{title}», {xp} из {next} {unit}',
         'ui.levelAriaMax': 'Уровень {n} «{title}», {xp} {unit}',
         'ui.xpProgress': '{xp} / {next} XP',
@@ -233,6 +237,10 @@ export const ui = {
         'ui.motionFull': 'Animations are on. You can reduce them even if the system did not ask.',
 
         'ui.level': 'Level {n}',
+        'ui.levelStatic': 'Level',
+        'ui.orderFallback': 'Order',
+        'ui.serveFallback': 'Serve',
+        'ui.energyCostOne': '1 energy',
         'ui.levelAria': 'Level {n} “{title}”, {xp} of {next} {unit}',
         'ui.levelAriaMax': 'Level {n} “{title}”, {xp} {unit}',
         'ui.xpProgress': '{xp} / {next} XP',

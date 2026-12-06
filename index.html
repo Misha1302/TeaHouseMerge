@@ -13,7 +13,7 @@
   </div></div>
   <h1 data-i18n="ui.title">Чайный сад</h1>
   <div class="level-bar" id="level-panel">
-    <span class="level-rank" id="level">Уровень 1</span>
+    <span class="level-rank" id="level" data-i18n="ui.levelStatic">Уровень 1</span>
     <span class="xp-track" aria-hidden="true"><i id="xp-bar"></i></span>
     <span class="xp-count" id="xp">0 XP</span>
   </div>
@@ -24,15 +24,15 @@
 <section id="board-view">
   <div id="guest-reaction" role="status" aria-live="polite" hidden><span id="reaction-face" aria-hidden="true"></span><div><b id="reaction-guest"></b><p id="reaction-text"></p></div></div>
   <div class="order-panel"><div class="portrait" id="order-portrait" aria-hidden="true"></div>
-  <div class="order-copy"><div class="caption"><span data-i18n="ui.guestCaption">Гость ·</span> <span id="order-guest"></span></div><h2 id="order-name">Заказ</h2><span id="order-state"></span><span id="order-next" hidden></span></div>
-  <div class="order-action"><div id="order-items"></div><button id="order" disabled>Выдать</button></div>
+  <div class="order-copy"><div class="caption"><span data-i18n="ui.guestCaption">Гость ·</span> <span id="order-guest"></span></div><h2 id="order-name" data-i18n="ui.orderFallback">Заказ</h2><span id="order-state"></span><span id="order-next" hidden></span></div>
+  <div class="order-action"><div id="order-items"></div><button id="order" disabled data-i18n="ui.serveFallback">Выдать</button></div>
   <p id="order-speech"></p></div>
   <div class="play">
     <div class="board-title"><h2 data-i18n="ui.teaTable">Чайный стол</h2><span><span data-i18n="ui.orderLabel">Заказ</span> <b id="order-progress"></b></span></div>
     <div class="board-frame"><div id="board" data-i18n-aria="ui.boardAria" aria-label="Игровое поле"></div></div>
     <div class="makers">
-      <button id="generate" disabled><span class="item-art" data-art="basket"></span><span><span data-i18n="ui.brewTea">Собрать чай</span><small id="generate-cost">1 энергия</small></span></button>
-      <button id="generate-secondary" disabled><span class="item-art" data-art="steamer"></span><span><span data-i18n="ui.kneadDough">Замесить тесто</span><small id="generate-secondary-cost">1 энергия</small></span></button>
+      <button id="generate" disabled><span class="item-art" data-art="basket"></span><span><span data-i18n="ui.brewTea">Собрать чай</span><small id="generate-cost" data-i18n="ui.energyCostOne">1 энергия</small></span></button>
+      <button id="generate-secondary" disabled><span class="item-art" data-art="steamer"></span><span><span data-i18n="ui.kneadDough">Замесить тесто</span><small id="generate-secondary-cost" data-i18n="ui.energyCostOne">1 энергия</small></span></button>
     </div>
     <div class="guide"><p id="hint"></p><button id="pantry-open" aria-haspopup="dialog"><span data-i18n="ui.pantry">Кладовая</span> <span id="pantry-count">0</span></button><button id="discard" data-i18n="ui.delete" disabled>Удалить</button></div>
   </div>
