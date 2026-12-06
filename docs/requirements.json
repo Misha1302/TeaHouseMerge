@@ -822,10 +822,10 @@
    "acceptance": "npm ci, tsc, build, tests, CI logs; compare installed versions",
    "product_status": "PLANNED",
    "spike_status": "PARTIAL",
-   "verification": "npm run lint; npm run test; npm run test:e2e",
-   "blocker": "full product/device/browser/reference validation outstanding",
-   "evidence_locator": "external evidence receipt for tested Git SHA; limited scope",
-   "tested_revision": null,
+   "verification": "npm run lint (includes scripts/toolchain.py); npm run test; npm run test:e2e",
+   "blocker": "Согласованность тулчейна теперь проверяется, а не держится на памяти: engines.node/.nvmrc/CI node-version совпадают (22.16.0), lockfile v3 закоммичен, CI зовёт только существующие скрипты и обязательно lint/typecheck/test/build/test:e2e, Python-пины точные (playwright==1.57.0, Pillow==12.3.0), артефактов редактора нет. 4 негативных контроля сработали. Открыто: локальный node 22.22.2 против пина 22.16.0 — дрейф среды, записан как DRIFT и не валит проверку; прогон на чистом клоне как отдельное доказательство не снят.",
+   "evidence_locator": "scripts/toolchain.py; docs/workstreams/NFR-09-toolchain.md; .github/workflows/ci.yml",
+   "tested_revision": "840e560",
    "user_acceptance": "NOT_RUN"
   },
   {
@@ -1856,11 +1856,11 @@
    "dependencies": [],
    "deliverable": "Воспроизводимость разработки",
    "acceptance": "npm ci, tsc, build, tests, CI logs; compare installed versions",
-   "verification": "npm run lint; npm run test; npm run test:e2e",
-   "status": "PLANNED",
-   "blocker": "full product/device/browser/reference validation outstanding",
-   "evidence_locator": null,
-   "tested_revision": null
+   "verification": "npm run lint (includes scripts/toolchain.py); npm run test; npm run test:e2e",
+   "status": "PARTIAL",
+   "blocker": "Согласованность тулчейна теперь проверяется, а не держится на памяти: engines.node/.nvmrc/CI node-version совпадают (22.16.0), lockfile v3 закоммичен, CI зовёт только существующие скрипты и обязательно lint/typecheck/test/build/test:e2e, Python-пины точные (playwright==1.57.0, Pillow==12.3.0), артефактов редактора нет. 4 негативных контроля сработали. Открыто: локальный node 22.22.2 против пина 22.16.0 — дрейф среды, записан как DRIFT и не валит проверку; прогон на чистом клоне как отдельное доказательство не снят.",
+   "evidence_locator": "scripts/toolchain.py; docs/workstreams/NFR-09-toolchain.md; .github/workflows/ci.yml",
+   "tested_revision": "840e560"
   },
   {
    "id": "T-NFR-10",

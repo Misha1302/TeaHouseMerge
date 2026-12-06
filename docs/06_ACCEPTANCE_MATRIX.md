@@ -72,7 +72,7 @@
 | T-NFR-06 | NFR-06 | Адаптация экрана и доступность | PLANNED | PLANNED: Playwright geometry/screenshots + real device, keyboard/accessibility audit; full product/device/browser/reference validation outstanding |
 | T-NFR-07 | NFR-07 | Сохранность данных | PLANNED | npm run lint; npm run test; npm run test:e2e; full product/device/browser/reference validation outstanding |
 | T-NFR-08 | NFR-08 | Безопасность и приватность | PLANNED | PLANNED: secret/dependency scan, security review, sandbox replay, data-flow audit; full product/device/browser/reference validation outstanding |
-| T-NFR-09 | NFR-09 | Воспроизводимость разработки | PLANNED | npm run lint; npm run test; npm run test:e2e; full product/device/browser/reference validation outstanding |
+| T-NFR-09 | NFR-09 | Воспроизводимость разработки | PARTIAL | npm run lint (scripts/toolchain.py pins node/lock/CI/python); tested 840e560; local node drift recorded, clean-clone proof and physical gate pending |
 | T-NFR-10 | NFR-10 | Качество контента и права | PLANNED | PLANNED: validator + manifest review + approved art samples; full product/device/browser/reference validation outstanding |
 | T-NFR-11 | NFR-11 | Измеримый паритет | PLANNED | PLANNED: R01–R08, parity matrix, independently approved criteria, human QA; full product/device/browser/reference validation outstanding |
 | T-NFR-12 | NFR-12 | Простота UX | PLANNED | PLANNED: 10+ target users, task protocol and recordings with consent; owner acceptance; full product/device/browser/reference validation outstanding |
