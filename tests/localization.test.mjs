@@ -107,7 +107,7 @@ test('plural nouns read correctly inside real sentences', () => {
     assert.equal(t.t('ui.feedback.order', { n: 12, coins: t.count('ui.coin', 12) }), 'Заказ выполнен. +12 монет');
     assert.equal(t.t('ui.feedback.order', { n: 1, coins: t.count('ui.coin', 1) }), 'Заказ выполнен. +1 монета');
     assert.equal(t.t('ui.feedback.order', { n: 2, coins: t.count('ui.coin', 2) }), 'Заказ выполнен. +2 монеты');
-    assert.equal(t.t('ui.repairNeed', { n: 3, orders: t.count('ui.orderWord', 3) }), 'Выполните 3 заказа, чтобы продолжить.');
+    assert.equal(t.t('ui.repairNeed', { n: 3, orders: t.count('ui.orderWord', 3) }), 'Выполните 3 заказа, чтобы обновить чайную.');
     assert.equal(t.t('ui.pantrySummary', { n: 1, total: 6, places: t.count('ui.place', 6) }), '1 из 6 мест занято');
     assert.equal(en.t('ui.feedback.order', { n: 2, coins: en.count('ui.coin', 2) }), 'Order served. +2 coins');
 });

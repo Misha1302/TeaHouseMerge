@@ -38,8 +38,9 @@
 </section>
 <section id="room-view" hidden>
   <div id="room-scene" data-stage="0"><div class="placed-decor" hidden aria-hidden="true"></div><div class="scene-title"><div class="caption"><span data-i18n="ui.restorationCaption">Восстановление ·</span> <span id="room-progress"></span></div><h2 id="room-name"></h2></div></div>
-  <div class="story"><div class="story-face" aria-hidden="true"></div><p id="dialogue"></p><button id="next-dialogue" data-i18n="ui.next" hidden>Дальше</button></div>
-  <div class="repair-bar"><button id="repair" disabled>Восстановить</button><span id="repair-cost"></span></div><div id="decor-control" hidden><button id="decor-open" type="button" aria-haspopup="dialog" data-i18n="ui.chooseDecor">Выбрать украшение</button><span id="decor-choice">Без украшения</span></div>
+  <div class="story" id="story"><div class="story-face" aria-hidden="true"></div><p id="dialogue"></p><button id="next-dialogue" data-i18n="ui.next" hidden>Дальше</button></div>
+  <p id="room-hint" class="room-hint"></p>
+  <p id="repair-state" hidden></p><div class="repair-bar"><button id="repair" disabled>Восстановить</button><span id="repair-cost"></span></div><div id="decor-control" hidden><button id="decor-open" type="button" aria-haspopup="dialog" data-i18n="ui.chooseDecor">Выбрать украшение</button><span id="decor-choice">Без украшения</span></div>
 </section>
 <dialog id="pantry-dialog" aria-labelledby="pantry-title">
   <div class="pantry-head"><div><h2 id="pantry-title" data-i18n="ui.pantry">Кладовая</h2><p id="pantry-summary"></p></div><button id="pantry-close" type="button" data-i18n-aria="ui.closePantry" aria-label="Закрыть кладовую"><span data-i18n="ui.close">Закрыть</span></button></div>

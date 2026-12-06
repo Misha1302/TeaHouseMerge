@@ -214,9 +214,22 @@ function render() {
     const storyFace = document.querySelector<HTMLElement>('.story-face')!;
     storyFace.dataset.guest = speakerId ?? 'may';
     setPortrait(storyFace, d.campaign.guests.find(g => g.id === speakerId)?.portrait ?? 'host.webp');
-    el('dialogue').textContent = dialogue ? tr.t(repairDialogueKey(progress.repairs - 1, progress.line))
-        : task ? (unlocked ? tr.t('ui.repairReady') : tr.t('ui.repairNeed', { n: task.afterOrders, orders: tr.count('ui.orderWord', task.afterOrders) }))
-        : tr.t('ui.teaHouseOpen');
+    // The story paragraph carries only the story. A blocked repair is a state of the repair
+    // button, so its reason lives in its own line: a talking portrait must not read out an
+    // interface precondition (FR-02, F3).
+    // The story block exists only while there is a story to tell. Its portrait, its paragraph
+    // and its "next" button are one thing; a blocked repair is a different thing altogether.
+    el('dialogue').textContent = dialogue ? tr.t(repairDialogueKey(progress.repairs - 1, progress.line)) : '';
+    el('story').hidden = !dialogue;
+    const repairState = el('repair-state');
+    repairState.hidden = !task || Boolean(dialogue) || Boolean(unlocked);
+    repairState.textContent = !repairState.hidden && task
+        ? tr.t('ui.repairNeed', { n: task.afterOrders, orders: tr.count('ui.orderWord', task.afterOrders) })
+        : '';
+    el('room-hint').textContent = dialogue ? tr.t('ui.hintRoomDialogue')
+        : unlocked ? tr.t('ui.hintRoomRepair', { repair: repair.textContent ?? '' })
+        : task ? tr.t('ui.hintRoomWait')
+        : tr.t('ui.hintRoomDone');
     nextDialogue.hidden = !dialogue;
     nextDialogue.disabled = !dialogue;
     el('tab-room').classList.toggle('available', Boolean(unlocked || dialogue));
