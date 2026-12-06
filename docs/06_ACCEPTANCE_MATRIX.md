@@ -39,7 +39,7 @@
 | T-FR-23 | FR-23 | События: календарь и ежедневные/соревновательные механики | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-24 | FR-24 | Сохранение, reload, восстановление | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
 | T-FR-25 | FR-25 | Офлайн и прерывания | PARTIAL | Офлайн и process death в Android-эмуляторе на 5fbab81; физический gate открыт. |
-| T-FR-26 | FR-26 | Настройки, звук, доступность | PLANNED | npm run test; npm run test:e2e; reference parameters and production implementation pending |
+| T-FR-26 | FR-26 | Настройки, звук, доступность | PARTIAL | Отдельная запись настроек (вне progress), 3 процедурных сигнала с mute/volume, принудительный reduced motion, панель с клавиатуры и одним пальцем, reload и дефолты при порче, 320 px/×1.5 — unit + реальная игра. tests/preferences.test.mjs; tests/settings_e2e.py. Звук — образец до FR-32; язык (FR-31), музыка и haptics открыты. |
 | T-FR-27 | FR-27 | Поддержка и приватность | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-28 | FR-28 | Аккаунт и синхронизация (условно) | PLANNED | PLANNED: R01–R08 / scenario in acceptance; reference/implementation/owner approval as applicable |
 | T-FR-29 | FR-29 | Магазин и покупки (условно) | PLANNED | PLANNED: scenario in acceptance; reference/implementation/owner approval as applicable |
@@ -76,3 +76,5 @@ Owner acceptance separate NOT_RUN for each task. See `08_TEST_STRATEGY.md` for f
 | T-FR-25 | PARTIAL | [Офлайн и process death на 5fbab81](measurements/5fbab81/android.md). Чистая нативная визуальная проверка и физический телефон открыты. |
 
 На `cee6249` T-FR-18 PARTIAL: три состояния декора отдельного слота, привязка к перспективе стола после второго и третьего ремонта, сохранение выбора и удаление. Полный цикл, альбом, художественные экраны и независимое ревью связаны с той же ревизией. [Материалы для владельца](visual-audit/review-cee6249/OWNER_RU.md).
+
+На текущей ревизии T-FR-26 PARTIAL: настройки живут отдельной записью и не входят в `State`; три собственных сигнала уважают mute/volume и инициализируются только по жесту; игрок может принудительно уменьшить движение. Панель открывается с клавиатуры и одним пальцем, сохраняется после reload и берёт дефолты при порче записи. `tests/preferences.test.mjs`, `tests/settings_e2e.py`. Звук — образец до FR-32; язык (FR-31), музыка и haptics открыты.

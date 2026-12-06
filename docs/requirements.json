@@ -509,11 +509,11 @@
       ],
       "contract": "Язык, звук/музыка, reduced motion и при необходимости haptics, безопасный back; доступные controls/labels, понятная ошибка. Хранить preferences отдельно от progress, без technical toggles.",
       "acceptance": "Given long labels, muted/reduced motion and keyboard, when operate/resume, then feedback remains understandable, settings preserved, no clipped text.",
-      "product_status": "PLANNED",
+      "product_status": "PARTIAL",
       "spike_status": "PARTIAL",
-      "verification": "npm run test; npm run test:e2e",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit/fitness scope only",
+      "verification": "npm run test; npm run test:e2e (tests/preferences.test.mjs; tests/settings_e2e.py)",
+      "blocker": "Настройки, звук, reduced motion, отдельное хранилище, клавиатура и раскладка проверены unit и реальной игрой; звук — собственный образец, ждёт решения владельца (FR-32); язык (FR-31), музыка и haptics не реализованы.",
+      "evidence_locator": "external evidence receipt for tested Git SHA; unit + real browser scope only",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
     },
@@ -1563,9 +1563,9 @@
       "deliverable": "Настройки, звук, доступность",
       "acceptance": "Given long labels, muted/reduced motion and keyboard, when operate/resume, then feedback remains understandable, settings preserved, no clipped text.",
       "verification": "npm run test; npm run test:e2e",
-      "status": "PLANNED",
-      "blocker": "reference parameters and production implementation pending",
-      "evidence_locator": null,
+      "status": "PARTIAL",
+      "blocker": "Отдельная запись настроек, работающий звук (3 процедурных сигнала), принудительный reduced motion, панель с клавиатуры и одним пальцем, сохранение после reload и дефолты при порче проверены unit и реальной игрой. Звук — образец до FR-32; язык (FR-31), музыка и haptics не реализованы.",
+      "evidence_locator": "external evidence receipt for tested Git SHA",
       "tested_revision": null
     },
     {

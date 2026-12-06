@@ -5,6 +5,9 @@ import { initial, ready, locked, currentOrder, currentRepair, currentDialogue, c
 import { campaign as d } from '../content/campaign.js';
 import { openSave } from '../platform/storage.js';
 import { Session } from '../platform/session.js';
+import { openPreferences, normalizePreferences, DEFAULT_PREFERENCES, type Preferences, type PreferencesPort } from '../platform/preferences.js';
+import { Signals } from './audio.js';
+import { reducedMotion, applyMotion, followSystemMotion } from './motion.js';
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const grid = el('board'), message = el('message'), gen = el<HTMLButtonElement>('generate'), secondary = el<HTMLButtonElement>('generate-secondary'), order = el<HTMLButtonElement>('order');
 const repair = el<HTMLButtonElement>('repair'), nextDialogue = el<HTMLButtonElement>('next-dialogue'), discard = el<HTMLButtonElement>('discard');
@@ -25,7 +28,10 @@ let selected: { cell: number; revision: number } | null = null;
 let gesture: { from: number; id: number; revision: number; x: number; y: number; kind: string | undefined; } | null = null;
 let ghost: HTMLElement | null = null;
 let dropTarget: HTMLElement | null = null;
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
+// Preferences are their own record: they never enter State and never touch the revision.
+let preferences: Preferences = { ...DEFAULT_PREFERENCES };
+let preferencesPort: PreferencesPort | null = null;
+const signals = new Signals();
 const cellElement = (i: number) => grid.querySelector<HTMLElement>(`[data-cell="${i}"]`);
 const title = (kind: string) => d.items[kind as keyof typeof d.items].title;
 function tier(kind: string): number {
@@ -336,9 +342,69 @@ function grantedLabel(before: Standing, after: Standing): string {
     return titles.length ? ` · ${titles.join(', ')}` : '';
 }
 
+// Settings are shown, not spoken: they never use #message, so gameplay feedback is unchanged.
+const settingsDialog = el<HTMLDialogElement>('settings-dialog');
+const settingsOpen = el<HTMLButtonElement>('settings-open'), settingsClose = el<HTMLButtonElement>('settings-close');
+const soundToggle = el<HTMLButtonElement>('settings-sound'), motionToggle = el<HTMLButtonElement>('settings-motion');
+const volumeInput = el<HTMLInputElement>('settings-volume');
+function renderSettings() {
+    soundToggle.setAttribute('aria-pressed', String(preferences.sound));
+    soundToggle.textContent = preferences.sound ? 'Включён' : 'Выключен';
+    // The visible row label plus the state make one unambiguous accessible name.
+    soundToggle.setAttribute('aria-label', `Звук: ${preferences.sound ? 'включён' : 'выключен'}`);
+    volumeInput.value = String(preferences.volume);
+    el('settings-volume-value').textContent = `${preferences.volume}%`;
+    volumeInput.disabled = !preferences.sound;
+    const reduced = reducedMotion();
+    motionToggle.setAttribute('aria-pressed', String(preferences.motion === 'reduce'));
+    motionToggle.textContent = preferences.motion === 'reduce' ? 'Включено' : 'Выключено';
+    motionToggle.setAttribute('aria-label', `Меньше движения: ${preferences.motion === 'reduce' ? 'включено' : 'выключено'}`);
+    el('settings-motion-note').textContent = reduced
+        ? 'Движение уже уменьшено — анимации отключены.'
+        : 'Анимации включены. Можно уменьшить их, даже если система не просила.';
+}
+// Persisting a preference is best effort for this session: a failed write still applies
+// to the running game, and the next reload simply falls back to the last stored record.
+function savePreferences() {
+    const next = preferences;
+    if (preferencesPort) void preferencesPort.save(next).catch(() => { if (settingsDialog.open) el('settings-message').textContent = 'Настройка применена, но не сохранилась на этом устройстве.'; });
+}
+function setPreferences(change: Partial<Preferences>) {
+    preferences = normalizePreferences({ ...preferences, ...change });
+    applyMotion(preferences.motion);
+    signals.configure(preferences.sound, preferences.volume);
+    renderSettings();
+    if (settingsDialog.open) el('settings-message').textContent = '';
+}
+// A cue is only ever attempted after a real gesture; muted play is a no-op with no nodes.
+function cue(kind: Parameters<Signals['play']>[0]) { signals.play(kind); }
+settingsOpen.onclick = () => {
+    if (recovery || settingsDialog.open) return;
+    renderSettings();
+    el('settings-message').textContent = '';
+    settingsDialog.showModal();
+    settingsClose.focus();
+};
+settingsClose.onclick = () => settingsDialog.close();
+soundToggle.onclick = () => {
+    setPreferences({ sound: !preferences.sound });
+    savePreferences();
+    // Enabling sound is itself a user gesture, so the graph can be created right here.
+    if (preferences.sound) { signals.unlock(); cue('preview'); }
+};
+volumeInput.oninput = () => setPreferences({ volume: Number(volumeInput.value) });
+volumeInput.onchange = () => { savePreferences(); if (preferences.sound) cue('preview'); };
+motionToggle.onclick = () => { setPreferences({ motion: preferences.motion === 'reduce' ? 'system' : 'reduce' }); savePreferences(); };
+settingsDialog.addEventListener('close', () => {
+    savePreferences();
+    el('settings-message').textContent = '';
+    // Returning focus to the control that opened the panel keeps keyboard use predictable.
+    if (!recovery) settingsOpen.focus();
+});
+
 function showMessage(text: string, persistent = false) {
     window.clearTimeout(messageTimer);
-    message.textContent = persistent || (!pantryDialog.open && !collectionDialog.open && !decorDialog.open) ? text : '';
+    message.textContent = persistent || (!pantryDialog.open && !collectionDialog.open && !decorDialog.open && !settingsDialog.open) ? text : '';
     el('decor-message').textContent = decorDialog.open ? text : '';
     el('collection-message').textContent = collectionDialog.open ? text : '';
     el('pantry-message').textContent = pantryDialog.open ? text : '';
@@ -422,8 +488,11 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
             showMessage(after.level > before.level
                 ? `${line} · Новый уровень ${after.level} «${after.title}»${grantedLabel(before, after)}`
                 : line);
+            // Cues follow the same committed result; muted or locked audio simply returns false.
+            if (result.effect === 'order') cue('order');
+            if (after.level > before.level) cue('level');
         }
-        if (input.type === 'move' && !motion.matches) {
+        if (input.type === 'move' && !reducedMotion()) {
             cellElement(input.to)?.animate(
                 [{ transform: 'scale(.88)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }],
                 { duration: result.effect === 'merge' ? 230 : 130 }
@@ -431,7 +500,9 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
         }
     } else if (result.reason !== 'NO_CHANGE') {
         showMessage(errors[result.reason] ?? 'Действие недоступно.', result.reason === 'SAVE');
-        if (input.type === 'move' && !motion.matches) {
+        // A save in flight is not a refusal: no error cue for BUSY.
+        if (result.reason !== 'BUSY') cue('error');
+        if (input.type === 'move' && !reducedMotion()) {
             cellElement(input.to)?.animate(
                 [{ transform: 'translateX(0)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(0)' }],
                 { duration: 180 }
@@ -444,6 +515,7 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
             if (pantryDialog.open) pantryDialog.close();
             if (collectionDialog.open) collectionDialog.close();
             if (decorDialog.open) decorDialog.close();
+            if (settingsDialog.open) settingsDialog.close();
             collectionOpen.disabled = true;
             if (discardDialog.open) discardDialog.close();
             el('app').setAttribute('inert', '');
@@ -558,6 +630,27 @@ grid.addEventListener('click', e => {
 });
 
 async function boot() {
+    // Preferences load first and independently: a broken settings record must not stop the game,
+    // and a broken progress record must not stop the panel from showing its stored values.
+    try {
+        preferencesPort = await openPreferences();
+        preferences = await preferencesPort.load();
+    } catch {
+        preferences = { ...DEFAULT_PREFERENCES };
+    }
+    applyMotion(preferences.motion);
+    signals.configure(preferences.sound, preferences.volume);
+    renderSettings();
+    followSystemMotion(() => { applyMotion(preferences.motion); renderSettings(); });
+    // The audio graph is created only by a real gesture, and only while sound is enabled.
+    const unlockAudio = () => {
+        if (!preferences.sound) return;
+        signals.unlock();
+        document.removeEventListener('pointerdown', unlockAudio, true);
+        document.removeEventListener('keydown', unlockAudio, true);
+    };
+    document.addEventListener('pointerdown', unlockAudio, true);
+    document.addEventListener('keydown', unlockAudio, true);
     try {
         const saves = await openSave(d, 'teahouse-garden');
         session = new Session(await saves.loadOrCreate(initial(d, Date.now())), d, saves);

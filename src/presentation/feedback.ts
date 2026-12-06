@@ -1,5 +1,6 @@
 /** Commit feedback only. No model writes, callbacks, timers, or gameplay state. */
 import { locked, type Definition, type Result, type State } from '../core/model.js';
+import { reducedMotion } from './motion.js';
 
 export type FeedbackKind = 'spawn' | 'reward' | 'hud' | 'unlock' | 'repair' | 'dialogue';
 const effects: Record<FeedbackKind, { frames: Keyframe[]; duration: number }> = {
@@ -32,7 +33,7 @@ const effects: Record<FeedbackKind, { frames: Keyframe[]; duration: number }> = 
 };
 
 export function playFeedback(element: Element | null, kind: FeedbackKind): void {
-    if (!element || matchMedia('(prefers-reduced-motion: reduce)').matches || !element.getClientRects().length) return;
+    if (!element || reducedMotion() || !element.getClientRects().length) return;
     const effect = effects[kind];
     // Cancel only our presentation animations; never interfere with interaction/focus.
     for (const animation of element.getAnimations()) {

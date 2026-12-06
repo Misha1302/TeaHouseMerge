@@ -16,6 +16,8 @@
 | Story | портрет/сцена, текст, единое продолжение, возврат гостя с продолжением просьбы, условные choices | node/checkpoint, long text, skip/replay по policy; закрытие/возврат без двойного reward | FR-19…FR-20, FR-35 |
 | Event hub / board | карточки активных событий, собственный board/collection/decor exchange, deadline | timezone consistent, milestone claim once, end policy; back main context; expired event summary | FR-21…FR-23 |
 | Settings | язык, звук, reduced motion, помощь, восстановление; back | save settings separately from progress; labels accessible; no debug technical statuses | FR-24…FR-27 |
+
+Settings slice (garden-5, FR-26): a bottom-sheet dialog opened from the persistent navigation bar, labelled «Настройки: звук и движение». Sound on/off, volume slider (0–100, step 5) and a player-chosen «Меньше движения» that defaults to the system query and can only reduce motion. The three UI feedback cues (served order, refusal, new level) are own procedural WebAudio oscillators — AUTHOR_DECISION samples pending FR-32, no audio assets. Preferences are a separate IndexedDB record (`teahouse-preferences`/`settings`) and never enter `State`; the panel does not use `#message`; closing returns focus to the button that opened it.
 | Shop/account/restore | условно после решения владельца; server verification и platform receipt | cancel/no network/duplicate transaction, pending/refund; честная цена и consent | FR-28…FR-30 |
 
 ## Geometry and interaction

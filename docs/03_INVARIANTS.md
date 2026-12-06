@@ -19,6 +19,7 @@
 | I15 | event close/return: no duplicated claims or leaked temporary state | future event policy, explicit reward IDs | claim at deadline twice; PLANNED |
 | I16 | XP/уровень/unlocks — проекция `progress`, не поле сохранения; начисление только по сыгранной позиции, один раз | `experience`/`standing` в model.ts; thresholds только из content | повтор STALE/SAVE/reload не меняет XP; нет поля `xp` в save; `progression.test.mjs` |
 | I17 | unlocks не гейтят обязательные глаголы: level не входит в `ready`/`repair`/`moveReason` | reducer; unlocks открывают только пояснения | полное прохождение с 0 XP и с пройденным save; `progression.test.mjs` |
+| I18 | настройки (звук, громкость, движение) — отдельная запись `teahouse-preferences`/`settings`, вне `State` и вне записи прогресса; порча записи даёт дефолты и не блокирует игру; при выключенном звуке не создаётся ни один аудиоузел | `src/platform/preferences.ts`, `src/presentation/audio.ts`, `src/presentation/motion.ts` | unit `preferences.test.mjs`; `settings_e2e.py` (revision не меняется, удаление прогресса сохраняет настройки, инструментированный AudioContext при mute = 0) |
 
 UI observers may fail after commit; cannot report failure of a committed mutation. The session isolates observer exceptions. Production recovery for inaccessible storage and concurrent tabs must not require player to understand revision numbers. Full model invariant coverage is incomplete; fixtures cannot prove unknown original behavior.
 

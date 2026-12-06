@@ -20,6 +20,14 @@ h1{font-size:clamp(34px,9vw,45px);line-height:1.1;text-shadow:0 2px 4px #183527}
 #order-next[hidden]{display:none}
 @media(max-width:360px){.level-bar{gap:5px;font-size:11px}.xp-track{max-width:80px}}
 @media(prefers-reduced-motion:reduce){.xp-track i{transition:none}}
+/* The player can reduce motion inside the game even when the system does not ask for it.
+   data-motion is set before the first state render by motion.ts; the media queries above
+   remain so the choice also holds before the module runs. */
+[data-motion="reduce"] .xp-track i{transition:none}
+[data-motion="reduce"] #room-view:not([hidden]),[data-motion="reduce"] #board-view:not([hidden]){animation:none}
+[data-motion="reduce"] .makers button:active:not(:disabled){transform:none}
+[data-motion="reduce"] #room-scene:before{animation:none!important}
+[data-motion="reduce"] *,[data-motion="reduce"] *::before,[data-motion="reduce"] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 .order-panel{background:#ffefd0;box-shadow:inset 0 -3px 0 #e7d0a6;border-bottom:1px solid #bba076;gap:11px;padding:9px 16px}
 .portrait,.story-face,#reaction-face{width:57px;height:64px;flex:none;border:2px solid #c09b60;border-radius:30px 30px 10px 10px;background:url(/art/host.webp) 50% 25%/140%;box-shadow:0 1px 2px #4c391744}
 .caption,.board-title>span{font-size:10px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase;color:#775735}.order-copy{flex:1;min-width:0}.order-copy h2{font-size:clamp(18px,5vw,25px);line-height:1.05;margin:3px 0}.order-copy #order-state{font-size:12px;color:#625139}
@@ -98,6 +106,34 @@ main:has(#room-view:not([hidden])) h1{font-size:23px}
 .placed-decor{position:absolute;pointer-events:none;left:var(--decor-x);top:var(--decor-y);width:var(--decor-width);transform:translate(-50%,-97.4%);filter:drop-shadow(0 3px 3px #2e251a55)}
 #decor-control{display:flex;align-items:center;gap:12px;padding:3px 15px 10px;justify-content:center;font-size:13px;color:#665236}
 #decor-open,#decor-close,.decor-option{min-height:44px;background:#315541;color:#fff3ce;border:1px solid #6d825f;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:bold}
+/* Settings: a small sheet in the same paper material. Everything is a real control
+   (button/slider) with a visible label; no debug or technical statuses. */
+/* Three sliders read as "settings" at 16 px and stay legible at 320 px; the gear
+   outline blurred into a dash there. Drawn with gradients, no font or emoji. */
+.nav-gear{width:16px;height:14px;flex:none;position:relative;
+  background:linear-gradient(currentColor,currentColor) 0 1px/100% 2px no-repeat,
+    linear-gradient(currentColor,currentColor) 0 6px/100% 2px no-repeat,
+    linear-gradient(currentColor,currentColor) 0 11px/100% 2px no-repeat}
+.nav-gear:before,.nav-gear:after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:currentColor}
+.nav-gear:before{left:3px;top:0}
+.nav-gear:after{right:3px;top:10px}
+#settings-open{flex:1 0 auto;max-width:34%}
+#settings-dialog{width:min(390px,94vw);max-height:94svh;overflow:auto;padding:16px;color:var(--ink);background:#fff0d0;border:3px double #a17b48;border-radius:14px;box-shadow:0 12px 60px #10271ddd}
+#settings-dialog::backdrop{background:#152c239e}
+.settings-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.settings-head h2{font-size:23px}.settings-head p{font-size:13px;line-height:1.35;margin-top:4px;color:#68553b}
+#settings-close{min-height:44px;flex:none;background:#315541;color:#fff3ce;border:1px solid #6d825f;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:bold}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #ceb483}
+.setting-label,.setting-range label{font:600 15px Georgia,serif;color:#40331f;min-width:0;overflow-wrap:anywhere}
+#settings-sound,#settings-motion{min-height:44px;min-width:112px;background:#315541;color:#fff3ce;border:1px solid #6d825f;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:bold}
+#settings-sound[aria-pressed="false"],#settings-motion[aria-pressed="false"]{background:#e7d5af;color:#4c3f27;border-color:#b8945e}
+.setting-range{gap:8px}
+.setting-range input{flex:1 1 120px;min-width:0;min-height:44px;accent-color:#315541}
+#settings-volume-value{font-variant-numeric:tabular-nums;font-size:14px;color:#4c3f27;min-width:3em;text-align:end}
+.setting-note{font-size:12px;line-height:1.4;color:#6d5b3e;margin-top:9px}
+#settings-message{font-size:13px;margin-top:8px;min-height:1em}
+@media(max-width:360px){#settings-dialog{padding:12px}.settings-head h2{font-size:21px}#settings-sound,#settings-motion{min-width:96px}}
+
 #decor-dialog{width:min(390px,94vw);max-height:94svh;overflow:auto;padding:16px;color:var(--ink);background:#fff0d0;border:3px double #a17b48;border-radius:14px;box-shadow:0 12px 60px #10271ddd}
 #decor-dialog::backdrop{background:#152c239e}
 .decor-head{display:flex;align-items:center;justify-content:space-between;gap:8px}

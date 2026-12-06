@@ -59,13 +59,22 @@
   <p class="collection-hint">Создавайте новые предметы и получайте награду за завершённую коллекцию.</p>
   <p id="collection-message" role="status" aria-live="polite"></p>
 </dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <div class="settings-head"><div><h2 id="settings-title">Настройки</h2><p>Звук и движение. Прогресс хранится отдельно и настройки не сбрасывает.</p></div><button id="settings-close" type="button" aria-label="Закрыть настройки">Готово</button></div>
+  <div class="setting-row"><span class="setting-label" id="settings-sound-label">Звук</span><button id="settings-sound" type="button" aria-pressed="true" aria-describedby="settings-sound-label">Включён</button></div>
+  <div class="setting-row setting-range"><label for="settings-volume">Громкость</label><input id="settings-volume" type="range" min="0" max="100" step="5" value="70"><output id="settings-volume-value" for="settings-volume">70%</output></div>
+  <div class="setting-row"><span class="setting-label" id="settings-motion-label">Меньше движения</span><button id="settings-motion" type="button" aria-pressed="false" aria-describedby="settings-motion-label settings-motion-note">Выключено</button></div>
+  <p class="setting-note" id="settings-motion-note"></p>
+  <p class="setting-note">Звуковые сигналы — собственный образец, ждёт решения владельца (FR-32).</p>
+  <p id="settings-message" role="status" aria-live="polite"></p>
+</dialog>
 <dialog id="decor-dialog" aria-labelledby="decor-title">
   <div class="decor-head"><div><h2 id="decor-title">Украшение стола</h2><p>Выберите деталь по душе</p></div><button id="decor-close" type="button" aria-label="Закрыть выбор украшения">Отмена</button></div>
   <div id="decor-options" role="group" aria-label="Варианты украшения"></div>
   <p class="decor-hint">Украшение можно поменять в любое время. Это бесплатно.</p>
   <p id="decor-message" role="status" aria-live="polite"></p>
 </dialog>
-<nav aria-label="Игровые экраны"><button id="tab-board" aria-pressed="true"><i class="nav-grid"></i>Чайный стол</button><button id="tab-room" aria-pressed="false"><i class="nav-room"></i>Чайная</button></nav>
+<nav aria-label="Игровые экраны"><button id="tab-board" aria-pressed="true"><i class="nav-grid"></i>Чайный стол</button><button id="tab-room" aria-pressed="false"><i class="nav-room"></i>Чайная</button><button id="settings-open" type="button" aria-haspopup="dialog" aria-label="Настройки: звук и движение"><i class="nav-gear" aria-hidden="true"></i>Настройки</button></nav>
 </div></main>
 <script type="module" src="/presentation/main.js"></script>
 </body></html>
