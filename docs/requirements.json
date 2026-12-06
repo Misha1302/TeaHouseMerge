@@ -610,7 +610,7 @@
       "spike_status": "PARTIAL",
       "verification": "npm run test; npm run test:e2e (tests/localization.test.mjs; tests/localization_e2e.py; tests/preferences.test.mjs)",
       "blocker": "RU/EN через ключи; EN — авторская таблица, не копия. Плюрализация по правилам языка, fallback на RU, язык — поле отдельной записи настроек (schema 1, аддитивное), схема и версия контента прогресса не менялись. Проверено unit и реальной игрой: переключение RU↔EN без reload, сохранение и восстановление после reload, изоляция от очистки прогресса, отсутствие кириллицы в EN, 320 px/×1.5 в обоих языках, клавиатура. Обзор «narrative grammar reviewed» носителем — NOT_RUN; приёмка владельца — NOT_RUN; другие языки не заявлены.",
-      "evidence_locator": "external evidence receipt for tested Git SHA; unit + real browser scope only; docs/visual-audit/review-<sha>",
+      "evidence_locator": "docs/visual-audit/review-9ba1901/OWNER_RU.md; external evidence receipt for tested Git SHA",
       "tested_revision": null,
       "user_acceptance": "NOT_RUN"
     },

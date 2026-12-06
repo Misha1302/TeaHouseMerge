@@ -1,0 +1,136 @@
+{
+ "revision": "9ba190184805d096c8c45a2c5a5059d8fb3e17a8",
+ "codeCommit": "9ba1901",
+ "note": "Screens and the video are byte copies from evidence/. The 11-check receipt is produced by scripts/verify.py on this revision and kept in evidence/receipt.json, not duplicated here to avoid a self-referential commit hash.",
+ "screens": [
+  {
+   "file": "localization-320x740-text150-en-board.png",
+   "sha256": "4b7c1ae208aac23cf8fce19dbd3e3de4a89401cb303b735ef6fe5b131c5a173c",
+   "bytes": 262050,
+   "pixels": [
+    320,
+    982
+   ],
+   "source": "evidence/localization-320x740-text150-en-board.png",
+   "sourceSha256": "4b7c1ae208aac23cf8fce19dbd3e3de4a89401cb303b735ef6fe5b131c5a173c",
+   "identicalToSource": true
+  },
+  {
+   "file": "localization-320x740-text150-en.png",
+   "sha256": "bc096016a6812c523d3c5dadd241d78c06c3aef80ce6495ca4d1a0692cde29c2",
+   "bytes": 172100,
+   "pixels": [
+    320,
+    982
+   ],
+   "source": "evidence/localization-320x740-text150-en.png",
+   "sourceSha256": "bc096016a6812c523d3c5dadd241d78c06c3aef80ce6495ca4d1a0692cde29c2",
+   "identicalToSource": true
+  },
+  {
+   "file": "localization-320x740-text150-ru.png",
+   "sha256": "f6c008d67d3dc1f189ca41eef05363dfc13217091c34729a9d272b2d579c7fdb",
+   "bytes": 188137,
+   "pixels": [
+    320,
+    1076
+   ],
+   "source": "evidence/localization-320x740-text150-ru.png",
+   "sourceSha256": "f6c008d67d3dc1f189ca41eef05363dfc13217091c34729a9d272b2d579c7fdb",
+   "identicalToSource": true
+  },
+  {
+   "file": "localization-390x844-en-panel.png",
+   "sha256": "52ed9fc95dd2f64d55f70325261278d7819c9d79ffef1ca0b9cde6c853e0ffc6",
+   "bytes": 140138,
+   "pixels": [
+    390,
+    845
+   ],
+   "source": "evidence/localization-390x844-en-panel.png",
+   "sourceSha256": "52ed9fc95dd2f64d55f70325261278d7819c9d79ffef1ca0b9cde6c853e0ffc6",
+   "identicalToSource": true
+  },
+  {
+   "file": "localization-390x844-en-room.png",
+   "sha256": "6aa6ea09abcc1c98d5f08f37d8a458aad2a38cf6363b89ad5dfb9aecc3fd4b81",
+   "bytes": 350149,
+   "pixels": [
+    390,
+    844
+   ],
+   "source": "evidence/localization-390x844-en-room.png",
+   "sourceSha256": "6aa6ea09abcc1c98d5f08f37d8a458aad2a38cf6363b89ad5dfb9aecc3fd4b81",
+   "identicalToSource": true
+  },
+  {
+   "file": "localization-390x844-en.png",
+   "sha256": "2bc1f731882dcd57b1ed9327ee127c1d7e2a14f2fc2954f4a73071eaf0ce059a",
+   "bytes": 309131,
+   "pixels": [
+    390,
+    845
+   ],
+   "source": "evidence/localization-390x844-en.png",
+   "sourceSha256": "2bc1f731882dcd57b1ed9327ee127c1d7e2a14f2fc2954f4a73071eaf0ce059a",
+   "identicalToSource": true
+  },
+  {
+   "file": "localization-390x844-ru-panel.png",
+   "sha256": "527252047f26d3d2baaf4500a3882318defc0477144563a6d4ca86c2002a7176",
+   "bytes": 146061,
+   "pixels": [
+    390,
+    845
+   ],
+   "source": "evidence/localization-390x844-ru-panel.png",
+   "sourceSha256": "527252047f26d3d2baaf4500a3882318defc0477144563a6d4ca86c2002a7176",
+   "identicalToSource": true
+  },
+  {
+   "file": "localization-390x844-ru.png",
+   "sha256": "35160809a2ca88b8b66450449cec4aa469185fa46232ae2db552b9eaf609647a",
+   "bytes": 313186,
+   "pixels": [
+    390,
+    845
+   ],
+   "source": "evidence/localization-390x844-ru.png",
+   "sourceSha256": "35160809a2ca88b8b66450449cec4aa469185fa46232ae2db552b9eaf609647a",
+   "identicalToSource": true
+  }
+ ],
+ "video": {
+  "file": "localization-switch.webm",
+  "sha256": "7f4ccb57ef9ea6d832dc39d96cc92b39a4b874bae745298628b738533cc4c20e",
+  "bytes": 658905,
+  "source": "evidence/localization-switch.webm",
+  "sourceSha256": "7f4ccb57ef9ea6d832dc39d96cc92b39a4b874bae745298628b738533cc4c20e",
+  "identification": "The only record_video=True flow in tests/localization_e2e.py (video_flow), published under the stable name evidence/localization-switch.webm by that test; ffprobe reports vp8 390x844 25/1 fps 7.64 s; the recording switches the interface from Russian to English without a reload, serves an order in English and reopens the panel with English still pressed."
+ },
+ "notRun": [
+  "narrative grammar reviewed by a native speaker (no native speaker available; STATUS NOT_RUN)",
+  "owner acceptance of the English wording and the Russian canonical text (user_acceptance = NOT_RUN)",
+  "physical device / APK for this revision (Chromium/Playwright on loopback only)",
+  "languages other than RU and EN",
+  "German/other plural categories are implemented in the rule but no locale is claimed for them"
+ ],
+ "defects": [
+  {
+   "id": "VIS-15",
+   "status": "FIXED_IN_THIS_REVISION",
+   "observed": "Russian at 320 px with ×1.5 text: the three bottom navigation labels could not share one row and the document widened to 365 px, so the third label fell outside the viewport.",
+   "cause": "Nav was a non-wrapping flex row; three flex:1 buttons each kept their intrinsic min-width, so the row could not shrink and the page widened.",
+   "change": "nav{flex-wrap:wrap}. Button sizing is untouched, so normal widths are byte-identical to the previous revision (92/92/101 px at 320 px, 115/115/124 px at 390 px) and the bar wraps to a second row only when the labels do not fit.",
+   "negativeControl": "Forcing nav{flex-wrap:nowrap} on the same build at 320 px ×1.5 reproduces documentElement.scrollWidth = 365 px in Russian; the committed CSS measures 320 px in both Russian and English with zero clipped labels."
+  },
+  {
+   "id": "VIS-16",
+   "status": "OBSERVED_NOT_FIXED",
+   "observed": "At 320 px with ×1.5 text the Russian label 'Чайный стол' and the English 'Tea table'/'Tea house' wrap inside the button, so those two buttons are 52 px tall instead of 44 px.",
+   "cause": "The labels are allowed to wrap inside the button rather than overflow; this keeps the document at 320 px and never truncates text.",
+   "change": "None. It is the accepted trade-off when wrapping the bar: taller buttons, no clipping, no horizontal overflow.",
+   "negativeControl": "Not applicable; the alternative (nowrap labels) is the VIS-15 overflow."
+  }
+ ]
+}
