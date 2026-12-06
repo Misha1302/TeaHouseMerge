@@ -519,10 +519,13 @@ async function dispatch(input: Input, revision = session.snapshot.revision) {
             collectionOpen.disabled = true;
             if (discardDialog.open) discardDialog.close();
             el('app').setAttribute('inert', '');
+            flushChoices();
             return;
         }
     }
     if (input.type === 'tick' && !result.ok) schedule();
+    // The write window is closed: anything the player touched meanwhile is applied now.
+    flushChoices();
 }
 
 function cellAt(x: number, y: number) {
@@ -536,8 +539,23 @@ function clearSelection() {
     render();
 }
 
+// A cell activation that arrives while a commit is still writing is queued, not dropped.
+// The write window is one IndexedDB round trip; on a slow device a quick second tap lands
+// inside it and used to vanish with no message at all (VIS-13, seen as CI e2e failure).
+const queuedChoices: number[] = [];
+
+function flushChoices() {
+    if (recovery) { queuedChoices.length = 0; return; }
+    while (queuedChoices.length && !session.busy && !recovery) choose(queuedChoices.shift()!);
+}
+
 function choose(i: number) {
-    if (session.busy || recovery) return;
+    if (recovery) return;
+    if (session.busy) {
+        // Bounded: a stuck commit must not grow the queue without limit.
+        if (queuedChoices.length < 8) queuedChoices.push(i);
+        return;
+    }
     if (selected === null) {
         if (session.snapshot.board[i]) {
             selected = { cell: i, revision: session.snapshot.revision };
