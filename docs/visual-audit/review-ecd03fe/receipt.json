@@ -1,0 +1,80 @@
+{
+ "revision": "ecd03feb3ca9c7bea97372cea8c3d8d2e9f19d93",
+ "codeCommit": "ecd03fe",
+ "note": "Screens and the video are byte copies from evidence/. The 11-check receipt (install/typecheck/fitness/content/unit/mutation/build/trace/http-smoke/browser/git-clean) is produced by scripts/verify.py on this revision and is not duplicated here to avoid a self-referential commit hash.",
+ "screens": [
+  {
+   "file": "settings-390x844-open.png",
+   "sha256": "12a37a2c4b4ebc41f9f45989a328206112e7f36e2e17168c04e4104427e95896",
+   "bytes": 162011,
+   "pixels": [
+    390,
+    845
+   ],
+   "source": "evidence/settings-390x844-open.png",
+   "sourceSha256": "12a37a2c4b4ebc41f9f45989a328206112e7f36e2e17168c04e4104427e95896",
+   "identicalToSource": true
+  },
+  {
+   "file": "settings-390x844-changed.png",
+   "sha256": "b4e85a086153c077cf0c2e56209b6370e7cf89ed330ab1aa0bf6a0cdacf93e1c",
+   "bytes": 163018,
+   "pixels": [
+    390,
+    845
+   ],
+   "source": "evidence/settings-390x844-changed.png",
+   "sourceSha256": "b4e85a086153c077cf0c2e56209b6370e7cf89ed330ab1aa0bf6a0cdacf93e1c",
+   "identicalToSource": true
+  },
+  {
+   "file": "settings-390x844-applied.png",
+   "sha256": "a9e576515baaf2aa20a03643b6a34bda09050715d62f97a25ec8264d601bef3a",
+   "bytes": 162988,
+   "pixels": [
+    390,
+    845
+   ],
+   "source": "evidence/settings-390x844-applied.png",
+   "sourceSha256": "a9e576515baaf2aa20a03643b6a34bda09050715d62f97a25ec8264d601bef3a",
+   "identicalToSource": true
+  },
+  {
+   "file": "settings-320x740-open.png",
+   "sha256": "8eaea279b9dc7a2de62fe8e55c99f7d55fb573ccaccd054574a1577d34a17028",
+   "bytes": 126332,
+   "pixels": [
+    320,
+    760
+   ],
+   "source": "evidence/settings-320x740-open.png",
+   "sourceSha256": "8eaea279b9dc7a2de62fe8e55c99f7d55fb573ccaccd054574a1577d34a17028",
+   "identicalToSource": true
+  },
+  {
+   "file": "settings-320x740-text150.png",
+   "sha256": "b23c2c089ee7aa96158f11791bcdadc2a3d6f71f6efb88d7f2fdc2f73a0730f0",
+   "bytes": 100808,
+   "pixels": [
+    320,
+    760
+   ],
+   "source": "evidence/settings-320x740-text150.png",
+   "sourceSha256": "b23c2c089ee7aa96158f11791bcdadc2a3d6f71f6efb88d7f2fdc2f73a0730f0",
+   "identicalToSource": true
+  }
+ ],
+ "video": {
+  "file": "settings-and-motion.webm",
+  "sha256": "f5cbba14258205b3ccd6565f1ffb043f1393513ef4c76fe39c461421aaedf833",
+  "bytes": 594270,
+  "source": "evidence/settings-and-motion.webm",
+  "identification": "The only record_video=True flow in tests/settings_e2e.py (video_flow), published under the stable name evidence/settings-and-motion.webm by that test; ffprobe reports vp8 390x844 25/1 fps 7.32 s; the recording opens the panel, changes volume, mutes and unmutes, forces reduced motion, closes it, serves an order and triggers a refusal, then reopens the panel with the kept values."
+ },
+ "notRun": [
+  "language switch (FR-31), music and haptics",
+  "audio parity with Merge Teahouse (FR-32); the cue set is an AUTHOR_DECISION sample",
+  "physical device / APK for this revision",
+  "owner acceptance of the audio sample and defaults"
+ ]
+}

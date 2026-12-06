@@ -61,7 +61,7 @@
 - `npm run check:content` → 2/2 PASS.
 - `npm test` → 54/54 PASS (было 51, добавлены 3 unit для декодирования настроек).
 - `npm run test:e2e` → 39 PASS: 29 существующих + 10 новых сценариев `tests/settings_e2e.py`.
-- `python3 scripts/verify.py` на чистом дереве после коммита → 11/11 PASS, receipt привязан к новому SHA.
+- `python3 scripts/verify.py` на чистом дереве ревизии `ecd03fe` → 11/11 PASS, receipt привязан к `ecd03feb3ca9c7bea97372cea8c3d8d2e9f19d93`.
 
 Кадры осмотрены глазами: `evidence/settings-390x844-open.png`, `settings-390x844-changed.png`,
 `settings-390x844-applied.png`, `settings-320x740-open.png`, `settings-320x740-text150.png`.
